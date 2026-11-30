@@ -2341,6 +2341,23 @@ body.prime [data-tab="dubs"],body.prime [data-tab-go="dubs"]{display:none!import
 .tag.dub-new{background:#D0694A!important;color:#fff!important;border-color:transparent!important}
 .tag.dub-up{background:rgba(139,114,207,.18)!important;color:#5b45a8!important}
 .dub-more{margin-top:12px}
+.dub-tabs{margin:0 0 18px}.dub-tabs em{font-style:normal;opacity:.6;margin-left:4px}
+.dub-lang{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:color-mix(in srgb,var(--lc) 16%,transparent);color:var(--lc);vertical-align:1px;margin-left:6px}
+.dub-m b .dub-lang{margin:0 6px 0 0}
+.dub-langs{display:flex;gap:8px;margin:0 0 12px}.dub-lb{all:unset;cursor:pointer;padding:8px 18px;border-radius:999px;border:1.5px solid var(--line);font-weight:700;font-size:14px;background:rgba(255,255,255,.7)}
+.dub-lb.on{background:var(--lc);border-color:var(--lc);color:#fff}.dub-lb:focus-visible{outline:2px solid var(--lime-deep,#7BD100);outline-offset:2px}
+.dub-go{align-items:center;gap:12px}.dub-go .sub{flex:1}
+.dub-sbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.dub-legend{font-size:12.5px;color:var(--muted);margin:0 0 14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.dub-legend .dub-lang{margin:0}
+.dub-slot{grid-template-columns:150px minmax(0,1fr) auto!important;display:grid!important;align-items:center;gap:12px}
+.dub-slot .tm{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.dub-slot .tm .dub-lang{margin:0}
+.dub-slot.posted{opacity:.7}
+.dub-cfg{padding:16px 18px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.6);margin-bottom:16px}.dub-cfg h3{margin:0 0 4px;font-size:15px}
+.dub-cfg-r{display:grid;grid-template-columns:160px minmax(0,1fr) auto auto;gap:10px;align-items:center;margin-top:10px}
+.dub-cfg-r input{height:38px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font:inherit;font-size:14px;background:#fff;color:var(--ink)}
+.dub-cfg-f{display:flex;gap:10px;margin-top:12px}
+@media (max-width:600px){.dub-slot{grid-template-columns:1fr!important}.dub-cfg-r{grid-template-columns:1fr 1fr}}
 .dub-up-card{padding:18px 20px;border-radius:22px;border:1px solid rgba(123,209,0,.45);background:rgba(170,255,0,.07);margin-bottom:22px}
 .dub-up-card h3,.dub-head h3{margin:0 0 12px;font-size:16px}.dub-head h3 em{font-style:normal;color:var(--muted);font-weight:600;margin-left:4px}
 .dub-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}.dub-form .field{display:grid;gap:6px}
@@ -2367,6 +2384,9 @@ body.prime [data-tab="karak"],body.prime [data-tab-go="karak"]{display:none!impo
 body.dlonly .mbar,body.dlonly #bellBtn,body.dlonly #searchBtn,body.dlonly #tasksBtn,body.dlonly #importBtn,body.dlonly #exportBtn,body.dlonly #wsBtn,body.dlonly [data-act="openAdd"],body.dlonly .od-pill,body.dlonly #alerts,body.dlonly #moreMenu [data-tab-go]{display:none!important}
 body.dlonly #meBtn{pointer-events:none}
 body.dlonly header.top h1::after{content:"Dubbing"!important}
+.smenu-b{color:var(--muted)}.smenu-b.open,.smenu-b:hover{color:var(--ink)}
+.slotpop button.danger span{color:#B4502F}
+.slotpop hr{border:0;border-top:1px solid var(--line);margin:4px 8px}
 .rw-dt{display:none}
 .rw-wa{display:flex;align-items:center;gap:6px}.rw-who{font-size:12.5px;font-weight:600;color:var(--muted)}
 .rw-to{font-size:13px;color:var(--muted);margin:0 0 12px;padding:10px 12px;border-radius:12px;background:rgba(12,14,8,.04);overflow-wrap:anywhere}.rw-to b{color:var(--ink)}
@@ -3203,6 +3223,10 @@ dialog.ig-dlg{width:min(860px,96vw)}
 :root[data-theme="dark"] .dub-row{background:rgba(255,255,255,.04)!important;border-color:var(--line)!important}
 :root[data-theme="dark"] .dub-form input{background:var(--d-field)!important;border-color:var(--d-line2)!important;color:var(--ink)!important}
 :root[data-theme="dark"] .dub-up-card{background:rgba(170,255,0,.05)!important}
+:root[data-theme="dark"] .dub-lb{background:rgba(255,255,255,.05)!important;border-color:var(--line)!important}
+:root[data-theme="dark"] .dub-lb.on{background:var(--lc)!important}
+:root[data-theme="dark"] .dub-cfg{background:rgba(255,255,255,.04)!important}
+:root[data-theme="dark"] .dub-cfg-r input{background:var(--d-field)!important;border-color:var(--d-line2)!important;color:var(--ink)!important}
 :root[data-theme="dark"] .dub-q{background:var(--d-field)!important;border-color:var(--d-line2)!important;color:var(--ink)!important}
 :root[data-theme="dark"] .tag.dub-ok{color:#fff!important;background:rgba(170,255,0,.22)!important}
 :root[data-theme="dark"] .td-add #tdNew,:root[data-theme="dark"] .td-add #tdNewDue,:root[data-theme="dark"] .td-in{background:var(--d-field)!important;border-color:var(--d-line2)!important;color:var(--ink)!important}
@@ -3445,7 +3469,7 @@ dialog.ig-dlg{width:min(860px,96vw)}
       <button class="btn" id="logoutBtn">Sign out</button>
       <button class="btn primary" data-act="openAdd">Log a shoot</button>
       <button class="morebtn" id="moreBtn" data-act="more" aria-label="More" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></svg></button>
-      <div class="moremenu" id="moreMenu" hidden><button data-act="wsSwitch" id="wsMore" hidden></button><button data-act="goTab" data-tab-go="community">Community</button><button data-act="goTab" data-tab-go="dubs">Hindi dubs</button><button data-act="goTab" data-tab-go="raw">Raw footage</button><button data-act="goTab" data-tab-go="karak">Karak Collection</button><button data-act="goTab" data-tab-go="assets">Asset library</button><button data-act="goTab" data-tab-go="downloader">Downloader</button><button data-act="mImport">Import CSV</button><button data-act="mExport">Export CSV</button><button data-act="mOut" class="danger">Sign out</button></div>
+      <div class="moremenu" id="moreMenu" hidden><button data-act="wsSwitch" id="wsMore" hidden></button><button data-act="goTab" data-tab-go="community">Community</button><button data-act="goTab" data-tab-go="dubs">Dubbing</button><button data-act="goTab" data-tab-go="raw">Raw footage</button><button data-act="goTab" data-tab-go="karak">Karak Collection</button><button data-act="goTab" data-tab-go="assets">Asset library</button><button data-act="goTab" data-tab-go="downloader">Downloader</button><button data-act="mImport">Import CSV</button><button data-act="mExport">Export CSV</button><button data-act="mOut" class="danger">Sign out</button></div>
     </div>
   </header>
 
@@ -3455,7 +3479,7 @@ dialog.ig-dlg{width:min(860px,96vw)}
     <button role="tab" data-tab="order">Edit order</button>
     <button role="tab" data-tab="schedule">Posting schedule</button>
     <button role="tab" data-tab="community">Community</button>
-    <button role="tab" data-tab="dubs">Hindi dubs</button>
+    <button role="tab" data-tab="dubs">Dubbing</button>
     <button role="tab" data-tab="shoots">Shoot plan</button>
     <button role="tab" data-tab="raw">Raw footage</button>
     <button role="tab" data-tab="karak">Karak Collection</button>
@@ -3864,6 +3888,43 @@ function openStMenu(btn){
   const f=pop.querySelector("button.cur")||pop.querySelector("button");if(f)f.focus({preventScroll:true});
 }
 const STM={btn:null};
+/* v148: ⋯ menu on each posting slot: change Reel/Carousel, take it off the day, remove the slot, skip the whole day, delete */
+const SLM=(()=>{let pop=null,btn=null;
+  function el(){if(pop)return pop;pop=document.createElement("div");pop.id="slotPop";pop.className="stpop slotpop";pop.setAttribute("role","menu");pop.setAttribute("popover","manual");document.body.appendChild(pop);return pop}
+  const item=(a,label,hint,danger)=>`<button type="button" role="menuitem" data-slm="${a}" class="${danger?"danger":""}" style="--c:${danger?"#D0694A":"#0B0B0C"}"><i></i><span>${esc(label)}${hint?`<small>${esc(hint)}</small>`:""}</span></button>`;
+  function open(b){const p=el();if(btn===b){close();return}btn=b;const v=b.dataset.id?S.videos[b.dataset.id]:null,[d,tm,k]=(b.dataset.slot||"||").split("|");
+    let h="";
+    if(v){const toCar=!isCar(v)||isComm(v);
+      if(!isComm(v))h+=item("fmt",toCar?"Change to Carousel":"Change to Reel",toCar?"It stays on this day as a carousel":"It stays on this day as a reel");
+      h+=item("off","Take off this day","Back to unscheduled, the slot stays open");
+      if(d)h+=item("offslot","Take off and remove this slot","No post at "+fmtT(tm)+" on "+niceW(d));
+      if(d)h+=item("skip","No posts this day","Removes every slot on "+niceW(d),true);
+      if(!viewOnly())h+="<hr>"+item("del","Delete video","Removes it from the board",true)}
+    else{h+=item("rm","Remove this slot",fmtT(tm)+" on "+niceW(d));h+=item("skip","No posts this day","Removes every slot on "+niceW(d),true)}
+    p.innerHTML=h;p.dataset.id=b.dataset.id||"";p.dataset.slot=b.dataset.slot||"";
+    popShow(p,b);const r=b.getBoundingClientRect();p.style.minWidth="250px";p.classList.remove("up");p.style.left=Math.max(10,Math.min(r.right-250,innerWidth-260))+"px";
+    const ph=p.offsetHeight||240;if(r.bottom+ph+12>innerHeight&&r.top>ph+12){p.style.top=(r.top-ph-6)+"px";p.classList.add("up")}else p.style.top=(r.bottom+6)+"px";
+    requestAnimationFrame(()=>p.classList.add("show"));b.classList.add("open");const f=p.querySelector("button");if(f)f.focus({preventScroll:true})}
+  function close(){if(!pop)return;pop.classList.remove("show");popHide(pop);if(btn)btn.classList.remove("open");btn=null}
+  async function skipDay(d){const L=vids().filter(v=>schedOk(v)&&v.postDate===d&&v.status!=="Posted");
+    if(!await ask(`No posts on ${niceW(d)}?`,`Every slot that day is removed${L.length?` and ${L.length===1?"its post goes":L.length+" posts go"} back to unscheduled`:""}. You can undo it.`,"Remove the day",true))return;
+    const undo={plans:JSON.parse(JSON.stringify(S.settings[PK()]||[])),cplans:JSON.parse(JSON.stringify(S.settings.cplans||[])),vids:L.map(v=>({...v}))};
+    const P=plans();let ex=P.find(p=>p.from===d&&p.to===d);if(ex)ex.times=[];else P.push({from:d,to:d,times:[]});S.settings[PK()]=P;
+    if(!inComm()){const C=cplans();let cx=C.find(p=>p.from===d&&p.to===d);if(cx){cx.days=[0,1,2,3,4,5,6];cx.times=[]}else C.push({from:d,to:d,days:[0,1,2,3,4,5,6],times:[]});S.settings.cplans=C}
+    L.forEach(v=>putVideo({...v,postDate:"",postTime:"",pinned:false},true));putSettings();render();
+    toast(`${niceW(d)}: no posts that day`,"Undo",()=>{S.settings[PK()]=undo.plans;S.settings.cplans=undo.cplans;undo.vids.forEach(v=>putVideo(v,true));putSettings();render()})}
+  document.addEventListener("click",async e=>{const o=e.target.closest&&e.target.closest("#slotPop [data-slm]");
+    if(!o){if(pop&&btn&&!e.target.closest("#slotPop")&&!e.target.closest(".smenu-b"))close();return}
+    const a=o.dataset.slm,v=pop.dataset.id?S.videos[pop.dataset.id]:null,[d,tm,k]=(pop.dataset.slot||"||").split("|");close();
+    if(a==="fmt"&&v){const to=isCar(v)?"Reel":"Carousel";putVideo({...v,format:to});toast(`“${v.title||"Untitled"}” is now a ${to.toLowerCase()}`)}
+    else if(a==="off"&&v){putVideo({...v,postDate:"",postTime:"",pinned:false});toast(`“${v.title||"Untitled"}” is back to unscheduled`)}
+    else if(a==="offslot"&&v){putVideo({...v,postDate:"",postTime:"",pinned:false},true);removeSlot(d,k,tm)}
+    else if(a==="rm"){if(vids().some(x=>kindOf(x)===k&&x.postDate===d&&x.postTime===tm)){toast("Take the post off this slot first");return}removeSlot(d,k,tm)}
+    else if(a==="skip")skipDay(d);
+    else if(a==="del"&&v){if(await ask("Delete this video?",`“${v.title||"Untitled"}” will be removed from the board. This can’t be undone.`))delVideos([v.id])}});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&btn)close()});addEventListener("scroll",()=>{if(btn)close()},{passive:true});
+  return {open,close};
+})();
 // inside an open dialog the page behind is inactive, so the menu moves into that dialog before it opens
 function popShow(pop,anchor){const host=(anchor&&anchor.closest("dialog[open]"))||document.body;if(pop.parentNode!==host){try{if(pop.matches&&pop.matches(":popover-open"))pop.hidePopover()}catch(e){}host.appendChild(pop)}
   if(!pop.showPopover)return;try{if(pop.matches(":popover-open"))pop.hidePopover();pop.showPopover()}catch(e){}}
@@ -4176,8 +4237,8 @@ function mayWrite(id){return isEdAcct()||(isMember()&&myVideos().has(id))}
 function timerMine(o){if(isMember())return myVideos().has(o.id);if(isEdAcct())return o.editBy===S.me||myVideos().has(o.id);
   return !teamOwned().has(o.id)&&!(o.editBy&&o.editBy!==S.me&&helperAcct(o.editBy))&&!(asgOf(o)&&helperAcct(asgOf(o)))}
 let voT=0;function voNote(){if(Date.now()-voT<2500)return;voT=Date.now();toast(isEdAcct()?"You can change the video status on Edit order and Posting schedule":isMember()?"You can change the status of the videos assigned to you":PRIME?"View only. Ask Waleed or Dorota to make changes":"View only. Ask Shibli or Zain to make changes")}
-const VIEW_OK=new Set(["kkUp","kkTake","kkBack","kkSel","kkTakeSel","kkTakeAll","kkView","kkRefresh","kkSignin","dubGo","dubWatch","dubDl","dubMore","tdToggle","tdDel","tdUp","tdClear","tdFilter","tdEdit","schedPrev","shrOpen","shrView","shrDl","shrHide","shrSignin","asgSelf","asgDrop","rawUp","rawSkip","rawDay","rawBack","rawRefresh","rawSignin","rawZip","rawEach","asCat","asOpenSet","asBack","asRefresh","asSignin","asUpload","asView","asPlay","asDl","asDel","asDlAll","asDelSet","wsSwitch","musListen","musLink","musClear","musJob","edWho","viewDraft","viewCar","tripGo","tripOpen","tripWho","tripCopy","copy","days","dialBack","dialTry","dialType","dlBackup","fclear","ffmt","fnolink","fnopil","fsched","fst","goShoots","goTab","grpToggle","histView","hrange","ideaArch","ideaCopy","ideaPil","ideaType","mExport","mOut","mday","mnav","more","newWin","openCmd","osnOn","osnTest","ovGo","ovMode","ovStatus","plByDay","plMode","playWrapped","printSum","rowMore","schedToday","shView","sumMode","sview","testAlert","vaultLock","vaultOpen","vcopy","viewScript","vshow","clearSel","chpw","freshLoad"]);
-const VIEW_FIELDS=["live","plr","sumr","ovr","opt","schedgo","todo","dubq","dubf"];
+const VIEW_OK=new Set(["dubSub","dubLang","dubDays","dubShuffle","dubPosted","dubOff","dubCfg","dubCfgDone","dubCfgAdd","dubCfgRm","kkUp","kkTake","kkBack","kkSel","kkTakeSel","kkTakeAll","kkView","kkRefresh","kkSignin","dubGo","dubWatch","dubDl","dubMore","tdToggle","tdDel","tdUp","tdClear","tdFilter","tdEdit","schedPrev","shrOpen","shrView","shrDl","shrHide","shrSignin","asgSelf","asgDrop","rawUp","rawSkip","rawDay","rawBack","rawRefresh","rawSignin","rawZip","rawEach","asCat","asOpenSet","asBack","asRefresh","asSignin","asUpload","asView","asPlay","asDl","asDel","asDlAll","asDelSet","wsSwitch","musListen","musLink","musClear","musJob","edWho","viewDraft","viewCar","tripGo","tripOpen","tripWho","tripCopy","copy","days","dialBack","dialTry","dialType","dlBackup","fclear","ffmt","fnolink","fnopil","fsched","fst","goShoots","goTab","grpToggle","histView","hrange","ideaArch","ideaCopy","ideaPil","ideaType","mExport","mOut","mday","mnav","more","newWin","openCmd","osnOn","osnTest","ovGo","ovMode","ovStatus","plByDay","plMode","playWrapped","printSum","rowMore","schedToday","shView","sumMode","sview","testAlert","vaultLock","vaultOpen","vcopy","viewScript","vshow","clearSel","chpw","freshLoad"]);
+const VIEW_FIELDS=["live","plr","sumr","ovr","opt","schedgo","todo","dubq","dubf","dubslot","dubc"];
 // Waleed and Hamza also use PB Downloader and the editing timer
 const HELPER_OK=new Set(["startEdit","dlAdd","dlDo","dlQ","dlCk","dlClear","dlRetry","dlVideo","pauseEdit","resumeEdit","pauseAll","resumeAll","upDraft"]);
 function isViewField(el){const d=el&&el.dataset||{};return VIEW_FIELDS.some(k=>k in d)||el.type==="search"||!!(el.closest&&el.closest("#login,#cmd,.tpw,.vault-form"))||!!((helperAcct()||dlOnly())&&el.closest&&el.closest(".dl-panel"))||!!(el.closest&&el.closest(".mus-panel,#musDlg"))}
@@ -4911,11 +4972,11 @@ function vSchedule(){
       `${openLink(v,"Open")}${dlBtn(v)}`:
       (isCar(v)&&v.car&&v.car.folderId?carView(v):draftBtn(v));
     const sl=d?`${d}|${tm}|${k}`:"";
-    return `<div class="slot filled${k==="C"?" car":""}"${d?` data-slot="${sl}"`:""} data-drag-id="${v.id}"><div class="grip" title="Drag to move">⋮⋮</div><div class="tm">${label}${k==="C"?`<span class="kind">Carousel</span>`:v.pillar?`<span class="kind pk" style="--pc:${pillarColor(v.pillar)}">${esc(v.pillar)}</span>`:`<span class="kind pk none">No pillar</span>`}</div><div class="ttl"><b>${esc(v.title||"Untitled")}</b>${asgTag(v)}${MUS.musicTag(v)}<small>${v.shotDate?"Shot "+esc(nice(v.shotDate)):isComm(v)?"Community post":"No shot date"}${tags}</small></div><div class="stc">${linkArea?`<span class="stl">${linkArea}</span>`:""}${statusSelect(v)}</div><div>${lockCtl(v)}</div><div class="mv2"></div><div><button class="xbtn" data-act="unassign" data-id="${v.id}" aria-label="Remove from schedule" title="Remove">×</button></div></div>`;
+    return `<div class="slot filled${k==="C"?" car":""}"${d?` data-slot="${sl}"`:""} data-drag-id="${v.id}"><div class="grip" title="Drag to move">⋮⋮</div><div class="tm">${label}${k==="C"?`<span class="kind">Carousel</span>`:v.pillar?`<span class="kind pk" style="--pc:${pillarColor(v.pillar)}">${esc(v.pillar)}</span>`:`<span class="kind pk none">No pillar</span>`}</div><div class="ttl"><b>${esc(v.title||"Untitled")}</b>${asgTag(v)}${MUS.musicTag(v)}<small>${v.shotDate?"Shot "+esc(nice(v.shotDate)):isComm(v)?"Community post":"No shot date"}${tags}</small></div><div class="stc">${linkArea?`<span class="stl">${linkArea}</span>`:""}${statusSelect(v)}</div><div>${lockCtl(v)}</div><div class="mv2"></div><div>${viewOnly()?"":`<button class="xbtn smenu-b" data-act="slotMenu" data-id="${v.id}" data-slot="${sl}" aria-label="More options" title="More options"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>`}</div></div>`;
   };
   const optsP=req=>{const a=freeR.filter(v=>v.pillar===req),b=freeR.filter(v=>v.pillar!==req);
     return `<option value="">Add ${esc(req)}…</option>`+a.map(v=>`<option value="${v.id}">${esc(v.title||"Untitled")} (${v.status})</option>`).join("")+(b.length&&S.settings.pillarForce?`<optgroup label="Other pillars">${b.map(v=>`<option value="${v.id}">${esc(v.title||"Untitled")} · ${esc(v.pillar||"no pillar")}</option>`).join("")}</optgroup>`:"")};
-  const emptyRow=(d,tm,k)=>{const req=k==="R"?slotPillar(d,tm):null;return `<div class="slot empty${k==="C"?" car":""}" data-slot="${d}|${tm}|${k}"><div class="grip" aria-hidden="true"></div><div class="tm">${fmtT(tm)}${k==="C"?`<span class="kind">Carousel</span>`:req?`<span class="kind pk" style="--pc:${pillarColor(req)}">${esc(req)}</span>`:""}</div><div><select class="assign" data-assign="${d}|${tm}" aria-label="Add at ${fmtT(tm)}">${k==="C"?optsC:req?optsP(req):optsR}</select></div><div></div><div></div><div></div><div>${d>=today()?`<button class="xbtn" data-act="rmSlot" data-slot="${d}|${tm}|${k}" aria-label="Remove this slot" title="Remove this slot">×</button>`:""}</div></div>`};
+  const emptyRow=(d,tm,k)=>{const req=k==="R"?slotPillar(d,tm):null;return `<div class="slot empty${k==="C"?" car":""}" data-slot="${d}|${tm}|${k}"><div class="grip" aria-hidden="true"></div><div class="tm">${fmtT(tm)}${k==="C"?`<span class="kind">Carousel</span>`:req?`<span class="kind pk" style="--pc:${pillarColor(req)}">${esc(req)}</span>`:""}</div><div><select class="assign" data-assign="${d}|${tm}" aria-label="Add at ${fmtT(tm)}">${k==="C"?optsC:req?optsP(req):optsR}</select></div><div></div><div></div><div></div><div>${viewOnly()?"":`<button class="xbtn smenu-b" data-act="slotMenu" data-slot="${d}|${tm}|${k}" aria-label="More options" title="More options"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>`}</div></div>`};
   const free=[...freeR,...freeC];
   if(S.schedView==="month")return schedShell(free,monthView());
   let html="";
@@ -5513,7 +5574,7 @@ function upPaint(){let el=document.getElementById("upPill");
     const total=j.file&&j.file.size,p=total?Math.min(100,Math.floor(100*j.sent/total)):100,busy=["Starting","Uploading","Saving"].includes(j.state);
     const cls="up-j "+j.state.toLowerCase();if(c.className!==cls)c.className=cls;
     const set=(sel,prop,val)=>{const x=c.querySelector(sel);if(x[prop]!==val)x[prop]=val;return x};
-    set(".up-h b","textContent",j.title);set(".up-h span","textContent",j.kind==="asset"?"assets":j.kind==="raw"?"raw footage":j.kind==="dub"?"Hindi dub":j.kind==="karak"?"Karak clips":j.kind==="final"?"final":j.kind==="carousel"?"photos":"draft");
+    set(".up-h b","textContent",j.title);set(".up-h span","textContent",j.kind==="asset"?"assets":j.kind==="raw"?"raw footage":j.kind==="dub"?"dub":j.kind==="karak"?"Karak clips":j.kind==="final"?"final":j.kind==="carousel"?"photos":"draft");
     set(".up-l","innerHTML",j.state==="Failed"?`<span class="up-bad">${esc(j.error)}</span>`:j.state==="Sent"?`<span class="up-ok">✓ ${esc(j.msg||"Uploaded")}</span>`:j.state==="Uploading"?`<b class="up-p">${p}%</b> · ${fmtMB(j.sent)} of ${fmtMB(total)}`:j.state==="Saving"?(j.file?"Finishing…":"Saving the approved draft as the final…"):"Starting…");
     const bar=c.querySelector(".up-bar");bar.hidden=!busy;bar.classList.toggle("busy",busy&&!j.file);const w=(j.state==="Starting"?3:j.state==="Saving"?100:p)+"%";if(bar.firstChild.style.width!==w)bar.firstChild.style.width=w;
     c.querySelector(".up-x").hidden=busy;
@@ -7114,13 +7175,17 @@ function autoPromote(){if(!spOn()||!isEditor()||viewOnly())return;
     if(PRIME&&(v.editedBy||v.draft.by||"")!==S.me)return;
     if(!(v.status==="Approved"||(v.status==="Ready"&&v.approvedAt)))return;if(v.finalPending&&Date.now()-v.finalPending<180000)return;if(!canUp(v))return;
     PROMO_TRIED.add(v.id);putVideo({...v,finalPending:Date.now()},true);spPromoteDraft(v.id)})}
+let BOOT_AT=0;   // v148: when the board finished loading; pop-ups stay quiet for the first moments
+function bootQuiet(){return !BOOT_AT||Date.now()-BOOT_AT<20000}
+let ALERT_BOOT=true;
 function checkAlerts(){
   updateBell();
   if(!loaded)return;
   try{autoPromote()}catch(_){}
   autoPostScheduled();
   loadSeen();const L=myAlerts();
-  if(!SEEN){SEEN=new Set(L.map(x=>alertKey(x.v,x.k)));saveSeen();return} // first visit: no flood
+  if(!SEEN){SEEN=new Set(L.map(x=>alertKey(x.v,x.k)));saveSeen();ALERT_BOOT=false;return} // first visit: no flood
+  if(ALERT_BOOT){ALERT_BOOT=false;L.forEach(x=>SEEN.add(alertKey(x.v,x.k)));saveSeen();return} // opening or refreshing: nothing pops up, the bell still lists them
   const fresh=L.filter(x=>!SEEN.has(alertKey(x.v,x.k))&&!document.getElementById(alId(x.v,x.k)));
   if(!fresh.length)return;
   fresh.forEach((x,i)=>setTimeout(()=>{showAlert(x.v,x.k);osNotify(x.v,x.k)},i*180));
@@ -7809,6 +7874,7 @@ document.addEventListener("click",async e=>{
     if(v&&j>=0&&j<L.length){const before=rowRects();swapInto(v.id,L[j]);flip(before,v.id,before[v.id])}
   }
   else if(act==="pin"){const v=S.videos[b.dataset.id];if(v)putVideo({...v,pinned:!v.pinned})}
+  else if(act==="slotMenu"){SLM.open(b);return}
   else if(act==="unassign"){const v=S.videos[b.dataset.id];if(v)putVideo({...v,postDate:"",postTime:"",pinned:false})}
   else if(act==="addPlan"){
     const P=plans();const last=P[P.length-1]||{from:today(),times:["15:00","18:00"]};
@@ -7993,7 +8059,7 @@ async function startSession(t,user){
   S.me=String(user||"").toLowerCase();
 
   if(dlOnly()){ // Downloader-only account: never loads the board
-    S.videos={};S.shoots={};S.scripts={};S.profiles={};S.ideas={};S.tab="dubs";loaded=true;document.body.classList.remove("fbloading");clearTimeout(window.__slowT);render();
+    S.videos={};S.shoots={};S.scripts={};S.profiles={};S.ideas={};S.tab="dubs";loaded=true;BOOT_AT=Date.now();document.body.classList.remove("fbloading");clearTimeout(window.__slowT);render();
     $("#sync").textContent="Connected.";rawSafe(()=>DUB.start());return}
   const fresh=cached&&cached.user===S.me&&cached.since&&Date.now()-(cached.savedAt||0)<5*86400e3;
   if(cached&&cached.user===S.me&&!loaded){S.videos={};S.shoots={};S.scripts={};S.profiles={};S.ideas={};CROWS.clear();cached.rows.forEach(applyDoc);restorePendingLocal();render();$("#sync").textContent="Updating…"}
@@ -8008,17 +8074,16 @@ async function startSession(t,user){
     else{
       r=await call("loadAll",token);S.videos={};S.shoots={};S.scripts={};S.profiles={};S.ideas={};CROWS.clear();r.rows.forEach(applyDoc);since=r.now-60000;
     }
-    loaded=true;document.body.classList.remove("fbloading");clearTimeout(window.__slowT);restorePendingLocal();render();checkAlerts();cacheRow({collection:"_",id:"_",deleted:true});
+    loaded=true;BOOT_AT=Date.now();document.body.classList.remove("fbloading");clearTimeout(window.__slowT);restorePendingLocal();render();checkAlerts();cacheRow({collection:"_",id:"_",deleted:true});
     if(fresh)setTimeout(()=>{call("loadAll",token).then(f=>{f.rows.forEach(applyDoc);const ids=new Set(f.rows.map(x=>x.collection+"/"+x.id));
       ["videos","shoots","scripts","ideas"].forEach(c=>Object.keys(S[c]||{}).forEach(id=>{const k=c+"/"+id;if(!ids.has(k)&&!pending.has(k)&&!inflight.has(k)){delete S[c][id];CROWS.delete(k)}}));render()}).catch(()=>{})},20000);
     $("#sync").textContent="Connected. Changes save automatically and reach your team instantly.";
     /* welcome burst: tiny lime particles from the header on first connect */
-    if(!lsGet("seb-welcomed-today")||lsGet("seb-welcomed-today")!==today()){lsSet("seb-welcomed-today",today());
+    if(false){lsSet("seb-welcomed-today",today());
       if(!RM)setTimeout(()=>{const h=document.querySelector("header.top h1");if(h){const r=h.getBoundingClientRect();confetti({left:r.left+r.width/2,top:r.top+r.height/2,width:0,height:0},18)}},800)}
-    wrappedOffer();
     setTimeout(backfillShoots,4000);
     setTimeout(()=>{loadTeam(true);loadBackups(true)},1500);
-    if(OSN&&Notification.permission==="default"&&!lsGet("seb-asked-osn")&&!PHONE()){lsSet("seb-asked-osn","1");setTimeout(()=>toast("Get Windows notifications for reviews and posting times?","Turn on",askNotif),2500)}
+    if(false){lsSet("seb-asked-osn","1");setTimeout(()=>toast("Get Windows notifications for reviews and posting times?","Turn on",askNotif),2500)}
     clearTimeout(pollT);schedulePoll();
   }catch(e){document.body.classList.remove("fbloading");clearTimeout(window.__slowT);
     const msg=String(e&&e.message||"");
@@ -8574,7 +8639,7 @@ const ARC=(()=>{let d=null;
 
 /* ================= v107: overdue posts — a live timer at the top right of every tab, and a popup when the app opens ================= */
 const OD=(()=>{
-  let pill=null,dlg=null,shownOnLoad=false,lastSig="";
+  let pill=null,dlg=null,shownOnLoad=true,lastSig="";
   const dueMs=v=>new Date(v.postDate+"T"+(v.postTime||"23:59")+":00").getTime();
   function list(){const now=Date.now();return vids().filter(v=>v.postDate&&v.status!=="Posted"&&dueMs(v)<=now).sort((a,b)=>dueMs(b)-dueMs(a))}
   function fmt(ms,secs){const s=Math.max(0,Math.floor(ms/1000)),m=Math.floor(s/60),h=Math.floor(m/60),d=Math.floor(h/24);
@@ -8962,7 +9027,7 @@ const RVR=(()=>{
     const L=waiting();if(!L.length){lsSet(KEY,null);const c=document.getElementById("al-rvremind");if(c&&!c.dataset.closing)closeAlert(c);return}
     const last=+(lsGet(KEY)||0),now=Date.now();
     // the clock starts when something is waiting; the first nudge comes 20 minutes later (the new-review pop-up covers the start)
-    if(!last){lsSet(KEY,String(now));return}
+    if(!last||bootQuiet()){lsSet(KEY,String(now));return}
     if(now-last<EVERY())return;
     lsSet(KEY,String(now));card(L);notify(L);try{chime()}catch(_){}}
   document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-rvr]");if(!b)return;const el=b.closest(".alert");
@@ -9180,6 +9245,7 @@ const RAW=(()=>{
   function skip(d){if(!canSkip())return;recs(d).forEach(s=>{if(s.rawNeed)putShoot({...s,rawNeed:false,rawSkip:S.me||""},true)});markSeen(d);render();toast(`${niceW(d)}: no raw upload needed`)}
   // ---------- the pop-up on Shibli's and Hamza's screens ----------
   function tick(){if(!canUp()||!spOn())return paintBadge();paintBadge();
+    if(bootQuiet()){pending().forEach(markSeen);return}
     if(document.querySelector("dialog[open]")||isTyping())return;
     const d=pending().find(d=>!seen().has(d)&&!st.busy[d]&&Date.now()-((needOf(d)||{}).rawAt||0)<4*86400000);
     if(d){markSeen(d);openUp(d,true)}}
@@ -9415,6 +9481,7 @@ const SHR=(()=>{
     try{F.db.collection("shares").where("to","==",me).onSnapshot(snap=>{st.list=(snap.docs||[]).map(d=>{try{const x=d.data();return x.x?null:{id:d.id,...JSON.parse(x.j)}}catch(_){return null}}).filter(Boolean).sort((a,b)=>b.at-a.at);fresh();paint()},err=>{console.warn("shares",err);st.on=false})}catch(e){st.on=false}}
   function mine(){const h=rd(HIDE_K);return st.list.filter(s=>!h.has(s.id))}
   function fresh(){const seen=rd(SEEN_K),box=$("#alerts");if(!box)return;
+    if(bootQuiet()){mine().forEach(s=>seen.add(s.id));wr(SEEN_K,seen);return}
     mine().filter(s=>!seen.has(s.id)&&Date.now()-s.at<7*86400000).slice(0,3).forEach(s=>{seen.add(s.id);if(document.getElementById("al-shr-"+s.id))return;
       const el=document.createElement("div");el.className="alert al-review al-shr";el.id="al-shr-"+s.id;el.setAttribute("role","alert");
       el.innerHTML=`<div class="al-top"><span class="al-pill">Shared with you</span><button class="al-x" data-shra="x" aria-label="Dismiss">×</button></div><b class="al-t">${esc(s.title)}</b>
@@ -9511,33 +9578,60 @@ const TODO=(()=>{
   return {panel,load,badge,count,st};
 })();
 
-/* ================= v145: Hindi dubs — Aman uploads Hindi versions of older videos; Zain gets a notification and can watch or download them ================= */
+/* ================= v148: Dubbing — Aman uploads Hindi and Arabic dubs; each one lands on the dubbing posting schedule; Zain watches, downloads and posts them ================= */
 const DUB=(()=>{
-  const DUBBERS=["aman"],WATCH=["zain","shibili"];
+  const DUBBERS=["aman"],WATCH=["zain","shibili"],EDIT=["zain","shibili"];
   const FOLDER_URL="https://milelemotors.sharepoint.com/:f:/r/sites/milelecentralhub-Milele-MarketingDepartment/Shared%20Documents/Milele%20-%20Marketing%20Department/Fahad%27s%20Personal%20Branding/Hindi%20Dubbed";
-  const st={list:[],on:false,q:"",busy:null,more:40};
+  const DEF_CFG={langs:[{name:"Hindi",times:["18:00"]},{name:"Arabic",times:["21:00"]}],days:14};
+  const st={list:[],cfg:null,on:false,q:"",busy:null,more:40,sub:null,days:14,lang:"",editCfg:false};
   const SEEN_K="pb-dub-seen2";
   const on=()=>!PRIME;
   const isDubber=()=>DUBBERS.includes(S.me||"");
-  const folder=()=>String(S.settings.spDubs||"").trim().replace(/^\/+|\/+$/g,"")||spRoot()+"/Hindi Dubbed";
+  const canEdit=()=>EDIT.includes(S.me||"");
+  const cfg=()=>st.cfg||DEF_CFG;
+  const langs=()=>(cfg().langs||[]).filter(l=>l&&l.name);
+  const langOf=d=>d.lang||"Hindi";
+  const folderFor=l=>spRoot()+"/"+spName(l)+" Dubbed";
   const rd=()=>{try{return JSON.parse(localStorage.getItem(SEEN_K)||"{}")}catch(_){return {}}};
   const wr=o=>{try{localStorage.setItem(SEEN_K,JSON.stringify(o))}catch(_){}};
   const isNew=d=>!isDubber()&&d.by!==S.me&&!rd()[d.id];
   const ago=t=>{const m=Math.round((Date.now()-t)/60000);return m<1?"just now":m<60?m+" min ago":m<1440?Math.round(m/60)+" h ago":niceW(new Date(t).toISOString().slice(0,10))};
+  const LC=["#E8833A","#2E9E6B","#5B7FD1","#8B72CF","#D0694A"];
+  const lcol=l=>{const i=langs().findIndex(x=>x.name===l);return LC[(i<0?0:i)%LC.length]};
+  const ltag=l=>`<span class="dub-lang" style="--lc:${lcol(l)}">${esc(l)}</span>`;
   // ---------- data ----------
+  const db=()=>fbBoot().db.collection("dubs");
+  async function save(d){const {id,...rec}=d;await db().doc(id).set({j:JSON.stringify(rec),u:Date.now(),x:false,by:S.me||""})}
+  function put(d){const i=st.list.findIndex(x=>x.id===d.id);if(i<0)st.list.unshift(d);else st.list[i]=d;save(d).catch(e=>toast(/permission/i.test(String(e&&(e.code||e.message)))?"Firebase rules need the update from Claude":"Couldn’t save that change"));paint()}
+  async function saveCfg(c){st.cfg=c;paint();try{await db().doc("_config").set({j:JSON.stringify(c),u:Date.now(),x:false,by:S.me||""})}catch(e){toast("Couldn’t save the dubbing plan")}}
   function start(){if(st.on||!on())return;let F;try{F=fbBoot()}catch(_){return}if(!F||!F.db)return;st.on=true;let first=true;
-    try{F.db.collection("dubs").onSnapshot(snap=>{const L=[];(snap.docs||[]).forEach(d=>{try{const x=d.data();if(x.x)return;const r={...JSON.parse(x.j),id:d.id};if(r.itemId)L.push(r)}catch(_){}});
-      st.list=L.sort((a,b)=>b.at-a.at);notify(first);first=false;paint()},err=>{console.warn("dubs",err);st.on=false;st.err=true;paint()})}catch(_){st.on=false}}
-  // ---------- notifications for Zain and Shibli ----------
-  function notify(firstLoad){if(!WATCH.includes(S.me||"")||isDubber())return;const box=$("#alerts");if(!box)return;
-    st.list.filter(d=>isNew(d)&&Date.now()-d.at<(firstLoad?3:14)*86400000).slice(0,3).forEach(d=>{
+    try{F.db.collection("dubs").onSnapshot(snap=>{const L=[];(snap.docs||[]).forEach(d=>{try{const x=d.data();if(x.x)return;const r={...JSON.parse(x.j),id:d.id};if(d.id==="_config"){st.cfg=r;return}if(r.itemId)L.push(r)}catch(_){}});
+      st.list=L.sort((a,b)=>b.at-a.at);if(first||bootQuiet())popped(L);else notify();first=false;paint()},err=>{console.warn("dubs",err);st.on=false;st.err=true;paint()})}catch(_){st.on=false}}
+  // ---------- schedule ----------
+  function slotsOn(d){const out=[];langs().forEach(l=>(l.times||[]).forEach(tm=>out.push({d,tm,lang:l.name})));return out.sort((a,b)=>a.tm.localeCompare(b.tm)||a.lang.localeCompare(b.lang))}
+  const at=(d,tm,lang)=>st.list.find(x=>x.postDate===d&&x.postTime===tm&&langOf(x)===lang);
+  const open=(s)=>{const t=today();return s.d>t||(s.d===t&&s.tm>nowHM())};
+  function place(dub,taken){const t=today();for(let i=0;i<90;i++){const d=addDays(t,i);for(const s of slotsOn(d)){if(s.lang!==langOf(dub)||!open(s))continue;const k=s.d+"|"+s.tm+"|"+s.lang;if(taken.has(k)||at(s.d,s.tm,s.lang))continue;taken.add(k);return s}}return null}
+  function autoPlace(dub){const s=place(dub,new Set());if(!s)return dub;return {...dub,postDate:s.d,postTime:s.tm}}
+  function reshuffle(){const t=today(),nowT=nowHM();const movable=st.list.filter(x=>!x.posted&&!x.pinned&&(!x.postDate||x.postDate>t||(x.postDate===t&&(x.postTime||"")>nowT)));
+    const keep=new Set(movable.map(x=>x.id));const tmp=st.list.map(x=>keep.has(x.id)?{...x,postDate:"",postTime:""}:x);const old=st.list;st.list=tmp;
+    const order=movable.slice().sort((a,b)=>a.at-b.at);let n=0;const taken=new Set();
+    order.forEach(x=>{const cur=st.list.find(y=>y.id===x.id);const s=place(cur,taken);const nx={...cur,postDate:s?s.d:"",postTime:s?s.tm:""};const i=st.list.findIndex(y=>y.id===x.id);st.list[i]=nx;if(s)n++});
+    st.list.forEach(x=>{const o=old.find(y=>y.id===x.id);if(o&&(o.postDate!==x.postDate||o.postTime!==x.postTime))save(x).catch(()=>{})});
+    paint();toast(n?`Reshuffled. ${n} dub${n===1?"":"s"} placed`:"Nothing to place yet")}
+  // ---------- notifications ----------
+  const POP_K="pb-dub-popped";
+  function popped(L){try{const o=JSON.parse(localStorage.getItem(POP_K)||"{}");L.forEach(d=>o[d.id]=1);localStorage.setItem(POP_K,JSON.stringify(o))}catch(_){}}
+  function wasPopped(id){try{return !!JSON.parse(localStorage.getItem(POP_K)||"{}")[id]}catch(_){return false}}
+  function notify(){if(!WATCH.includes(S.me||"")||isDubber())return;const box=$("#alerts");if(!box)return;
+    const L=st.list.filter(d=>isNew(d)&&!wasPopped(d.id)&&Date.now()-d.at<14*86400000).slice(0,3);popped(L);L.forEach(d=>{
       if(document.getElementById("al-dub-"+d.id))return;
       const el=document.createElement("div");el.className="alert al-review al-dub";el.id="al-dub-"+d.id;el.setAttribute("role","alert");
-      el.innerHTML=`<div class="al-top"><span class="al-pill">Hindi dub ready</span><button class="al-x" data-duba="x" aria-label="Dismiss">×</button></div><b class="al-t">${esc(d.title||"Untitled")}</b>
-        <small>${esc(nameOf(d.by||"aman"))} uploaded the Hindi version.${d.note?` “${esc(d.note)}”`:""}</small>
+      el.innerHTML=`<div class="al-top"><span class="al-pill">${esc(langOf(d))} dub ready</span><button class="al-x" data-duba="x" aria-label="Dismiss">×</button></div><b class="al-t">${esc(d.title||"Untitled")}</b>
+        <small>${esc(nameOf(d.by||"aman"))} uploaded the ${esc(langOf(d))} version${d.postDate?`. It’s on the schedule for ${esc(niceW(d.postDate))}, ${esc(fmtT(d.postTime))}`:""}.</small>
         <div class="al-btns"><button class="al-done" data-duba="x">Later</button><button class="al-open" data-duba="watch" data-did="${esc(d.id)}">▶ Watch</button></div>`;
       const bar=box.querySelector(".al-bar");if(bar)bar.after(el);else box.prepend(el);try{alertsLayout()}catch(_){}try{chime()}catch(_){}
-      try{if(osOn()&&document.hidden)new Notification("Hindi dub ready",{body:`${nameOf(d.by||"aman")} uploaded the Hindi version of ${d.title}`,icon:"icon-192.png",tag:"dub-"+d.id})}catch(_){}})}
+      try{if(osOn()&&document.hidden)new Notification(`${langOf(d)} dub ready`,{body:`${nameOf(d.by||"aman")} uploaded ${d.title}`,icon:"icon-192.png",tag:"dub-"+d.id})}catch(_){}})}
   function markSeen(id){const s=rd();s[id]=1;wr(s);const el=document.getElementById("al-dub-"+id);if(el)try{closeAlert(el)}catch(_){el.remove()}paint()}
   document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-duba]");if(!b)return;const el=b.closest(".alert");
     if(b.dataset.duba==="watch")watch(b.dataset.did);if(el)try{closeAlert(el)}catch(_){el.remove()}});
@@ -9550,60 +9644,98 @@ const DUB=(()=>{
     try{const it=await itemOf(d);const u=it["@microsoft.graph.downloadUrl"];if(!u)throw new Error("No download link");saveUrl(u,it.name);markSeen(id)}catch(e){toast(e.message||"Couldn’t download it")}}
   // ---------- uploading ----------
   const F={file:null};
-  const nameFor=(t,f)=>spName(`${t} (Hindi)`).slice(0,120)+((/\.[a-z0-9]{2,4}$/i.exec(f.name)||[".mp4"])[0].toLowerCase());
+  const nameFor=(t,l,f)=>spName(`${t} (${l})`).slice(0,120)+((/\.[a-z0-9]{2,4}$/i.exec(f.name)||[".mp4"])[0].toLowerCase());
+  const curLang=()=>st.lang&&langs().some(l=>l.name===st.lang)?st.lang:(langs()[0]||{name:"Hindi"}).name;
   function canGo(){const t=($("#dubTitle")||{}).value||"";return !!(F.file&&t.trim()&&!st.busy)}
   function refreshForm(){const g=$("#dubGo");if(g)g.disabled=!canGo();const p=$("#dubPick");if(p)p.textContent=F.file?`${F.file.name} · ${AS.sizeTx(F.file.size)}`:"Drop the dubbed video here";
-    const to=$("#dubTo"),t=(($("#dubTitle")||{}).value||"").trim();if(to)to.innerHTML=F.file&&t?`Saves to SharePoint › Hindi Dubbed › <b>${esc(nameFor(t,F.file))}</b>`:`Saves to SharePoint › Fahad’s Personal Branding › Hindi Dubbed`}
-  async function go(){if(!canGo())return;const title=$("#dubTitle").value.trim(),note=(($("#dubNote")||{}).value||"").trim(),f=F.file;if(!await needMs())return;
-    const job={id:"d"+Date.now(),kind:"dub",title:`Hindi · ${title}`,file:{size:f.size},sent:0,state:"Starting"};job.retry=()=>run(job,title,note,f);UP.list.push(job);run(job,title,note,f)}
-  async function run(job,title,note,f){Object.assign(job,{sent:0,state:"Starting",error:""});st.busy=job;upPaint();paint();
-    try{const drive=await spDrive(),fo=folder();await spEnsure(drive,fo);job.state="Uploading";upPaint();
-      const name=nameFor(title,f);
+    const to=$("#dubTo"),t=(($("#dubTitle")||{}).value||"").trim(),l=curLang();if(to)to.innerHTML=F.file&&t?`Saves to SharePoint › ${esc(l)} Dubbed › <b>${esc(nameFor(t,l,F.file))}</b>`:`Saves to SharePoint › Fahad’s Personal Branding › ${esc(l)} Dubbed`}
+  async function go(){if(!canGo())return;const title=$("#dubTitle").value.trim(),note=(($("#dubNote")||{}).value||"").trim(),lang=curLang(),f=F.file;if(!await needMs())return;
+    const job={id:"d"+Date.now(),kind:"dub",title:`${lang} · ${title}`,file:{size:f.size},sent:0,state:"Starting"};job.retry=()=>run(job,title,note,lang,f);UP.list.push(job);run(job,title,note,lang,f)}
+  async function run(job,title,note,lang,f){Object.assign(job,{sent:0,state:"Starting",error:""});st.busy=job;upPaint();paint();
+    try{const drive=await spDrive(),fo=folderFor(lang);await spEnsure(drive,fo);job.state="Uploading";upPaint();
+      const name=nameFor(title,lang,f);
       const ses=await gjson(`/drives/${drive}/root:/${encP(fo+"/"+name)}:/createUploadSession`,{method:"POST",body:{item:{"@microsoft.graph.conflictBehavior":"rename"}}});
       let item=null;
       for(let a=0;a<f.size;a+=SP_CHUNK){const b=Math.min(f.size,a+SP_CHUNK);let tries=0;
         for(;;){try{const j=await putChunk(ses.uploadUrl,f,a,b,n=>{job.sent=n;upPaintSoon();busySoon()});if(j&&j.id)item=j;break}
           catch(err){if(++tries>4||(err.status&&err.status<500&&err.status!==429))throw err;await new Promise(r=>setTimeout(r,2000*tries))}}}
       if(!item)throw new Error("SharePoint didn’t confirm the file");
-      const now=Date.now(),id="d"+now.toString(36),rec={title,note,itemId:item.id,drive,name:item.name||name,size:f.size,webUrl:item.webUrl||"",by:S.me||"",at:now};
-      await fbBoot().db.collection("dubs").doc(id).set({j:JSON.stringify(rec),u:now,x:false,by:S.me||""});
-      if(!st.list.some(x=>x.id===id))st.list.unshift({...rec,id});
-      F.file=null;st.busy=null;job.state="Sent";job.msg=`Saved to Hindi Dubbed › ${rec.name}`;upPaint();
+      const now=Date.now(),id="d"+now.toString(36);
+      let rec={id,title,note,lang,itemId:item.id,drive,name:item.name||name,size:f.size,webUrl:item.webUrl||"",by:S.me||"",at:now};
+      rec=autoPlace(rec);await save(rec);if(!st.list.some(x=>x.id===id))st.list.unshift(rec);
+      F.file=null;st.busy=null;job.state="Sent";job.msg=`Saved to ${lang} Dubbed › ${rec.name}`;upPaint();
       const ti=$("#dubTitle"),no=$("#dubNote");if(ti)ti.value="";if(no)no.value="";paint();
-      toast(`Uploaded. ${nameOf("zain")} gets a notification`);setTimeout(()=>{UP.list=UP.list.filter(j=>j!==job);upPaint()},7000)}
+      toast(rec.postDate?`Uploaded and scheduled for ${niceW(rec.postDate)}, ${fmtT(rec.postTime)}`:`Uploaded. ${nameOf("zain")} gets a notification`);setTimeout(()=>{UP.list=UP.list.filter(j=>j!==job);upPaint()},7000)}
     catch(e){st.busy=null;const m=String(e&&(e.code||e.message)||"");job.state="Failed";job.error=/permission/i.test(m)?"Firebase rules need the update from Claude":(e.message||"Upload failed");job.signin=!!e.signin;upPaint();paint();toast(`Upload failed: ${job.error}`)}}
   let bT=0;function busySoon(){if(bT)return;bT=setTimeout(()=>{bT=0;const el=$("#dubProg"),j=st.busy;if(el&&j){const p=j.file.size?j.sent/j.file.size:0;el.style.setProperty("--p",p);el.querySelector("small").textContent=`Uploading ${Math.round(p*100)}% · ${AS.sizeTx(j.sent)} of ${AS.sizeTx(j.file.size)}`}},250)}
-  // ---------- the tab ----------
-  function upCard(){const j=st.busy;
-    return `<div class="dub-up-card"><h3>Upload a Hindi dub</h3>
+  // ---------- views ----------
+  function upCard(){const j=st.busy,l=curLang();
+    return `<div class="dub-up-card"><h3>Upload a dub</h3>
+      <div class="dub-langs" role="group" aria-label="Language">${langs().map(x=>`<button type="button" class="dub-lb${x.name===l?" on":""}" data-act="dubLang" data-l="${esc(x.name)}" aria-pressed="${x.name===l}" style="--lc:${lcol(x.name)}">${esc(x.name)}</button>`).join("")}</div>
       <div class="dub-form"><label class="field"><span class="as-lbl">Video title</span><input type="text" id="dubTitle" data-dubf="1" placeholder="e.g. Why buy a Nissan Patrol" maxlength="140" autocomplete="off"${j?" disabled":""}></label>
-        <label class="field"><span class="as-lbl">Note for Zain (optional)</span><input type="text" id="dubNote" data-dubf="1" placeholder="e.g. Posted on 12 March" maxlength="200" autocomplete="off"${j?" disabled":""}></label></div>
+        <label class="field"><span class="as-lbl">Note for Zain (optional)</span><input type="text" id="dubNote" data-dubf="1" placeholder="e.g. Original posted on 12 March" maxlength="200" autocomplete="off"${j?" disabled":""}></label></div>
       ${j?`<div class="rw-zip" id="dubProg" style="--p:${j.file.size?j.sent/j.file.size:0}"><small>Uploading ${Math.round(100*(j.file.size?j.sent/j.file.size:0))}% · ${AS.sizeTx(j.sent)} of ${AS.sizeTx(j.file.size)}</small><span>Keep this tab open until it finishes</span></div>`:
       `<label class="up-drop as-drop" id="dubDrop"><input type="file" id="dubFile" data-dubf="1" accept="video/*,.mov,.mp4,.m4v" hidden><span class="up-ic"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V5M7 9.5l5-5 5 5M5 19h14"/></svg></span><b id="dubPick">Drop the dubbed video here</b><span>or click to choose the file</span></label>
-      <p class="rw-to" id="dubTo">Saves to SharePoint › Fahad’s Personal Branding › Hindi Dubbed</p>
-      <div class="dub-go"><button class="btn primary" data-act="dubGo" id="dubGo" disabled>⬆ Upload</button></div>`}</div>`}
+      <p class="rw-to" id="dubTo">Saves to SharePoint › Fahad’s Personal Branding › ${esc(l)} Dubbed</p>
+      <div class="dub-go"><span class="sub">It goes on the dubbing schedule by itself.</span><button class="btn primary" data-act="dubGo" id="dubGo" disabled>⬆ Upload</button></div>`}</div>`}
   function row(d){const nw=isNew(d);
-    return `<div class="dub-row${nw?" new":""}"><div class="dub-m"><b>${esc(d.title||"Untitled")}</b><small>${esc(nameOf(d.by||"aman"))} · ${esc(ago(d.at))}${d.size?" · "+AS.sizeTx(d.size):""}${d.note?` · “${esc(d.note)}”`:""}</small></div>
+    return `<div class="dub-row${nw?" new":""}"><div class="dub-m"><b>${ltag(langOf(d))} ${esc(d.title||"Untitled")}</b><small>${esc(nameOf(d.by||"aman"))} · ${esc(ago(d.at))}${d.size?" · "+AS.sizeTx(d.size):""}${d.note?` · “${esc(d.note)}”`:""}${d.posted?" · Posted":d.postDate?` · Scheduled ${esc(niceW(d.postDate))}, ${esc(fmtT(d.postTime))}`:" · Not scheduled"}</small></div>
       <span class="dub-st">${nw?`<span class="tag dub-new">New</span>`:""}</span>
       <div class="dub-a"><button class="btn small${nw?" primary":""}" data-act="dubWatch" data-did="${esc(d.id)}">▶ Watch</button><button class="btn small ghost" data-act="dubDl" data-did="${esc(d.id)}">⬇ Download</button></div></div>`}
-  function panel(){if(!on())return `<section class="panel"><div class="empty"><b>Hindi dubs are on the Personal Branding board</b></div></section>`;
-    setTimeout(start,0);
-    const q=st.q.trim().toLowerCase(),L=q?st.list.filter(d=>String(d.title+" "+(d.note||"")).toLowerCase().includes(q)):st.list,newN=st.list.filter(isNew).length;
-    return `<section class="panel dub-panel" id="dubPanel"><div class="phead"><h2>Hindi dubs</h2><span class="sub">${isDubber()?"Upload each Hindi version here. Zain gets a notification and can watch it straight away.":"Hindi versions of Fahad’s older videos, uploaded by Aman."}</span>
-      <div class="pactions"><a class="btn small ghost" href="${FOLDER_URL}" target="_blank" rel="noopener noreferrer">Open folder in SharePoint</a></div></div>
-      ${isDubber()?upCard():""}
-      <div class="dub-head"><h3>${isDubber()?"Uploaded":"Uploads"} <em>${st.list.length}</em>${newN?` <span class="tag dub-new">${newN} new</span>`:""}</h3>${st.list.length>6?`<input type="search" class="dub-q" data-dubq="1" placeholder="Search" value="${esc(st.q)}" aria-label="Search dubs">`:""}</div>
-      ${st.err?`<div class="empty"><b>Can’t load the dubs yet</b>The Firebase rules need the update from Claude.</div>`:L.length?`<div class="dub-list">${L.slice(0,st.more).map(row).join("")}</div>${L.length>st.more?`<button class="btn small ghost dub-more" data-act="dubMore">Show more (${L.length-st.more})</button>`:""}`:`<div class="empty"><b>${q?"Nothing matches":"No dubs uploaded yet"}</b>${q?"":isDubber()?"Your uploads show up here.":"They show up here as soon as Aman uploads them, and you get a notification."}</div>`}</section>`}
+  function uploads(){const q=st.q.trim().toLowerCase(),L=q?st.list.filter(d=>String(d.title+" "+(d.note||"")+" "+langOf(d)).toLowerCase().includes(q)):st.list;
+    return `${isDubber()?upCard():""}<div class="dub-head"><h3>All uploads <em>${st.list.length}</em></h3>${st.list.length>6?`<input type="search" class="dub-q" data-dubq="1" placeholder="Search" value="${esc(st.q)}" aria-label="Search dubs">`:""}</div>
+      ${L.length?`<div class="dub-list">${L.slice(0,st.more).map(row).join("")}</div>${L.length>st.more?`<button class="btn small ghost dub-more" data-act="dubMore">Show more (${L.length-st.more})</button>`:""}`:`<div class="empty"><b>${q?"Nothing matches":"No dubs uploaded yet"}</b>${q?"":isDubber()?"Your uploads show up here.":"They show up here as soon as Aman uploads them."}</div>`}`}
+  function planCard(){if(!st.editCfg)return "";const L=langs();
+    return `<div class="dub-cfg"><h3>Dubbing plan</h3><p class="sub">Each language gets its own posting times every day. Times separated by commas. Add a time to post more per day.</p>
+      ${L.map((l,i)=>`<div class="dub-cfg-r"><input type="text" value="${esc(l.name)}" data-dubc="name" data-i="${i}" aria-label="Language" maxlength="24"><input type="text" value="${esc((l.times||[]).map(fmtT).join(", "))}" data-dubc="times" data-i="${i}" aria-label="Posting times" placeholder="6:00 PM, 9:00 PM"><span class="cnt">${(l.times||[]).length} a day</span><button class="btn small ghost" data-act="dubCfgRm" data-i="${i}">Remove</button></div>`).join("")}
+      <div class="dub-cfg-f"><button class="btn small" data-act="dubCfgAdd">＋ Add a language</button><span style="flex:1"></span><button class="btn small primary" data-act="dubCfgDone">Done</button></div></div>`}
+  function sched(){const t=today(),N=st.days;let html="";
+    const pool=l=>st.list.filter(x=>!x.postDate&&!x.posted&&langOf(x)===l);
+    for(let i=0;i<N;i++){const d=addDays(t,i),S_=slotsOn(d);const extra=st.list.filter(x=>x.postDate===d&&!S_.some(s=>s.tm===x.postTime&&s.lang===langOf(x)));
+      const rows=S_.map(s=>{const x=at(d,s.tm,s.lang);
+        if(x)return `<div class="slot filled dub-slot${x.posted?" posted":""}"><div class="tm">${fmtT(s.tm)}${ltag(s.lang)}</div><div class="ttl"><b>${esc(x.title||"Untitled")}</b><small>${esc(nameOf(x.by||"aman"))} · uploaded ${esc(ago(x.at))}${x.note?` · “${esc(x.note)}”`:""}</small></div>
+          <div class="dub-a"><button class="btn small ghost" data-act="dubWatch" data-did="${x.id}">▶</button><button class="btn small ghost" data-act="dubDl" data-did="${x.id}" title="Download">⬇</button>${canEdit()?`<button class="btn small${x.posted?" ghost":" primary"}" data-act="dubPosted" data-did="${x.id}">${x.posted?"✓ Posted":"Mark posted"}</button><button class="xbtn" data-act="dubOff" data-did="${x.id}" title="Take off this day" aria-label="Take off this day">×</button>`:x.posted?`<span class="tag dub-ok">Posted</span>`:""}</div></div>`;
+        const P=pool(s.lang);return `<div class="slot empty dub-slot"><div class="tm">${fmtT(s.tm)}${ltag(s.lang)}</div><div>${canEdit()&&P.length?`<select class="assign" data-dubslot="${d}|${s.tm}|${esc(s.lang)}" aria-label="Add ${/^[aeiou]/i.test(s.lang)?"an":"a"} ${esc(s.lang)} dub"><option value="">Add ${/^[aeiou]/i.test(s.lang)?"an":"a"} ${esc(s.lang)} dub…</option>${P.map(x=>`<option value="${x.id}">${esc(x.title)}</option>`).join("")}</select>`:`<span class="sub">${P.length?"Open":"No "+esc(s.lang)+" dub waiting"}</span>`}</div><div></div></div>`}).join("")+
+        extra.map(x=>`<div class="slot filled dub-slot"><div class="tm">${fmtT(x.postTime)||"No time"}${ltag(langOf(x))}</div><div class="ttl"><b>${esc(x.title)}</b><small><span class="tag">Off-plan time</span></small></div><div class="dub-a">${canEdit()?`<button class="xbtn" data-act="dubOff" data-did="${x.id}" title="Take off this day">×</button>`:""}</div></div>`).join("");
+      const filled=S_.filter(s=>at(d,s.tm,s.lang)).length;
+      html+=`<div class="card sday dub-day"><header><h3>${d===t?"Today":d===addDays(t,1)?"Tomorrow":esc(niceW(d))}</h3>${S_.length?`<span class="count${filled<S_.length?" low":""}">${filled}/${S_.length}</span>`:""}</header>${rows||`<div class="carou">No dubbing slots</div>`}</div>`}
+    const waiting=st.list.filter(x=>!x.postDate&&!x.posted).length;
+    return `<div class="dub-sbar"><div class="seg" role="group" aria-label="Days shown">${[7,14,30].map(n=>`<button data-act="dubDays" data-n="${n}" aria-pressed="${N===n}">${n} days</button>`).join("")}</div>
+      ${waiting?`<span class="stat">${waiting} unscheduled</span>`:""}<span style="flex:1"></span>
+      ${canEdit()?`<button class="btn small ghost" data-act="dubCfg">⚙ Customize</button><button class="shuffle" data-act="dubShuffle">Reshuffle</button>`:""}</div>
+      ${planCard()}<div class="dub-legend">${langs().map(l=>`${ltag(l.name)} ${(l.times||[]).length} a day at ${esc((l.times||[]).map(fmtT).join(", ")||"no time set")}`).join(" · ")}</div>${html}`}
+  function panel(){if(!on())return `<section class="panel"><div class="empty"><b>Dubbing is on the Personal Branding board</b></div></section>`;
+    setTimeout(start,0);const sub=st.sub||(isDubber()?"uploads":"schedule"),newN=st.list.filter(isNew).length;
+    return `<section class="panel dub-panel" id="dubPanel"><div class="phead"><h2>Dubbing</h2><span class="sub">${isDubber()?"Upload each dub here. It goes on the dubbing schedule and Zain gets a notification.":"Hindi and Arabic versions of Fahad’s older videos, with their own posting schedule."}</span>
+      <div class="pactions"><a class="btn small ghost" href="${FOLDER_URL}" target="_blank" rel="noopener noreferrer">Open in SharePoint</a></div></div>
+      <div class="dub-tabs seg" role="tablist" aria-label="Dubbing"><button data-act="dubSub" data-v="schedule" aria-pressed="${sub==="schedule"}">Posting schedule</button><button data-act="dubSub" data-v="uploads" aria-pressed="${sub==="uploads"}">Uploads <em>${st.list.length}</em>${newN?` <span class="tag dub-new">${newN} new</span>`:""}</button></div>
+      ${st.err?`<div class="empty"><b>Can’t load the dubs yet</b>The Firebase rules need the update from Claude.</div>`:sub==="uploads"?uploads():sched()}</section>`}
   let pT=0;function paint(){badge();if(S.tab!=="dubs")return;clearTimeout(pT);pT=setTimeout(()=>{const el=document.getElementById("dubPanel");if(!el)return;
     const keep={t:($("#dubTitle")||{}).value,n:($("#dubNote")||{}).value},a=document.activeElement,fid=a&&a.id,pos=a&&a.selectionStart;
+    if(a&&a.dataset&&a.dataset.dubc)return;   // don't repaint while the plan is being typed
     el.outerHTML=panel();const t=$("#dubTitle"),n=$("#dubNote");if(t&&keep.t!=null)t.value=keep.t;if(n&&keep.n!=null)n.value=keep.n;
     if(fid){const f=document.getElementById(fid)||(a.dataset&&a.dataset.dubq&&document.querySelector("[data-dubq]"));if(f&&f.focus){f.focus();try{f.setSelectionRange(pos,pos)}catch(_){}}}refreshForm();bindDrop()},60)}
   function bindDrop(){const dz=$("#dubDrop");if(!dz||dz._b)return;dz._b=1;["dragenter","dragover"].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.add("over")}));
     ["dragleave","drop"].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.remove("over")}));dz.addEventListener("drop",e=>{const f=e.dataTransfer&&e.dataTransfer.files[0];if(f){F.file=f;refreshForm()}})}
   function badge(){const b=document.querySelector('nav.tabs [data-tab="dubs"]');if(!b)return;const n=st.list.filter(isNew).length;let e=b.querySelector(".tab-n");if(!n){e&&e.remove();return}if(!e){e=document.createElement("em");e.className="tab-n";b.appendChild(e)}e.textContent=n}
-  document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-act^='dub']");if(!b)return;e.preventDefault();const a=b.dataset.act,id=b.dataset.did;
-    if(a==="dubWatch")watch(id);else if(a==="dubDl")dl(id);else if(a==="dubGo")go();else if(a==="dubMore"){st.more+=40;paint()}});
-  document.addEventListener("change",e=>{if(e.target&&e.target.id==="dubFile"&&e.target.files[0]){F.file=e.target.files[0];e.target.value="";refreshForm()}},true);
+  const parseTimes=v=>String(v||"").split(/[,;]+/).map(x=>{const m=/^\s*(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm)?\s*$/i.exec(x);if(!m)return null;let h=+m[1],mi=+(m[2]||0);const ap=(m[3]||"").toLowerCase();if(ap==="pm"&&h<12)h+=12;if(ap==="am"&&h===12)h=0;if(h>23||mi>59)return null;return pad(h)+":"+pad(mi)}).filter(Boolean).sort();
+  document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-act^='dub']");if(!b)return;e.preventDefault();const a=b.dataset.act,id=b.dataset.did,x=st.list.find(y=>y.id===id);
+    if(a==="dubWatch")watch(id);else if(a==="dubDl")dl(id);else if(a==="dubGo")go();else if(a==="dubMore"){st.more+=40;paint()}
+    else if(a==="dubSub"){st.sub=b.dataset.v;paint()}else if(a==="dubLang"){st.lang=b.dataset.l;paint()}else if(a==="dubDays"){st.days=+b.dataset.n;paint()}
+    else if(!canEdit())return;
+    else if(a==="dubShuffle")reshuffle();
+    else if(a==="dubPosted"&&x)put({...x,posted:!x.posted,postedAt:x.posted?0:Date.now()});
+    else if(a==="dubOff"&&x){put({...x,postDate:"",postTime:"",pinned:false});toast(`“${x.title}” is back to unscheduled`)}
+    else if(a==="dubCfg"){st.editCfg=!st.editCfg;paint()}else if(a==="dubCfgDone"){st.editCfg=false;paint()}
+    else if(a==="dubCfgAdd"){const c=JSON.parse(JSON.stringify(cfg()));c.langs.push({name:"New language",times:["19:00"]});saveCfg(c)}
+    else if(a==="dubCfgRm"){const c=JSON.parse(JSON.stringify(cfg()));c.langs.splice(+b.dataset.i,1);saveCfg(c)}});
+  document.addEventListener("change",e=>{const t=e.target;if(!t)return;
+    if(t.id==="dubFile"&&t.files[0]){F.file=t.files[0];t.value="";refreshForm();return}
+    if(t.dataset&&t.dataset.dubslot&&t.value&&canEdit()){const [d,tm,l]=t.dataset.dubslot.split("|"),x=st.list.find(y=>y.id===t.value);if(x)put({...x,postDate:d,postTime:tm,lang:l,pinned:true});return}
+    if(t.dataset&&t.dataset.dubc&&canEdit()){const c=JSON.parse(JSON.stringify(cfg())),i=+t.dataset.i;if(!c.langs[i])return;
+      if(t.dataset.dubc==="name"){const v=t.value.trim();if(!v)return;const old=c.langs[i].name;c.langs[i].name=v;if(old!==v)st.list.filter(y=>langOf(y)===old).forEach(y=>put({...y,lang:v}))}
+      else{const T=parseTimes(t.value);if(!T.length&&t.value.trim()){toast("Write times like 6:00 PM, 9:00 PM");return}c.langs[i].times=T}
+      saveCfg(c)}},true);
   document.addEventListener("input",e=>{const t=e.target;if(!t||!t.dataset)return;if(t.dataset.dubq){st.q=t.value;paint()}else if(t.dataset.dubf)refreshForm()},true);
   new MutationObserver(()=>{if(S.tab==="dubs"){bindDrop();refreshForm()}}).observe(document.getElementById("main")||document.body,{childList:true});
   return {panel,start,badge,st,isDubber};
@@ -9700,7 +9832,7 @@ const KK=(()=>{
     msApp().then(()=>{if(!msAccount())return;return AS.list(root(),true).then(items=>{badge();if(S.tab==="karak"&&st.view==="new")paint();
       const files=items.filter(x=>!x.folder),had=localStorage.getItem(SEEN_K)!=null,seen=seenSet(),fresh=files.filter(x=>!seen.has(x.id));
       try{localStorage.setItem(SEEN_K,JSON.stringify(files.map(x=>x.id).concat([...seen]).slice(0,800)))}catch(_){}
-      if(!had||!fresh.length)return;notify(fresh)})}).catch(()=>{})}
+      if(!had||!fresh.length||bootQuiet())return;notify(fresh)})}).catch(()=>{})}
   function notify(L){const box=$("#alerts");if(!box)return;const by=[...new Set(L.map(x=>x.createdBy&&x.createdBy.user&&String(x.createdBy.user.displayName||"").split(" ")[0]).filter(Boolean))];
     const old=document.getElementById("al-kk-new");if(old)old.remove();
     const el=document.createElement("div");el.className="alert al-review al-shr";el.id="al-kk-new";el.setAttribute("role","alert");
