@@ -2363,6 +2363,9 @@ body.prime [data-tab="dubs"],body.prime [data-tab-go="dubs"]{display:none!import
 .sch-def b{min-width:18px;text-align:center;color:var(--ink);font-size:14px}
 .sch-dim{opacity:.35}
 .dub-acs{margin:0 0 10px}
+.sch-in{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sch-name{flex:1 1 220px;min-width:0;font:inherit;font-size:14px;border:1px dashed var(--line);border-radius:10px;padding:7px 11px;background:transparent;color:var(--ink)}
+.sch-name:focus{outline:none;border-style:solid;border-color:var(--accent)}
 body.viewonly .sch-slot .xbtn,body.viewonly .dub-sbar .shuffle{display:inline-flex!important}
 body.viewonly #main .dub-panel input{pointer-events:auto;background:revert!important;border-color:var(--line)!important}
 .dub-fbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
@@ -4262,7 +4265,7 @@ function timerMine(o){if(isMember())return myVideos().has(o.id);if(isEdAcct())re
   return !teamOwned().has(o.id)&&!(o.editBy&&o.editBy!==S.me&&helperAcct(o.editBy))&&!(asgOf(o)&&helperAcct(asgOf(o)))}
 let voT=0;function voNote(){if(Date.now()-voT<2500)return;voT=Date.now();toast(isEdAcct()?"You can change the video status on Edit order and Posting schedule":isMember()?"You can change the status of the videos assigned to you":PRIME?"View only. Ask Waleed or Dorota to make changes":"View only. Ask Shibli or Zain to make changes")}
 const VIEW_OK=new Set(["sch","dubAcct","dubDel","dubTag","dubTagRm","dubTagAdd","dubPickTag","dubRe","dubSub","dubLang","dubDays","dubShuffle","dubPosted","dubOff","dubCfg","dubCfgDone","dubCfgAdd","dubCfgRm","kkUp","kkTake","kkBack","kkSel","kkTakeSel","kkTakeAll","kkView","kkRefresh","kkSignin","dubGo","dubWatch","dubDl","dubMore","tdToggle","tdDel","tdUp","tdClear","tdFilter","tdEdit","schedPrev","shrOpen","shrView","shrDl","shrHide","shrSignin","asgSelf","asgDrop","rawUp","rawSkip","rawDay","rawBack","rawRefresh","rawSignin","rawZip","rawEach","asCat","asOpenSet","asBack","asRefresh","asSignin","asUpload","asView","asPlay","asDl","asDel","asDlAll","asDelSet","wsSwitch","musListen","musLink","musClear","musJob","edWho","viewDraft","viewCar","tripGo","tripOpen","tripWho","tripCopy","copy","days","dialBack","dialTry","dialType","dlBackup","fclear","ffmt","fnolink","fnopil","fsched","fst","goShoots","goTab","grpToggle","histView","hrange","ideaArch","ideaCopy","ideaPil","ideaType","mExport","mOut","mday","mnav","more","newWin","openCmd","osnOn","osnTest","ovGo","ovMode","ovStatus","plByDay","plMode","playWrapped","printSum","rowMore","schedToday","shView","sumMode","sview","testAlert","vaultLock","vaultOpen","vcopy","viewScript","vshow","clearSel","chpw","freshLoad"]);
-const VIEW_FIELDS=["live","plr","sumr","ovr","opt","schedgo","todo","dubq","dubf","dubslot","dubc","schsel","dubtag","dubtagsel"];
+const VIEW_FIELDS=["live","plr","sumr","ovr","opt","schedgo","todo","dubq","dubf","dubslot","dubc","schsel","schname","dubtag","dubtagsel"];
 // Waleed and Hamza also use PB Downloader and the editing timer
 const HELPER_OK=new Set(["startEdit","dlAdd","dlDo","dlQ","dlCk","dlClear","dlRetry","dlVideo","pauseEdit","resumeEdit","pauseAll","resumeAll","upDraft"]);
 function isViewField(el){const d=el&&el.dataset||{};return VIEW_FIELDS.some(k=>k in d)||el.type==="search"||!!(el.closest&&el.closest("#login,#cmd,.tpw,.vault-form"))||!!((helperAcct()||dlOnly())&&el.closest&&el.closest(".dl-panel"))||!!(el.closest&&el.closest(".mus-panel,#musDlg"))}
@@ -5000,7 +5003,7 @@ function vSchedule(){
   };
   const optsP=req=>{const a=freeR.filter(v=>v.pillar===req),b=freeR.filter(v=>v.pillar!==req);
     return `<option value="">Add ${esc(req)}…</option>`+a.map(v=>`<option value="${v.id}">${esc(v.title||"Untitled")} (${v.status})</option>`).join("")+(b.length&&S.settings.pillarForce?`<optgroup label="Other pillars">${b.map(v=>`<option value="${v.id}">${esc(v.title||"Untitled")} · ${esc(v.pillar||"no pillar")}</option>`).join("")}</optgroup>`:"")};
-  const emptyRow=(d,tm,k)=>{const req=k==="R"?slotPillar(d,tm):null;return `<div class="slot empty${k==="C"?" car":""}" data-slot="${d}|${tm}|${k}"><div class="grip" aria-hidden="true"></div><div class="tm">${fmtT(tm)}${k==="C"?`<span class="kind">Carousel</span>`:req?`<span class="kind pk" style="--pc:${pillarColor(req)}">${esc(req)}</span>`:""}</div><div><select class="assign" data-assign="${d}|${tm}" aria-label="Add at ${fmtT(tm)}">${k==="C"?optsC:req?optsP(req):optsR}</select></div><div></div><div></div><div></div><div>${viewOnly()?"":`<button class="xbtn smenu-b" data-act="slotMenu" data-slot="${d}|${tm}|${k}" aria-label="More options" title="More options"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>`}</div></div>`};
+  const emptyRow=(d,tm,k)=>{const req=k==="R"?slotPillar(d,tm):null;return `<div class="slot empty${k==="C"?" car":""}" data-slot="${d}|${tm}|${k}"><div class="grip" aria-hidden="true"></div><div class="tm">${fmtT(tm)}${k==="C"?`<span class="kind">Carousel</span>`:req?`<span class="kind pk" style="--pc:${pillarColor(req)}">${esc(req)}</span>`:""}</div><div${inComm()&&!viewOnly()?` class="sch-in"`:""}>${inComm()&&!viewOnly()?`<input type="text" class="sch-name" id="cmn-${d}-${tm.replace(":","")}" data-commname="${d}|${tm}" value="${esc(COMMN[d+"|"+tm]||"")}" placeholder="Type a name and press Enter" maxlength="140" autocomplete="off" aria-label="Name for the ${fmtT(tm)} post">`:""}<select class="assign" data-assign="${d}|${tm}" aria-label="Add at ${fmtT(tm)}">${k==="C"?optsC:req?optsP(req):optsR}</select></div><div></div><div></div><div></div><div>${viewOnly()?"":`<button class="xbtn smenu-b" data-act="slotMenu" data-slot="${d}|${tm}|${k}" aria-label="More options" title="More options"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>`}</div></div>`};
   const free=[...freeR,...freeC];
   if(S.schedView==="month")return schedShell(free,monthView());
   let html="";
@@ -9419,6 +9422,14 @@ const RAW=(()=>{
   return {on,canUp,need,tick,card,panel,pending,openUp,root,st};
 })();
 
+/* v150: Community — type a name straight into an open slot, no need to add the post first */
+var COMMN={};
+function commName(t){const v=t.value.trim(),k=t.dataset.commname;if(!v||t._done||viewOnly())return;t._done=1;delete COMMN[k];const [d,tm]=k.split("|");
+  putVideo({id:uid(),title:v,format:"Community",pillar:"",shotDate:"",status:"Shot",postDate:d,postTime:tm,pinned:true,notes:"",editedOn:"",createdAt:Date.now(),rawLink:"",rawPath:"",by:S.me||""},true);
+  try{t.blur()}catch(_){}render();toast(`“${v}” added for ${d===today()?"today":niceW(d)}, ${fmtT(tm)}`)}
+document.addEventListener("input",e=>{const t=e.target;if(t&&t.dataset&&t.dataset.commname)COMMN[t.dataset.commname]=t.value},true);
+document.addEventListener("keydown",e=>{const t=e.target;if(t&&t.dataset&&t.dataset.commname&&e.key==="Enter"){e.preventDefault();commName(t)}},true);
+document.addEventListener("focusout",e=>{const t=e.target;if(t&&t.dataset&&t.dataset.commname)setTimeout(()=>{if(t.isConnected&&document.activeElement!==t)commName(t)},0)},true);
 /* ================= v133: Community tab — separate community posts with their own posting plan, same review flow ================= */
 const COMM=(()=>{
   let dl=null;
@@ -9631,7 +9642,7 @@ function mkSched(o){
     for(let i=0;i<st.days;i++){const d=addDays(t,i),{slots,extra}=layout(d,L),filled=slots.filter(Boolean).length,dd=` data-d="${d}"`;
       const ctl=x=>`${o.btns(x)}${E?B(x.posted?"posted":"posted",` data-id="${esc(x.id)}"`,`btn small${x.posted?" ghost":" primary"}`,x.posted?"✓ Posted":"Mark posted")+B("off",` data-id="${esc(x.id)}"`,"xbtn","×","Take off this day"):x.posted?`<span class="tag dub-ok">Posted</span>`:""}`;
       const rows=slots.map((x,j)=>x?`<div class="slot filled sch-slot${x.posted?" posted":""}${FL(x)?"":" sch-dim"}"><div class="tm">${j+1}</div><div class="ttl"><b>${pre(x)}${esc(o.title(x))}</b><small>${o.sub(x)}</small></div><div class="dub-a">${ctl(x)}</div></div>`
-        :`<div class="slot empty sch-slot"><div class="tm">${j+1}</div><div>${E&&P.length?`<select class="assign" data-schsel="${o.key}|${d}|${j}" aria-label="Add a post"><option value="">Add a post…</option>${P.map(x=>`<option value="${esc(x.id)}">${esc((o.preTx?o.preTx(x):"")+o.title(x))}</option>`).join("")}</select>`:`<span class="sub">${P.length?"Open":"Nothing waiting"}</span>`}</div><div class="dub-a">${E?B("rmslot",dd+` data-j="${j}"`,"xbtn","×","Remove this slot"):""}</div></div>`).join("")+
+        :`<div class="slot empty sch-slot"><div class="tm">${j+1}</div><div class="sch-in">${E&&o.addName?`<input type="text" class="sch-name" id="schn-${o.key}-${d}-${j}" data-schname="${o.key}|${d}|${j}" placeholder="Type a name and press Enter" maxlength="140" autocomplete="off" aria-label="Name for slot ${j+1}">`:""}${E&&P.length?`<select class="assign" data-schsel="${o.key}|${d}|${j}" aria-label="Add a post"><option value="">Add a post…</option>${P.map(x=>`<option value="${esc(x.id)}">${esc((o.preTx?o.preTx(x):"")+o.title(x))}</option>`).join("")}</select>`:(E&&o.addName?"":`<span class="sub">${P.length?"Open":"Nothing waiting"}</span>`)}</div><div class="dub-a">${E?B("rmslot",dd+` data-j="${j}"`,"xbtn","×","Remove this slot"):""}</div></div>`).join("")+
         extra.map(x=>`<div class="slot filled sch-slot"><div class="tm">+</div><div class="ttl"><b>${pre(x)}${esc(o.title(x))}</b><small>Extra · ${o.sub(x)}</small></div><div class="dub-a">${ctl(x)}</div></div>`).join("");
       html+=`<div class="card sday sch-day"><header><h3>${d===t?"Today":d===addDays(t,1)?"Tomorrow":esc(niceW(d))}</h3><span class="count${filled<slots.length?" low":""}">${filled}/${slots.length}</span>
         ${E?`<span style="flex:1"></span>${B("daymore",dd,"btn small ghost","＋ Add a slot")}`:""}</header>${rows||`<div class="carou">No posts this day</div>`}</div>`}
@@ -9644,14 +9655,18 @@ function mkSched(o){
     if(!o.canEdit())return;
     if(op==="shuffle")reshuffle();
     else if(op==="posted"&&x)o.save(x,{posted:!x.posted,postedAt:x.posted?0:Date.now()});
-    else if(op==="off"&&x){o.save(x,{postDate:"",slot:null,postTime:"",pinned:false});toast("Back to unscheduled")}
+    else if(op==="off"&&x){if(o.off&&o.off(x))return;o.save(x,{postDate:"",slot:null,postTime:"",pinned:false});toast("Back to unscheduled")}
     else if(op==="daymore"){const d=b.dataset.d;setDay(d,per(d)+1)}
     else if(op==="rmslot"){const d=b.dataset.d,j=+b.dataset.j,{slots}=layout(d);slots.forEach((y,k)=>{if(y&&k>j)o.save(y,{slot:k-1,postTime:""})});
       setTimeout(()=>setDay(d,per(d)-1),0);toast(`One slot less on ${d===today()?"today":niceW(d)}`)}
     else if(op==="defmore"||op==="defless")setDef(defN()+(op==="defmore"?1:-1))};
+  if(o.addName)api.addName=(d,j,name)=>{if(o.canEdit())o.addName(d,j,name)};
   api.pick=(d,j,id)=>{const x=o.items().find(y=>y.id===id);if(x&&o.canEdit())o.save(x,{postDate:d,slot:+j,postTime:"",pinned:true})};
   SCH[o.key]=api;return api}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('[data-act="sch"]');if(!b)return;e.preventDefault();const s=SCH[b.dataset.k];if(s)s.act(b.dataset.op,b)});
+function schName(t){const v=t.value.trim();if(!v||t._done)return;t._done=1;const [k,d,j]=t.dataset.schname.split("|");const s=SCH[k];if(s&&s.addName)s.addName(d,+j,v)}
+document.addEventListener("keydown",e=>{const t=e.target;if(t&&t.dataset&&t.dataset.schname&&e.key==="Enter"){e.preventDefault();schName(t)}},true);
+document.addEventListener("focusout",e=>{const t=e.target;if(t&&t.dataset&&t.dataset.schname)setTimeout(()=>{if(t.isConnected&&document.activeElement!==t)schName(t)},0)},true);
 document.addEventListener("change",e=>{const t=e.target;if(!t||!t.dataset||!t.dataset.schsel||!t.value)return;const [k,d,j]=t.dataset.schsel.split("|");const s=SCH[k];if(s)s.pick(d,j,t.value)},true);
 
 /* ================= v150: Trial — reposts of old viral videos, dubs in other languages and other trial reels. Aman uploads and runs the schedule; Zain watches, downloads and posts them ================= */
@@ -9680,7 +9695,7 @@ const DUB=(()=>{
   const rd=()=>{try{return JSON.parse(localStorage.getItem(SEEN_K)||"{}")}catch(_){return {}}};
   const wr=o=>{try{localStorage.setItem(SEEN_K,JSON.stringify(o))}catch(_){}};
   const vk=d=>d.id+(d.ver?":"+d.ver:"");
-  const isNew=d=>!isDubber()&&d.by!==S.me&&!rd()[vk(d)];
+  const isNew=d=>!!d.itemId&&!isDubber()&&d.by!==S.me&&!rd()[vk(d)];
   const ago=t=>{const m=Math.round((Date.now()-t)/60000);return m<1?"just now":m<60?m+" min ago":m<1440?Math.round(m/60)+" h ago":niceW(new Date(t).toISOString().slice(0,10))};
   const errTx=e=>/permission/i.test(String(e&&(e.code||e.message)))?"Firebase rules need the update from Claude":"Couldn’t save that change";
   // ---------- data (the "dubs" collection also keeps the Karak Collection schedule: k_<clip> and _kconfig) ----------
@@ -9695,15 +9710,17 @@ const DUB=(()=>{
   const kkPaint=()=>{try{KK.paint()}catch(_){}};
   function start(){if(st.on||!on())return;let F;try{F=fbBoot()}catch(_){return}if(!F||!F.db)return;st.on=true;let first=true;
     try{F.db.collection("dubs").onSnapshot(snap=>{const L=[],K=[];(snap.docs||[]).forEach(d=>{try{const x=d.data();if(x.x)return;const r={...JSON.parse(x.j),id:d.id};
-        if(d.id==="_config"){st.cfg=r;return}if(d.id==="_config2"){st.cfg2=r;return}if(d.id==="_kconfig"){st.kcfg=r;return}if(d.id.startsWith("k_")){K.push(r);return}if(d.id.startsWith("_"))return;if(r.itemId)L.push(r)}catch(_){}});
+        if(d.id==="_config"){st.cfg=r;return}if(d.id==="_config2"){st.cfg2=r;return}if(d.id==="_kconfig"){st.kcfg=r;return}if(d.id.startsWith("k_")){K.push(r);return}if(d.id.startsWith("_"))return;if(r.itemId||r.nameOnly)L.push(r)}catch(_){}});
       st.list=L.sort((a,b)=>b.at-a.at);st.kk=K;if(first||bootQuiet())popped(L);else notify();first=false;paint();kkPaint()},err=>{console.warn("dubs",err);st.on=false;st.err=true;paint();kkPaint()})}catch(_){st.on=false}}
   // ---------- schedule: 2 a day by default, no times ----------
-  const mkTr=(key,acct,cfg,setCfg)=>mkSched({key,def:2,items:()=>st.list.filter(x=>(x.acct||"")===acct),cfg,setCfg,canEdit,paint:()=>paint(),
+  function addName(acct,d,j,title){const now=Date.now(),id="n"+now.toString(36);put({id,title,nameOnly:true,acct,tag:st.tag||"",by:S.me||"",at:now,postDate:d,slot:j,pinned:true});toast(`“${title}” added to ${d===today()?"today":niceW(d)}`)}
+  function offName(x){if(!x.nameOnly)return false;st.list=st.list.filter(y=>y.id!==x.id);paint();const {id,...rec}=x;saveDoc(id,rec,true).catch(e=>toast(errTx(e)));toast(`“${x.title}” removed`);return true}
+  const mkTr=(key,acct,cfg,setCfg,names)=>mkSched({key,def:2,addName:names?(d,j,t)=>addName(acct,d,j,t):null,off:offName,items:()=>st.list.filter(x=>(x.acct||"")===acct),cfg,setCfg,canEdit,paint:()=>paint(),
     save:(x,p)=>put({...st.list.find(y=>y.id===x.id)||x,...p}),title:x=>x.title||"Untitled",
     filter:match,pre:x=>ttag(tagOf(x)),preTx:x=>tagOf(x)?tagOf(x)+" · ":"",
-    sub:x=>`${esc(nameOf(x.by||"aman"))} · uploaded ${esc(ago(x.at))}${x.note?` · “${esc(x.note)}”`:""}`,
-    btns:x=>`<button class="btn small ghost" data-act="dubWatch" data-did="${esc(x.id)}" title="Watch" aria-label="Watch">▶</button><button class="btn small ghost" data-act="dubDl" data-did="${esc(x.id)}" title="Download" aria-label="Download">⬇</button>`});
-  const SCS={"":mkTr("tr","",()=>st.cfg,saveCfg),a2:mkTr("tr2","a2",()=>st.cfg2,saveCfg2)};
+    sub:x=>`${esc(nameOf(x.by||"aman"))} · ${x.nameOnly?"added":"uploaded"} ${esc(ago(x.at))}${x.note?` · “${esc(x.note)}”`:""}`,
+    btns:x=>x.nameOnly?"":`<button class="btn small ghost" data-act="dubWatch" data-did="${esc(x.id)}" title="Watch" aria-label="Watch">▶</button><button class="btn small ghost" data-act="dubDl" data-did="${esc(x.id)}" title="Download" aria-label="Download">⬇</button>`});
+  const SCS={"":mkTr("tr","",()=>st.cfg,saveCfg),a2:mkTr("tr2","a2",()=>st.cfg2,saveCfg2,true)};
   const SC_=()=>SCS[st.acct]||SCS[""];
   // ---------- notifications ----------
   const POP_K="pb-dub-popped";
@@ -9769,7 +9786,7 @@ const DUB=(()=>{
   function row(d){const nw=isNew(d);
     return `<div class="dub-row${nw?" new":""}"><div class="dub-m"><b>${ttag(tagOf(d))}${esc(d.title||"Untitled")}</b><small>${esc(nameOf(d.by||"aman"))} · ${esc(ago(d.at))}${d.size?" · "+AS.sizeTx(d.size):""}${d.note?` · “${esc(d.note)}”`:""}${d.posted?" · Posted":d.postDate?` · Scheduled ${esc(d.postDate===today()?"today":niceW(d.postDate))}`:" · Not scheduled"}</small></div>
       <span class="dub-st">${canEdit()?`<select class="dub-tsel" data-dubtagsel="${esc(d.id)}" aria-label="Filter for ${esc(d.title||"this reel")}"><option value="">No filter</option>${[...new Set([...tags(),tagOf(d)].filter(Boolean))].map(t=>`<option${t===tagOf(d)?" selected":""}>${esc(t)}</option>`).join("")}</select>`:""}${nw?`<span class="tag dub-new">New</span>`:""}</span>
-      <div class="dub-a"><button class="btn small${nw?" primary":""}" data-act="dubWatch" data-did="${esc(d.id)}">▶ Watch</button><button class="btn small ghost" data-act="dubDl" data-did="${esc(d.id)}">⬇ Download</button>${canEdit()?`<button class="btn small ghost" data-act="dubDel" data-did="${esc(d.id)}">Remove</button>`:""}</div></div>`}
+      <div class="dub-a">${d.nameOnly?`<span class="tag">Name only</span>`:`<button class="btn small${nw?" primary":""}" data-act="dubWatch" data-did="${esc(d.id)}">▶ Watch</button><button class="btn small ghost" data-act="dubDl" data-did="${esc(d.id)}">⬇ Download</button>`}${canEdit()?`<button class="btn small ghost" data-act="dubDel" data-did="${esc(d.id)}">Remove</button>`:""}</div></div>`}
   function uploads(){const q=st.q.trim().toLowerCase(),L=mine().filter(match).filter(d=>!q||String(d.title+" "+(d.note||"")+" "+tagOf(d)).toLowerCase().includes(q));
     return `${canEdit()?upCard():""}<div class="dub-head"><h3>All uploads <em>${mine().length}</em></h3>${mine().length>6?`<input type="search" class="dub-q" data-dubq="1" placeholder="Search" value="${esc(st.q)}" aria-label="Search trial reels">`:""}</div>
       ${L.length?`<div class="dub-list">${L.slice(0,st.more).map(row).join("")}</div>${L.length>st.more?`<button class="btn small ghost dub-more" data-act="dubMore">Show more (${L.length-st.more})</button>`:""}`:`<div class="empty"><b>${q||st.tag?"Nothing matches":"No trial reels uploaded yet"}</b>${q||st.tag?"":isDubber()?"Your uploads show up here.":"They show up here as soon as Aman uploads them."}</div>`}`}
@@ -9789,9 +9806,9 @@ const DUB=(()=>{
       <div class="dub-tabs seg" role="tablist" aria-label="Trial"><button data-act="dubSub" data-v="schedule" aria-pressed="${sub==="schedule"}">Posting schedule</button><button data-act="dubSub" data-v="uploads" aria-pressed="${sub==="uploads"}">Uploads <em>${mine().length}</em>${newN?` <span class="tag dub-new">${newN} new</span>`:""}</button></div>
       ${st.err?"":fbar()}${st.err?`<div class="empty"><b>Can’t load the trial reels yet</b>The Firebase rules need the update from Claude.</div>`:sub==="uploads"?uploads():SC_().view()}</section>`}
   let pT=0;function paint(){badge();if(S.tab!=="dubs")return;clearTimeout(pT);pT=setTimeout(()=>{const el=document.getElementById("dubPanel");if(!el)return;
-    const keep={t:($("#dubTitle")||{}).value,n:($("#dubNote")||{}).value},a=document.activeElement,fid=a&&a.id,pos=a&&a.selectionStart;
+    const keep={t:($("#dubTitle")||{}).value,n:($("#dubNote")||{}).value},a=document.activeElement,fid=a&&a.id,pos=a&&a.selectionStart,typed=a&&a.dataset&&a.dataset.schname&&!a._done?a.value:null;
     el.outerHTML=panel();const t=$("#dubTitle"),n=$("#dubNote");if(t&&keep.t!=null)t.value=keep.t;if(n&&keep.n!=null)n.value=keep.n;
-    if(fid){const f=document.getElementById(fid)||(a.dataset&&a.dataset.dubq&&document.querySelector("[data-dubq]"));if(f&&f.focus){f.focus();try{f.setSelectionRange(pos,pos)}catch(_){}}}refreshForm();bindDrop()},60)}
+    if(fid){const f=document.getElementById(fid)||(a.dataset&&a.dataset.dubq&&document.querySelector("[data-dubq]"));if(f&&f.focus){if(typed!=null&&f.dataset.schname)f.value=typed;f.focus();try{f.setSelectionRange(pos,pos)}catch(_){}}}refreshForm();bindDrop()},60)}
   function bindDrop(){const dz=$("#dubDrop");if(!dz||dz._b)return;dz._b=1;["dragenter","dragover"].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.add("over")}));
     ["dragleave","drop"].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.remove("over")}));dz.addEventListener("drop",e=>{const f=e.dataTransfer&&e.dataTransfer.files[0];if(f){F.file=f;refreshForm()}})}
   function badge(){const b=document.querySelector('nav.tabs [data-tab="dubs"]');if(!b)return;const n=st.list.filter(isNew).length;let e=b.querySelector(".tab-n");if(!n){e&&e.remove();return}if(!e){e=document.createElement("em");e.className="tab-n";b.appendChild(e)}e.textContent=n}
