@@ -2341,6 +2341,9 @@ body.prime [data-tab="dubs"],body.prime [data-tab-go="dubs"]{display:none!import
 .tag.dub-new{background:#D0694A!important;color:#fff!important;border-color:transparent!important}
 .tag.dub-up{background:rgba(139,114,207,.18)!important;color:#5b45a8!important}
 .dub-more{margin-top:12px}
+.tag.dub-reedit{background:rgba(208,105,74,.15)!important;color:#B4502F!important;border-color:transparent!important}
+.dub-re{padding:14px 16px;border-radius:18px;border:1px solid rgba(208,105,74,.45);background:rgba(208,105,74,.07);margin-bottom:18px}.dub-re h3{margin:0 0 10px;font-size:15px}.dub-re h3 em{font-style:normal;color:var(--muted);margin-left:4px}
+.dub-repl{cursor:pointer}
 .dub-tabs{margin:0 0 18px}.dub-tabs em{font-style:normal;opacity:.6;margin-left:4px}
 .dub-lang{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:color-mix(in srgb,var(--lc) 16%,transparent);color:var(--lc);vertical-align:1px;margin-left:6px}
 .dub-m b .dub-lang{margin:0 6px 0 0}
@@ -3831,6 +3834,7 @@ function statusSelect(v){
   return `<button type="button" class="status stsel${mayEdit(v.id)?" mine":""}" data-act="stMenu" data-id="${v.id}" data-stsel="${v.id}" style="--c:${SC[v.status]||"#888"}" aria-haspopup="listbox" aria-label="Status: ${esc(v.status)}"><i></i><span>${esc(v.status)}</span><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>${rvTimer(v)}`;
 }
 function stMenuItems(v){const out=stMenuItems0(v);
+  if(!isReviewer()&&canReedit(v)&&["In review","Ready","Scheduled","Approved"].includes(v.status)&&!out.some(it=>it.v==="Re-edit")){const i=out.findIndex(it=>ST_MAIN.includes(it.v));out.splice(i<0?0:i,0,{v:"Re-edit",label:"Re-edit…",c:SC["Re-edit"],hint:`Send it back to ${nameOf(v.editedBy||asgOf(v))} with notes`})}
   if(rawSafe(()=>SHR.can(v))){const i=out.findIndex(it=>ST_MAIN.includes(it.v));out.splice(i<0?out.length:i,0,{v:"__share",label:"✉ Share with…",c:"#8B72CF",hint:isCar(v)?"Send the photos to a teammate":"Send the final video to a teammate"})}
   return out}
 function stMenuItems0(v){
@@ -4237,7 +4241,7 @@ function mayWrite(id){return isEdAcct()||(isMember()&&myVideos().has(id))}
 function timerMine(o){if(isMember())return myVideos().has(o.id);if(isEdAcct())return o.editBy===S.me||myVideos().has(o.id);
   return !teamOwned().has(o.id)&&!(o.editBy&&o.editBy!==S.me&&helperAcct(o.editBy))&&!(asgOf(o)&&helperAcct(asgOf(o)))}
 let voT=0;function voNote(){if(Date.now()-voT<2500)return;voT=Date.now();toast(isEdAcct()?"You can change the video status on Edit order and Posting schedule":isMember()?"You can change the status of the videos assigned to you":PRIME?"View only. Ask Waleed or Dorota to make changes":"View only. Ask Shibli or Zain to make changes")}
-const VIEW_OK=new Set(["dubSub","dubLang","dubDays","dubShuffle","dubPosted","dubOff","dubCfg","dubCfgDone","dubCfgAdd","dubCfgRm","kkUp","kkTake","kkBack","kkSel","kkTakeSel","kkTakeAll","kkView","kkRefresh","kkSignin","dubGo","dubWatch","dubDl","dubMore","tdToggle","tdDel","tdUp","tdClear","tdFilter","tdEdit","schedPrev","shrOpen","shrView","shrDl","shrHide","shrSignin","asgSelf","asgDrop","rawUp","rawSkip","rawDay","rawBack","rawRefresh","rawSignin","rawZip","rawEach","asCat","asOpenSet","asBack","asRefresh","asSignin","asUpload","asView","asPlay","asDl","asDel","asDlAll","asDelSet","wsSwitch","musListen","musLink","musClear","musJob","edWho","viewDraft","viewCar","tripGo","tripOpen","tripWho","tripCopy","copy","days","dialBack","dialTry","dialType","dlBackup","fclear","ffmt","fnolink","fnopil","fsched","fst","goShoots","goTab","grpToggle","histView","hrange","ideaArch","ideaCopy","ideaPil","ideaType","mExport","mOut","mday","mnav","more","newWin","openCmd","osnOn","osnTest","ovGo","ovMode","ovStatus","plByDay","plMode","playWrapped","printSum","rowMore","schedToday","shView","sumMode","sview","testAlert","vaultLock","vaultOpen","vcopy","viewScript","vshow","clearSel","chpw","freshLoad"]);
+const VIEW_OK=new Set(["dubRe","dubSub","dubLang","dubDays","dubShuffle","dubPosted","dubOff","dubCfg","dubCfgDone","dubCfgAdd","dubCfgRm","kkUp","kkTake","kkBack","kkSel","kkTakeSel","kkTakeAll","kkView","kkRefresh","kkSignin","dubGo","dubWatch","dubDl","dubMore","tdToggle","tdDel","tdUp","tdClear","tdFilter","tdEdit","schedPrev","shrOpen","shrView","shrDl","shrHide","shrSignin","asgSelf","asgDrop","rawUp","rawSkip","rawDay","rawBack","rawRefresh","rawSignin","rawZip","rawEach","asCat","asOpenSet","asBack","asRefresh","asSignin","asUpload","asView","asPlay","asDl","asDel","asDlAll","asDelSet","wsSwitch","musListen","musLink","musClear","musJob","edWho","viewDraft","viewCar","tripGo","tripOpen","tripWho","tripCopy","copy","days","dialBack","dialTry","dialType","dlBackup","fclear","ffmt","fnolink","fnopil","fsched","fst","goShoots","goTab","grpToggle","histView","hrange","ideaArch","ideaCopy","ideaPil","ideaType","mExport","mOut","mday","mnav","more","newWin","openCmd","osnOn","osnTest","ovGo","ovMode","ovStatus","plByDay","plMode","playWrapped","printSum","rowMore","schedToday","shView","sumMode","sview","testAlert","vaultLock","vaultOpen","vcopy","viewScript","vshow","clearSel","chpw","freshLoad"]);
 const VIEW_FIELDS=["live","plr","sumr","ovr","opt","schedgo","todo","dubq","dubf","dubslot","dubc"];
 // Waleed and Hamza also use PB Downloader and the editing timer
 const HELPER_OK=new Set(["startEdit","dlAdd","dlDo","dlQ","dlCk","dlClear","dlRetry","dlVideo","pauseEdit","resumeEdit","pauseAll","resumeAll","upDraft"]);
@@ -5614,12 +5618,12 @@ function upStart(file){const v=S.videos[UPD.id];if(!v)return;
 const DRV={id:null,url:"",mode:"draft"};
 async function openDraft(id){const v=S.videos[id];if(!v||!v.draft)return;
   openPlayer(id,{mode:"draft",sub:`Draft${v.draft.round>1?" "+v.draft.round:""}, uploaded ${v.draft.at?niceAgo(v.draft.at):""}${v.draft.by?" by "+dispName(v.draft.by):""}${v.draft.size?" · "+fmtMB(v.draft.size):""}`,
-    ref:v.draft,link:v.draft.webUrl,decide:isReviewer()&&v.status==="In review",what:"draft"})}
+    ref:v.draft,link:v.draft.webUrl,decide:isReviewer()&&v.status==="In review",reOnly:!isReviewer()&&canReedit(v)&&v.status==="In review",what:"draft"})}
 /* Open on a finished video: play it here, with Download and Open in SharePoint for a slow connection */
 function openPreview(id){const v=S.videos[id];if(!v)return false;const link=safeUrl(v.finalLink);if(!link||!spOn()||!isSpUrl(link))return false;
   const when=v.postDate?`${v.status==="Posted"?"Posted":"Posts"} ${v.postDate===today()?"today":niceW(v.postDate)}${v.postTime?", "+fmtT(v.postTime):""}`:"Not scheduled yet";
   if(isCar(v)){openGallery(id,{link,ref:v.car||null,sub:`Final photos · ${when}`});return true}
-  openPlayer(id,{mode:"final",sub:`Final video · ${when}`,ref:v.final&&v.final.itemId?v.final:null,link,decide:false,what:"video"});return true}
+  openPlayer(id,{mode:"final",sub:`Final video · ${when}`,ref:v.final&&v.final.itemId?v.final:null,link,decide:false,reOnly:canReedit(v)&&["Ready","Scheduled","Approved"].includes(v.status),what:"video"});return true}
 async function spResolve(ref,link){
   if(ref&&ref.driveId&&(ref.itemId||ref.folderId))return spItem(ref.driveId,ref.itemId||ref.folderId);
   let it=await gjson(`/shares/u!${btoa(unescape(encodeURIComponent(link))).replace(/=+$/,"").replace(/\//g,"_").replace(/\+/g,"-")}/driveItem`);
@@ -5627,7 +5631,7 @@ async function spResolve(ref,link){
   return it}
 async function openPlayer(id,o){const v=S.videos[id];if(!v)return;DRV.id=id;DRV.url="";DRV.mode=o.mode;const d=$("#draftDlg"),vid=$("#drVideo"),msg=$("#drMsg");
   $("#drTitle").textContent=v.title||"Untitled";$("#drSub").textContent=o.sub||"";
-  $("#drOk").hidden=!o.decide;$("#drRe").hidden=!o.decide;
+  $("#drOk").hidden=!o.decide;$("#drRe").hidden=!(o.decide||o.reOnly);
   const sp=$("#drSp");sp.href=safeUrl(o.link)||"#";sp.hidden=!safeUrl(o.link);
   const dl=$("#drDl");dl.removeAttribute("href");dl.classList.add("dis");
   vid.removeAttribute("src");vid.hidden=true;msg.hidden=false;msg.innerHTML=`<span class="dr-spin"></span>Loading the ${o.what}…`;
@@ -7120,6 +7124,8 @@ $("#shootDlg").addEventListener("close",()=>{if($("#shootDlg").returnValue==="ok
 function userList(s){return String(s||"").toLowerCase().split(/[,;\s]+/).filter(Boolean)}
 function reviewers(){if(PRIME)return [PRIME_LEAD];const L=userList(S.settings.reviewers);return L.length?L:["zain"]}
 function isReviewer(){return reviewers().includes(S.me||"")}
+// v149: Shibli can also ask for a re-edit on videos Hamza or Waleed edited
+function canReedit(v){if(isReviewer())return true;if(PRIME||!v||S.me!==ADMIN)return false;const by=v.editedBy||(v.draft&&v.draft.by)||asgOf(v);return [...EDITORS,...MEMBERS].includes(by)}
 function isEditor(){return PRIME?PRIME_TEAM.includes(S.me||""):!isReviewer()}
 function isPoster(){if(PRIME)return S.me===PRIME_LEAD;if(helperAcct())return false;const L=userList(S.settings.alertUsers);return !L.length||L.includes(S.me||"")}
 function reviewerName(){const u=reviewers()[0];const n=dispName(u)||u;return n.charAt(0).toUpperCase()+n.slice(1)}
@@ -7209,7 +7215,7 @@ function showAlert(v,kind){
     <div class="al-btns">${!isCar(v)&&v.draft&&v.draft.itemId?`<button class="al-done" data-al="usedraft">Use approved draft</button>`:`<button class="al-done" data-al="x">Later</button>`}<button class="al-open" data-al="upfinal">${isCar(v)?"Upload photos":"Upload final"}</button></div>`;
   else if(kind==="approved")body=`<div class="al-top"><span class="al-pill">Approved</span>${x}</div>${title}<small>${esc(reviewerName())} approved it. Add the final link to make it ready to post.</small>
     <div class="al-link"><input class="al-in" type="text" placeholder="Paste the final video link" autocomplete="off"><button class="al-open" data-al="savelink">Save</button></div>`;
-  else if(kind==="reedit")body=`<div class="al-top"><span class="al-pill warn">Re-edit</span>${x}</div>${title}<small>${esc(reviewerName())} asked for changes${v.round>1?`, round ${v.round}`:""}:</small>
+  else if(kind==="reedit")body=`<div class="al-top"><span class="al-pill warn">Re-edit</span>${x}</div>${title}<small>${esc(v.reEditBy?nameOf(v.reEditBy):reviewerName())} asked for changes${v.round>1?`, round ${v.round}`:""}:</small>
     <p class="al-note">${esc(v.reviewNote||"No notes added.")}</p><div class="al-btns"><button class="al-done" data-al="x">Later</button><button class="al-open" data-al="startedit">Start re-edit</button></div>`;
   else if(kind==="soon"||kind==="now"||(kind==="late"&&isPoster())){const lnk=safeUrl(v.finalLink);
     body=`<div class="al-top"><span class="al-pill${kind==="late"?" warn":kind==="now"?" pulse":""}">${kind==="soon"?"Posting in 15 min":kind==="now"?"Post now":"Not posted yet"}</span>${x}</div>${title}<small>${kindName(v)}, ${kind==="late"?"was due ":""}${when}</small>
@@ -7270,7 +7276,7 @@ function approveVideo(v){
 function askReedit(v){
   const d=$("#noteDlg");$("#noteFor").textContent=`“${v.title||"Untitled"}”, round ${v.round||1}`;const box=$("#noteBox");box.value="";d.returnValue="";
   d.addEventListener("close",()=>{if(d.returnValue!=="ok"){render();return}const note=box.value.trim();const cur=S.videos[v.id];if(!cur)return;
-    putVideo({...withStatus(cur,"Re-edit"),reviewNote:note,reviewLog:hist(cur,"re-edit",note)});scribbleFx();toast("Sent back for re-edit")},{once:true});
+    putVideo({...withStatus(cur,"Re-edit"),reviewNote:note,reEditBy:S.me||"",reviewLog:hist(cur,"re-edit",note)});scribbleFx();toast("Sent back for re-edit")},{once:true});
   openDlg(d);setTimeout(()=>box.focus(),80);
 }
 function sendForReview(v){
@@ -7320,7 +7326,7 @@ function setStatusFlow(v,st){
   if(!isReviewer()&&["Ready","Scheduled","Approved","In review"].includes(v.status)&&["Editing","Shot","Pending"].includes(st)){askEditorReedit(v,st);return}
   const wantsDone=["Ready","In review","Edited"].includes(st);
   if(st==="Approved"){if(!isReviewer()){toast(`Only ${reviewerName()} can approve`);render();return}approveVideo(v);return}
-  if(st==="Re-edit"){if(!isReviewer()){toast(`Only ${reviewerName()} can ask for a re-edit`);render();return}askReedit(v);return}
+  if(st==="Re-edit"){if(!canReedit(v)){toast(`Only ${reviewerName()} can ask for a re-edit`);render();return}askReedit(v);return}
   if(wantsDone&&isReviewer()&&v.status==="In review"){approveVideo(v);return}
   if(st==="Ready"&&(v.status==="Approved"||v.status==="Ready")){if(safeUrl(v.finalLink)){putVideo(withStatus(v,"Ready"));celebrate(v.id,"Ready")}else askLink(v.id);return}
   if(wantsDone&&v.status!=="Approved"&&v.status!=="Ready"&&v.status!=="Scheduled"&&v.status!=="Posted"){sendForReview(v);return}
@@ -7329,7 +7335,7 @@ function setStatusFlow(v,st){
 function bulkStatus(v,st){
   if(["Ready","In review","Edited"].includes(st)&&!["Approved","Ready","Posted"].includes(v.status))return {...withStatus(v,"In review"),round:nextRound(v),submittedAt:Date.now(),editedBy:S.me||""};
   if(st==="Ready"&&v.status==="Approved"&&!safeUrl(v.finalLink))return v;
-  if((st==="Approved"||st==="Re-edit")&&!isReviewer())return v;
+  if((st==="Approved"&&!isReviewer())||(st==="Re-edit"&&!canReedit(v)))return v;
   return withStatus(v,st);
 }
 document.addEventListener("click",e=>{
@@ -9594,7 +9600,8 @@ const DUB=(()=>{
   const folderFor=l=>spRoot()+"/"+spName(l)+" Dubbed";
   const rd=()=>{try{return JSON.parse(localStorage.getItem(SEEN_K)||"{}")}catch(_){return {}}};
   const wr=o=>{try{localStorage.setItem(SEEN_K,JSON.stringify(o))}catch(_){}};
-  const isNew=d=>!isDubber()&&d.by!==S.me&&!rd()[d.id];
+  const vk=d=>d.id+(d.ver?":"+d.ver:"");
+  const isNew=d=>!isDubber()&&d.by!==S.me&&!rd()[vk(d)];
   const ago=t=>{const m=Math.round((Date.now()-t)/60000);return m<1?"just now":m<60?m+" min ago":m<1440?Math.round(m/60)+" h ago":niceW(new Date(t).toISOString().slice(0,10))};
   const LC=["#E8833A","#2E9E6B","#5B7FD1","#8B72CF","#D0694A"];
   const lcol=l=>{const i=langs().findIndex(x=>x.name===l);return LC[(i<0?0:i)%LC.length]};
@@ -9621,20 +9628,28 @@ const DUB=(()=>{
     paint();toast(n?`Reshuffled. ${n} dub${n===1?"":"s"} placed`:"Nothing to place yet")}
   // ---------- notifications ----------
   const POP_K="pb-dub-popped";
-  function popped(L){try{const o=JSON.parse(localStorage.getItem(POP_K)||"{}");L.forEach(d=>o[d.id]=1);localStorage.setItem(POP_K,JSON.stringify(o))}catch(_){}}
-  function wasPopped(id){try{return !!JSON.parse(localStorage.getItem(POP_K)||"{}")[id]}catch(_){return false}}
-  function notify(){if(!WATCH.includes(S.me||"")||isDubber())return;const box=$("#alerts");if(!box)return;
-    const L=st.list.filter(d=>isNew(d)&&!wasPopped(d.id)&&Date.now()-d.at<14*86400000).slice(0,3);popped(L);L.forEach(d=>{
+  function popped(L){try{const o=JSON.parse(localStorage.getItem(POP_K)||"{}");L.forEach(d=>{o[vk(d)]=1;if(d.reedit)o["re:"+d.id+":"+d.reedit.at]=1});localStorage.setItem(POP_K,JSON.stringify(o))}catch(_){}}
+  function wasPopped(k){try{return !!JSON.parse(localStorage.getItem(POP_K)||"{}")[k]}catch(_){return false}}
+  function markPop(k){try{const o=JSON.parse(localStorage.getItem(POP_K)||"{}");o[k]=1;localStorage.setItem(POP_K,JSON.stringify(o))}catch(_){}}
+  function notifyRe(){if(!isDubber())return;const box=$("#alerts");if(!box)return;
+    st.list.filter(d=>d.reedit&&!wasPopped("re:"+d.id+":"+d.reedit.at)).slice(0,3).forEach(d=>{markPop("re:"+d.id+":"+d.reedit.at);
+      const el=document.createElement("div");el.className="alert al-review al-dub";el.setAttribute("role","alert");
+      el.innerHTML=`<div class="al-top"><span class="al-pill warn">Re-edit</span><button class="al-x" data-duba="x" aria-label="Dismiss">×</button></div><b class="al-t">${esc(d.title||"Untitled")} · ${esc(langOf(d))}</b>
+        <small>${esc(nameOf(d.reedit.by))} asked for changes${d.reedit.note?`: “${esc(d.reedit.note)}”`:"."}</small>
+        <div class="al-btns"><button class="al-done" data-duba="x">Later</button><button class="al-open" data-duba="re">Open Dubbing</button></div>`;
+      const bar=box.querySelector(".al-bar");if(bar)bar.after(el);else box.prepend(el);try{alertsLayout()}catch(_){}try{chime()}catch(_){}})}
+  function notify(){notifyRe();if(!WATCH.includes(S.me||"")||isDubber())return;const box=$("#alerts");if(!box)return;
+    const L=st.list.filter(d=>isNew(d)&&!wasPopped(vk(d))&&Date.now()-(d.verAt||d.at)<14*86400000).slice(0,3);popped(L);L.forEach(d=>{
       if(document.getElementById("al-dub-"+d.id))return;
       const el=document.createElement("div");el.className="alert al-review al-dub";el.id="al-dub-"+d.id;el.setAttribute("role","alert");
       el.innerHTML=`<div class="al-top"><span class="al-pill">${esc(langOf(d))} dub ready</span><button class="al-x" data-duba="x" aria-label="Dismiss">×</button></div><b class="al-t">${esc(d.title||"Untitled")}</b>
-        <small>${esc(nameOf(d.by||"aman"))} uploaded the ${esc(langOf(d))} version${d.postDate?`. It’s on the schedule for ${esc(niceW(d.postDate))}, ${esc(fmtT(d.postTime))}`:""}.</small>
+        <small>${esc(nameOf(d.by||"aman"))} uploaded ${d.ver?"a new version of":"the"} ${esc(langOf(d))} ${d.ver?"dub":"version"}${d.postDate?`. It’s on the schedule for ${esc(niceW(d.postDate))}, ${esc(fmtT(d.postTime))}`:""}.</small>
         <div class="al-btns"><button class="al-done" data-duba="x">Later</button><button class="al-open" data-duba="watch" data-did="${esc(d.id)}">▶ Watch</button></div>`;
       const bar=box.querySelector(".al-bar");if(bar)bar.after(el);else box.prepend(el);try{alertsLayout()}catch(_){}try{chime()}catch(_){}
       try{if(osOn()&&document.hidden)new Notification(`${langOf(d)} dub ready`,{body:`${nameOf(d.by||"aman")} uploaded ${d.title}`,icon:"icon-192.png",tag:"dub-"+d.id})}catch(_){}})}
-  function markSeen(id){const s=rd();s[id]=1;wr(s);const el=document.getElementById("al-dub-"+id);if(el)try{closeAlert(el)}catch(_){el.remove()}paint()}
+  function markSeen(id){const d=st.list.find(x=>x.id===id);const s=rd();s[d?vk(d):id]=1;wr(s);const el=document.getElementById("al-dub-"+id);if(el)try{closeAlert(el)}catch(_){el.remove()}paint()}
   document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-duba]");if(!b)return;const el=b.closest(".alert");
-    if(b.dataset.duba==="watch")watch(b.dataset.did);if(el)try{closeAlert(el)}catch(_){el.remove()}});
+    if(b.dataset.duba==="watch")watch(b.dataset.did);if(b.dataset.duba==="re"){st.sub="uploads";goTab("dubs")}if(el)try{closeAlert(el)}catch(_){el.remove()}});
   // ---------- files ----------
   async function needMs(){if(!spOn()){toast("SharePoint isn’t set up yet");return false}try{await msApp()}catch(e){toast(e.message);return false}if(!msAccount()){msSignIn(()=>paint());return false}return true}
   async function itemOf(d){const drive=d.drive||await spDrive();return gjson(`/drives/${drive}/items/${d.itemId}?$expand=thumbnails`)}
@@ -9668,6 +9683,24 @@ const DUB=(()=>{
       toast(rec.postDate?`Uploaded and scheduled for ${niceW(rec.postDate)}, ${fmtT(rec.postTime)}`:`Uploaded. ${nameOf("zain")} gets a notification`);setTimeout(()=>{UP.list=UP.list.filter(j=>j!==job);upPaint()},7000)}
     catch(e){st.busy=null;const m=String(e&&(e.code||e.message)||"");job.state="Failed";job.error=/permission/i.test(m)?"Firebase rules need the update from Claude":(e.message||"Upload failed");job.signin=!!e.signin;upPaint();paint();toast(`Upload failed: ${job.error}`)}}
   let bT=0;function busySoon(){if(bT)return;bT=setTimeout(()=>{bT=0;const el=$("#dubProg"),j=st.busy;if(el&&j){const p=j.file.size?j.sent/j.file.size:0;el.style.setProperty("--p",p);el.querySelector("small").textContent=`Uploading ${Math.round(p*100)}% · ${AS.sizeTx(j.sent)} of ${AS.sizeTx(j.file.size)}`}},250)}
+  // ---------- re-edits ----------
+  function askRe(id){const d=st.list.find(x=>x.id===id);if(!d)return;const dlg=$("#noteDlg");$("#noteFor").textContent=`“${d.title||"Untitled"}” · ${langOf(d)} dub`;const box=$("#noteBox");box.value="";dlg.returnValue="";
+    dlg.addEventListener("close",()=>{if(dlg.returnValue!=="ok")return;const note=box.value.trim(),cur=st.list.find(x=>x.id===id);if(!cur)return;
+      put({...cur,reedit:{note,by:S.me||"",at:Date.now()},posted:false});toast(`Sent back to ${nameOf(cur.by||"aman")} with your notes`)},{once:true});
+    openDlg(dlg);setTimeout(()=>box.focus(),80)}
+  async function replace(id,f){const d=st.list.find(x=>x.id===id);if(!d||!f||st.busy)return;if(!await needMs())return;
+    const job={id:"r"+Date.now(),kind:"dub",title:`${langOf(d)} · ${d.title} (new version)`,file:{size:f.size},sent:0,state:"Starting"};UP.list.push(job);st.busy=job;upPaint();paint();
+    try{const drive=d.drive||await spDrive(),fo=folderFor(langOf(d));await spEnsure(drive,fo);job.state="Uploading";upPaint();const name=nameFor(d.title,langOf(d),f);
+      const ses=await gjson(`/drives/${drive}/root:/${encP(fo+"/"+name)}:/createUploadSession`,{method:"POST",body:{item:{"@microsoft.graph.conflictBehavior":"replace"}}});let item=null;
+      for(let a=0;a<f.size;a+=SP_CHUNK){const b=Math.min(f.size,a+SP_CHUNK);let tries=0;for(;;){try{const j=await putChunk(ses.uploadUrl,f,a,b,n=>{job.sent=n;upPaintSoon()});if(j&&j.id)item=j;break}catch(err){if(++tries>4||(err.status&&err.status<500&&err.status!==429))throw err;await new Promise(r=>setTimeout(r,2000*tries))}}}
+      if(!item)throw new Error("SharePoint didn’t confirm the file");
+      const nx={...d,itemId:item.id,drive,name:item.name||name,size:f.size,webUrl:item.webUrl||"",ver:(d.ver||0)+1,verAt:Date.now(),reedit:null,lastNote:d.reedit?d.reedit.note:""};
+      await save(nx);const i=st.list.findIndex(x=>x.id===id);if(i>=0)st.list[i]=nx;st.busy=null;job.state="Sent";job.msg="New version saved";upPaint();paint();
+      toast(`New version uploaded. ${nameOf((d.reedit||{}).by||"zain")} gets a notification`);setTimeout(()=>{UP.list=UP.list.filter(j=>j!==job);upPaint()},7000)}
+    catch(e){st.busy=null;job.state="Failed";job.error=e.message||"Upload failed";upPaint();paint();toast(`Upload failed: ${job.error}`)}}
+  function reBox(){const L=st.list.filter(d=>d.reedit);if(!L.length)return "";
+    return `<div class="dub-re"><h3>Re-edits asked <em>${L.length}</em></h3>${L.map(d=>`<div class="dub-row re"><div class="dub-m"><b>${ltag(langOf(d))} ${esc(d.title)}</b><small>${esc(nameOf(d.reedit.by))} · ${esc(ago(d.reedit.at))}${d.reedit.note?` · “${esc(d.reedit.note)}”`:""}</small></div><span></span>
+      <div class="dub-a"><button class="btn small ghost" data-act="dubWatch" data-did="${d.id}">▶ Current</button><label class="btn small primary dub-repl">⬆ Upload new version<input type="file" data-dubre="${d.id}" data-dubf="1" accept="video/*,.mov,.mp4,.m4v" hidden></label></div></div>`).join("")}</div>`}
   // ---------- views ----------
   function upCard(){const j=st.busy,l=curLang();
     return `<div class="dub-up-card"><h3>Upload a dub</h3>
@@ -9680,10 +9713,10 @@ const DUB=(()=>{
       <div class="dub-go"><span class="sub">It goes on the dubbing schedule by itself.</span><button class="btn primary" data-act="dubGo" id="dubGo" disabled>⬆ Upload</button></div>`}</div>`}
   function row(d){const nw=isNew(d);
     return `<div class="dub-row${nw?" new":""}"><div class="dub-m"><b>${ltag(langOf(d))} ${esc(d.title||"Untitled")}</b><small>${esc(nameOf(d.by||"aman"))} · ${esc(ago(d.at))}${d.size?" · "+AS.sizeTx(d.size):""}${d.note?` · “${esc(d.note)}”`:""}${d.posted?" · Posted":d.postDate?` · Scheduled ${esc(niceW(d.postDate))}, ${esc(fmtT(d.postTime))}`:" · Not scheduled"}</small></div>
-      <span class="dub-st">${nw?`<span class="tag dub-new">New</span>`:""}</span>
-      <div class="dub-a"><button class="btn small${nw?" primary":""}" data-act="dubWatch" data-did="${esc(d.id)}">▶ Watch</button><button class="btn small ghost" data-act="dubDl" data-did="${esc(d.id)}">⬇ Download</button></div></div>`}
+      <span class="dub-st">${d.reedit?`<span class="tag dub-reedit">Re-edit asked</span>`:d.ver?`<span class="tag">Version ${d.ver+1}</span>`:""}${nw?`<span class="tag dub-new">New</span>`:""}</span>
+      <div class="dub-a"><button class="btn small${nw?" primary":""}" data-act="dubWatch" data-did="${esc(d.id)}">▶ Watch</button><button class="btn small ghost" data-act="dubDl" data-did="${esc(d.id)}">⬇ Download</button>${canEdit()&&!d.reedit?`<button class="btn small ghost" data-act="dubRe" data-did="${esc(d.id)}">↺ Re-edit</button>`:""}</div></div>`}
   function uploads(){const q=st.q.trim().toLowerCase(),L=q?st.list.filter(d=>String(d.title+" "+(d.note||"")+" "+langOf(d)).toLowerCase().includes(q)):st.list;
-    return `${isDubber()?upCard():""}<div class="dub-head"><h3>All uploads <em>${st.list.length}</em></h3>${st.list.length>6?`<input type="search" class="dub-q" data-dubq="1" placeholder="Search" value="${esc(st.q)}" aria-label="Search dubs">`:""}</div>
+    return `${isDubber()?reBox()+upCard():""}<div class="dub-head"><h3>All uploads <em>${st.list.length}</em></h3>${st.list.length>6?`<input type="search" class="dub-q" data-dubq="1" placeholder="Search" value="${esc(st.q)}" aria-label="Search dubs">`:""}</div>
       ${L.length?`<div class="dub-list">${L.slice(0,st.more).map(row).join("")}</div>${L.length>st.more?`<button class="btn small ghost dub-more" data-act="dubMore">Show more (${L.length-st.more})</button>`:""}`:`<div class="empty"><b>${q?"Nothing matches":"No dubs uploaded yet"}</b>${q?"":isDubber()?"Your uploads show up here.":"They show up here as soon as Aman uploads them."}</div>`}`}
   function planCard(){if(!st.editCfg)return "";const L=langs();
     return `<div class="dub-cfg"><h3>Dubbing plan</h3><p class="sub">Each language gets its own posting times every day. Times separated by commas. Add a time to post more per day.</p>
@@ -9694,7 +9727,7 @@ const DUB=(()=>{
     for(let i=0;i<N;i++){const d=addDays(t,i),S_=slotsOn(d);const extra=st.list.filter(x=>x.postDate===d&&!S_.some(s=>s.tm===x.postTime&&s.lang===langOf(x)));
       const rows=S_.map(s=>{const x=at(d,s.tm,s.lang);
         if(x)return `<div class="slot filled dub-slot${x.posted?" posted":""}"><div class="tm">${fmtT(s.tm)}${ltag(s.lang)}</div><div class="ttl"><b>${esc(x.title||"Untitled")}</b><small>${esc(nameOf(x.by||"aman"))} · uploaded ${esc(ago(x.at))}${x.note?` · “${esc(x.note)}”`:""}</small></div>
-          <div class="dub-a"><button class="btn small ghost" data-act="dubWatch" data-did="${x.id}">▶</button><button class="btn small ghost" data-act="dubDl" data-did="${x.id}" title="Download">⬇</button>${canEdit()?`<button class="btn small${x.posted?" ghost":" primary"}" data-act="dubPosted" data-did="${x.id}">${x.posted?"✓ Posted":"Mark posted"}</button><button class="xbtn" data-act="dubOff" data-did="${x.id}" title="Take off this day" aria-label="Take off this day">×</button>`:x.posted?`<span class="tag dub-ok">Posted</span>`:""}</div></div>`;
+          <div class="dub-a"><button class="btn small ghost" data-act="dubWatch" data-did="${x.id}">▶</button><button class="btn small ghost" data-act="dubDl" data-did="${x.id}" title="Download">⬇</button>${x.reedit?`<span class="tag dub-reedit">Re-edit asked</span>`:""}${canEdit()&&!x.reedit&&!x.posted?`<button class="btn small ghost" data-act="dubRe" data-did="${x.id}">↺ Re-edit</button>`:""}${canEdit()?`<button class="btn small${x.posted?" ghost":" primary"}" data-act="dubPosted" data-did="${x.id}">${x.posted?"✓ Posted":"Mark posted"}</button><button class="xbtn" data-act="dubOff" data-did="${x.id}" title="Take off this day" aria-label="Take off this day">×</button>`:x.posted?`<span class="tag dub-ok">Posted</span>`:""}</div></div>`;
         const P=pool(s.lang);return `<div class="slot empty dub-slot"><div class="tm">${fmtT(s.tm)}${ltag(s.lang)}</div><div>${canEdit()&&P.length?`<select class="assign" data-dubslot="${d}|${s.tm}|${esc(s.lang)}" aria-label="Add ${/^[aeiou]/i.test(s.lang)?"an":"a"} ${esc(s.lang)} dub"><option value="">Add ${/^[aeiou]/i.test(s.lang)?"an":"a"} ${esc(s.lang)} dub…</option>${P.map(x=>`<option value="${x.id}">${esc(x.title)}</option>`).join("")}</select>`:`<span class="sub">${P.length?"Open":"No "+esc(s.lang)+" dub waiting"}</span>`}</div><div></div></div>`}).join("")+
         extra.map(x=>`<div class="slot filled dub-slot"><div class="tm">${fmtT(x.postTime)||"No time"}${ltag(langOf(x))}</div><div class="ttl"><b>${esc(x.title)}</b><small><span class="tag">Off-plan time</span></small></div><div class="dub-a">${canEdit()?`<button class="xbtn" data-act="dubOff" data-did="${x.id}" title="Take off this day">×</button>`:""}</div></div>`).join("");
       const filled=S_.filter(s=>at(d,s.tm,s.lang)).length;
@@ -9724,6 +9757,7 @@ const DUB=(()=>{
     else if(a==="dubSub"){st.sub=b.dataset.v;paint()}else if(a==="dubLang"){st.lang=b.dataset.l;paint()}else if(a==="dubDays"){st.days=+b.dataset.n;paint()}
     else if(!canEdit())return;
     else if(a==="dubShuffle")reshuffle();
+    else if(a==="dubRe")askRe(id);
     else if(a==="dubPosted"&&x)put({...x,posted:!x.posted,postedAt:x.posted?0:Date.now()});
     else if(a==="dubOff"&&x){put({...x,postDate:"",postTime:"",pinned:false});toast(`“${x.title}” is back to unscheduled`)}
     else if(a==="dubCfg"){st.editCfg=!st.editCfg;paint()}else if(a==="dubCfgDone"){st.editCfg=false;paint()}
@@ -9731,6 +9765,7 @@ const DUB=(()=>{
     else if(a==="dubCfgRm"){const c=JSON.parse(JSON.stringify(cfg()));c.langs.splice(+b.dataset.i,1);saveCfg(c)}});
   document.addEventListener("change",e=>{const t=e.target;if(!t)return;
     if(t.id==="dubFile"&&t.files[0]){F.file=t.files[0];t.value="";refreshForm();return}
+    if(t.dataset&&t.dataset.dubre&&t.files[0]){const f=t.files[0];t.value="";replace(t.dataset.dubre,f);return}
     if(t.dataset&&t.dataset.dubslot&&t.value&&canEdit()){const [d,tm,l]=t.dataset.dubslot.split("|"),x=st.list.find(y=>y.id===t.value);if(x)put({...x,postDate:d,postTime:tm,lang:l,pinned:true});return}
     if(t.dataset&&t.dataset.dubc&&canEdit()){const c=JSON.parse(JSON.stringify(cfg())),i=+t.dataset.i;if(!c.langs[i])return;
       if(t.dataset.dubc==="name"){const v=t.value.trim();if(!v)return;const old=c.langs[i].name;c.langs[i].name=v;if(old!==v)st.list.filter(y=>langOf(y)===old).forEach(y=>put({...y,lang:v}))}
