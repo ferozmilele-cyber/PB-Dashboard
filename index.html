@@ -2370,7 +2370,8 @@ body.prime [data-tab="dubs"],body.prime [data-tab-go="dubs"]{display:none!import
 .sch-name{flex:1 1 220px;min-width:0;font:inherit;font-size:14px;border:1px dashed var(--line);border-radius:10px;padding:7px 11px;background:transparent;color:var(--ink)}
 .sch-name:focus{outline:none;border-style:solid;border-color:var(--accent)}
 body.viewonly .sch-slot .xbtn,body.viewonly .dub-sbar .shuffle{display:inline-flex!important}
-body.viewonly #main .dub-panel input{pointer-events:auto;background:revert!important;border-color:var(--line)!important}
+body.viewonly #main .dub-panel input,body.viewonly #main .dub-panel input.sch-name{pointer-events:auto!important;background:revert!important;border-color:var(--line)!important}
+body.viewonly #main .dub-panel input.sch-name{background:transparent!important;border-style:dashed!important}
 .dub-fbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
 .dub-fc{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--ink);background:transparent;padding:0;overflow:hidden}
 button.dub-fc,.dub-fc>button{background:none;border:0;color:inherit;font:inherit;padding:5px 12px;cursor:pointer}
