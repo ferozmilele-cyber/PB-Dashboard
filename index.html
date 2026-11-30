@@ -2397,7 +2397,9 @@ button.dub-fc{border:1px solid var(--line)}
 @media (max-width:600px){.dub-form{grid-template-columns:1fr}.dub-go .btn{width:100%}}
 dialog.dub-dlg{width:min(560px,calc(100vw - 32px))}
 body.dlonly nav.tabs{display:inline-flex!important}
-body.dlonly nav.tabs button:not([data-tab="dubs"]):not([data-tab="karak"]):not([data-tab="downloader"]){display:none!important}
+body.dlonly nav.tabs button:not([data-tab="dubs"]):not([data-tab="karak"]):not([data-tab="downloader"]):not([data-tab="community"]){display:none!important}
+body.dlonly:not(.dlcomm) nav.tabs button[data-tab="community"]{display:none!important}
+body.dlonly [data-act="addSlot"],body.dlonly .comm-plan,body.dlonly [data-act="slotMenu"]{display:none!important}
 @media (max-width:600px){.dub-row{grid-template-columns:minmax(0,1fr) auto}.dub-a{grid-column:1/-1;justify-content:flex-start}body.dlonly nav.tabs{display:flex!important}}
 
 /* ===== v146: Karak Collection ===== */
@@ -4166,7 +4168,7 @@ async function call(fn,...a){
     else{snaps=await Promise.all(COLS.map(c=>F.db.collection(CN(c)).get().then(s=>[c,s])));mark("cloud")}
     snaps.forEach(([c,s])=>s.forEach(d=>{const r=fbRow(c,d);if(c==="meta"&&r.id==="sys"){F.sys=r.data||{};return}if(!r.deleted)rows.push(r)}));
     fbListen(Date.now()-60000);
-    if(!VIEW_ONLY.includes(my)&&Date.now()-Number(F.sys.lastBackup||0)>7*86400e3&&rows.length)setTimeout(()=>fbBackup("weekly").catch(()=>{}),20000);
+    if(!VIEW_ONLY.includes(my)&&!DL_ONLY.includes(my)&&Date.now()-Number(F.sys.lastBackup||0)>7*86400e3&&rows.length)setTimeout(()=>fbBackup("weekly").catch(()=>{}),20000);
     return {rows,now:Date.now()}}
   if(fn==="changes"){if(!F.listening){const since=Number(a[1]||0),rows=[];
       const snaps=await Promise.all(COLS.map(c=>F.db.collection(CN(c)).where("u",">",since).get().then(s=>[c,s])));
@@ -4232,7 +4234,7 @@ function loadLocal(){try{const r=JSON.parse(localStorage.getItem("seb-free-demo"
 function isMember(u){if(PRIME)return false;u=String(u==null?S.me:u||"").toLowerCase();return !!u&&MEMBERS.some(n=>u===n||u.includes(n))}
 function isEdAcct(u){if(PRIME)return false;u=String(u==null?S.me:u||"").toLowerCase();return !!u&&EDITORS.some(n=>u===n||u.includes(n))}
 function helperAcct(u){return isMember(u)||isEdAcct(u)}   // Waleed and Hamza: the editing team besides Shibli
-function viewOnly(){if(dlOnly())return true;if(PRIME)return !PRIME_TEAM.includes(S.me||"");return VIEW_ONLY.includes(S.me||"")||isMember()||isEdAcct()}
+function viewOnly(){if(dlOnly())return !(S.dlComm&&S.tab==="community");if(PRIME)return !PRIME_TEAM.includes(S.me||"");return VIEW_ONLY.includes(S.me||"")||isMember()||isEdAcct()}
 function canAssign(){return isAdm()||isReviewer()}
 function canSelfAsg(){return !PRIME&&isEdAcct()}   // Hamza picks his own edits
 const SELF_OK=v=>!!v&&!["Posted","Scheduled","Ready","Approved","In review"].includes(v.status);
@@ -4282,6 +4284,8 @@ document.addEventListener("click",e=>{if(!viewOnly())return;const t=e.target;if(
   e.stopPropagation();if(ev==="change"){voNote();render()}},true));
 document.addEventListener("pointerdown",e=>{if(viewOnly()&&e.target.closest&&e.target.closest("[data-drag-id],.erow")&&!e.target.closest("a,[data-act],.gsel"))e.stopPropagation()},true);
 function enqueue(op,collection,id,data){
+  // v153: Aman (Trial account) can change community posts only
+  if(dlOnly()&&!(S.dlComm&&collection==="videos"&&op==="set"&&data&&data.format==="Community")){if(collection==="videos"||collection==="meta")toast("You can add and change community posts. Ask Shibili or Zain for anything else");return}
   if(viewOnly()&&!(helperAcct()&&((collection==="videos"&&op==="set"&&mayWrite(id))||(collection==="profiles"&&id===S.me)))){voNote();return}
   if(!GAS){saveLocal();return}
   pending.set(collection+"/"+id,{op,collection,id,data});savePendingLocal();cacheRow({collection,id,data,deleted:op==="delete"});
@@ -6165,7 +6169,7 @@ function rawSafe(f){try{return f()}catch(_){return ""}}
 function isTyping(){const a=document.activeElement;return a&&a.closest&&a.closest("#main")&&!a.dataset.live&&(a.tagName==="TEXTAREA"||(a.tagName==="INPUT"&&/^(text|number)$/.test(a.type)))}
 let VT_ON=false;
 function render(){
-  if(dlOnly()&&!["downloader","dubs","karak"].includes(S.tab))S.tab="dubs";document.body.classList.toggle("dlonly",dlOnly());
+  if(dlOnly()&&!["downloader","dubs","karak",...(S.dlComm?["community"]:[])].includes(S.tab))S.tab="dubs";document.body.classList.toggle("dlonly",dlOnly());document.body.classList.toggle("dlcomm",dlOnly()&&!!S.dlComm);
   document.body.classList.toggle("viewonly",viewOnly());document.body.classList.toggle("member",isMember());document.body.classList.toggle("editor",isEdAcct());document.body.classList.toggle("helper",helperAcct());
   if(isTyping()||DIAL.busy||DIAL.trying||VT_ON||(typeof GX!=="undefined"&&GX.btn)||(typeof STM!=="undefined"&&STM.btn)){pendingRender=true;return}
   pendingRender=false;
@@ -8112,9 +8116,11 @@ async function startSession(t,user){
   if(helperAcct()&&!S.memberStart){S.memberStart=1;S.tab="order";S.tripOpen=true;setTimeout(()=>{const nm=memberName();if(nm){S.tripWho=nm;render()}},1500)}$("#sync").textContent="Loading…";
   S.me=String(user||"").toLowerCase();
 
-  if(dlOnly()){ // Downloader-only account: never loads the board
-    S.videos={};S.shoots={};S.scripts={};S.profiles={};S.ideas={};S.tab="dubs";loaded=true;BOOT_AT=Date.now();document.body.classList.remove("fbloading");clearTimeout(window.__slowT);render();
-    $("#sync").textContent="Connected.";rawSafe(()=>DUB.start());return}
+  if(dlOnly()){ // Trial account (Aman): loads the board only for the Community tab, if the Firebase rules let him read it
+    S.videos={};S.shoots={};S.scripts={};S.profiles={};S.ideas={};S.dlComm=false;
+    try{const r=await call("loadAll",token);CROWS.clear();r.rows.forEach(applyDoc);since=r.now-60000;S.dlComm=true}catch(e){if(String(e&&e.message||"").includes("SESSION"))return sessionExpired();console.warn("community not readable yet",e)}
+    if(!["dubs","karak","downloader","community"].includes(S.tab)||(S.tab==="community"&&!S.dlComm))S.tab="dubs";loaded=true;BOOT_AT=Date.now();document.body.classList.remove("fbloading");clearTimeout(window.__slowT);render();
+    $("#sync").textContent="Connected.";rawSafe(()=>DUB.start());if(S.dlComm){clearTimeout(pollT);schedulePoll()}return}
   const fresh=cached&&cached.user===S.me&&cached.since&&Date.now()-(cached.savedAt||0)<5*86400e3;
   if(cached&&cached.user===S.me&&!loaded){S.videos={};S.shoots={};S.scripts={};S.profiles={};S.ideas={};CROWS.clear();cached.rows.forEach(applyDoc);restorePendingLocal();render();$("#sync").textContent="Updating…"}
   try{
@@ -8308,7 +8314,7 @@ const LAP=(()=>{
   const STEP=25;let el=null,raf=0,acx=null;
   const posted=()=>vids().filter(v=>v.status==="Posted").length;
   const key=()=>"pb-lap-"+(S.me||"me");
-  function check(){if(!loaded||!vids().length||document.hidden)return;if(document.querySelector("dialog[open]"))return;
+  function check(){return; /* v153: the milestone animation is switched off */
     const n=posted(),m=Math.floor(n/STEP)*STEP,seen=lsGet(key());
     if(seen==null||seen===""){lsSet(key(),String(m));if(n>0)setTimeout(()=>play(n,true),600);return}
     if(m>=STEP&&m>+seen){lsSet(key(),String(m));play(m,false)}}
@@ -8320,7 +8326,7 @@ const LAP=(()=>{
       g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.07,t+dur*.45);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
       o.connect(f).connect(g);if(p){p.pan.setValueAtTime(-1,t);p.pan.linearRampToValueAtTime(1,t+dur);g.connect(p).connect(a.destination)}else g.connect(a.destination);o.start(t);o.stop(t+dur+.05)}catch(_){}}
   function close(){if(!el)return;const e=el;el=null;e.classList.remove("on");cancelAnimationFrame(raf);setTimeout(()=>e.remove(),480)}
-  function play(n,intro){if(el)close();
+  function play(n,intro){return;if(el)close();
     const next=(Math.floor(n/STEP)+1)*STEP;
     el=document.createElement("div");el.id="lap";el.setAttribute("role","dialog");el.setAttribute("aria-label",`${n} videos posted`);
     el.innerHTML=`<canvas></canvas><div class="lap-card"><small>${intro?"From Fahad’s garage":"Milestone"}</small><b><span>0</span><i>.</i></b><h3>${n===1?"post":"posts"} live on Fahad’s page</h3><p>${intro?"Every video the team shot, edited, reviewed and posted. The Brabus, the Cullinan and the SF90 took a lap for you.":"Another 25 out the door. The garage took a lap for the team."} Next stop: <em class="lap-next">${next}</em>.</p></div><div class="lap-hint">Tap anywhere to close</div>`;
