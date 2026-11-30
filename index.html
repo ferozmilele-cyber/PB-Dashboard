@@ -3848,7 +3848,7 @@ var CSL={
     this.at(d,tm).forEach(v=>putVideo({...v,postTime:nw},true));this.setDay(d,L.map(x=>x===tm?nw:x).sort());render();toast(nw[0]==="~"?"Time cleared":`Slot set to ${fmtT(nw)}`)}};
 function cslT(d,tm){return viewOnly()?esc(fmtT(tm)):`<input type="time" class="csl-t" data-csltime="${d}|${tm}" value="${tm[0]==="~"?"":tm}" aria-label="Time for this slot" title="Set a time, or leave empty for no time">`}
 function cslX(d,tm){return `<button class="xbtn" data-act="cslRm" data-d="${d}" data-tm="${tm}" aria-label="Remove this slot" title="Remove this slot">×</button>`}
-document.addEventListener("change",e=>{const t=e.target;if(!t||!t.dataset||!t.dataset.csltime||viewOnly())return;const [d,tm]=t.dataset.csltime.split("|"),v=t.value||"";try{t.blur()}catch(_){}CSL.retime(d,tm,v)},true);
+
 function cplans(){return [...(S.settings.cplans||[])].filter(p=>p.from).sort((a,b)=>a.from.localeCompare(b.from))}
 // rows sharing the latest start date on or before d are all active together
 // carousel rows that share a start date run together; rows with an end date override the regular rows between their dates
@@ -6191,7 +6191,7 @@ const GR=(()=>{
   l.animate&&l.animate([{transform:"scale(1)"},{transform:"scale(.9) rotate(-6deg)"},{transform:"scale(1)"}],{duration:220});if(n>=5){n=0;ARC.open()}})})();
 /* ---------- render ---------- */
 function rawSafe(f){try{return f()}catch(_){return ""}}
-function isTyping(){const a=document.activeElement;return a&&a.closest&&a.closest("#main")&&!a.dataset.live&&(a.tagName==="TEXTAREA"||(a.tagName==="INPUT"&&/^(text|number)$/.test(a.type)))}
+function isTyping(){const a=document.activeElement;return a&&a.closest&&a.closest("#main")&&!a.dataset.live&&(a.tagName==="TEXTAREA"||(a.tagName==="INPUT"&&/^(text|number|time)$/.test(a.type)))}
 let VT_ON=false;
 function render(){
   if(dlOnly()&&!["downloader","dubs","karak",...(S.dlComm?["community"]:[])].includes(S.tab))S.tab="dubs";document.body.classList.toggle("dlonly",dlOnly());document.body.classList.toggle("dlcomm",dlOnly()&&!!S.dlComm);
@@ -9727,7 +9727,12 @@ function mkSched(o){
   api.pick=(d,j,id)=>{const x=o.items().find(y=>y.id===id);if(x&&o.canEdit())o.save(x,{postDate:d,slot:+j,postTime:"",pinned:true})};
   SCH[o.key]=api;return api}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('[data-act="sch"]');if(!b)return;e.preventDefault();const s=SCH[b.dataset.k];if(s)s.act(b.dataset.op,b)});
-document.addEventListener("change",e=>{const t=e.target;if(!t||!t.dataset||!t.dataset.scht)return;const [k,d,j]=t.dataset.scht.split("|");const s=SCH[k];if(s)s.setTm(d,+j,t.value||"")},true);
+/* time boxes save when you leave them (or press Enter), so AM/PM can be set before anything redraws */
+function tmCommit(t){if(!t||t._busy)return;const v=t.value||"";if(v===(t.defaultValue||""))return;t._busy=1;
+  if(t.dataset.scht){const [k,d,j]=t.dataset.scht.split("|");const s=SCH[k];if(s)s.setTm(d,+j,v)}
+  else if(t.dataset.csltime&&!viewOnly()){const [d,tm]=t.dataset.csltime.split("|");CSL.retime(d,tm,v)}}
+document.addEventListener("focusout",e=>{const t=e.target;if(t&&t.dataset&&(t.dataset.scht||t.dataset.csltime))tmCommit(t)},true);
+document.addEventListener("keydown",e=>{const t=e.target;if(t&&t.dataset&&(t.dataset.scht||t.dataset.csltime)&&e.key==="Enter"){e.preventDefault();t.blur()}},true);
 function schName(t){const v=t.value.trim();if(!v||t._done)return;t._done=1;const [k,d,j]=t.dataset.schname.split("|");const s=SCH[k];if(s&&s.addName)s.addName(d,+j,v)}
 document.addEventListener("keydown",e=>{const t=e.target;if(t&&t.dataset&&t.dataset.schname&&e.key==="Enter"){e.preventDefault();schName(t)}},true);
 document.addEventListener("focusout",e=>{const t=e.target;if(t&&t.dataset&&t.dataset.schname)setTimeout(()=>{if(t.isConnected&&document.activeElement!==t)schName(t)},0)},true);
@@ -9871,6 +9876,7 @@ const DUB=(()=>{
       <div class="dub-tabs seg" role="tablist" aria-label="Trial"><button data-act="dubSub" data-v="schedule" aria-pressed="${sub==="schedule"}">Posting schedule</button><button data-act="dubSub" data-v="uploads" aria-pressed="${sub==="uploads"}">Uploads <em>${mine().length}</em>${newN?` <span class="tag dub-new">${newN} new</span>`:""}</button></div>
       ${st.err?"":fbar()}${st.err?`<div class="empty"><b>Can’t load the trial reels yet</b>The Firebase rules need the update from Claude.</div>`:sub==="uploads"?uploads():SC_().view()}</section>`}
   let pT=0;function paint(){badge();if(S.tab!=="dubs")return;clearTimeout(pT);pT=setTimeout(()=>{const el=document.getElementById("dubPanel");if(!el)return;
+    {const f=document.activeElement;if(f&&f.classList&&f.classList.contains("sch-t")&&el.contains(f)){pT=0;setTimeout(paint,600);return}}
     const keep={t:($("#dubTitle")||{}).value,n:($("#dubNote")||{}).value},a=document.activeElement,fid=a&&a.id,pos=a&&a.selectionStart,typed=a&&a.dataset&&a.dataset.schname&&!a._done?a.value:null;
     el.outerHTML=panel();const t=$("#dubTitle"),n=$("#dubNote");if(t&&keep.t!=null)t.value=keep.t;if(n&&keep.n!=null)n.value=keep.n;
     if(fid){const f=document.getElementById(fid)||(a.dataset&&a.dataset.dubq&&document.querySelector("[data-dubq]"));if(f&&f.focus){if(typed!=null&&f.dataset.schname)f.value=typed;f.focus();try{f.setSelectionRange(pos,pos)}catch(_){}}}refreshForm();bindDrop()},60)}
