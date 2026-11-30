@@ -412,6 +412,9 @@ nav.tabs{position:relative}
 nav.tabs button{position:relative;z-index:1;background:transparent!important;box-shadow:none!important;transition:color .25s var(--ease)}
 .tab-ind{position:absolute;top:4px;left:0;bottom:4px;border-radius:999px;background:var(--glass-hi);box-shadow:0 3px 12px rgba(0,0,0,.10),inset 0 0 0 .5px var(--line);z-index:0;pointer-events:none;will-change:transform,width}
 .tab-ind.ready{transition:transform .45s var(--spring),width .45s var(--spring)}
+nav.tabs button[data-tab]{cursor:pointer;user-select:none;-webkit-user-select:none}
+nav.tabs.tdrag button[data-tab]{cursor:grabbing}
+nav.tabs .tab-drag{opacity:.55;transform:scale(.96)}
 #main.enter>section.panel{animation:rise .55s var(--ease) both}
 #main.enter>section.panel:nth-child(2){animation-delay:.06s}
 #main.enter>section.panel:nth-child(3){animation-delay:.12s}
@@ -6168,7 +6171,7 @@ function render(){
   pendingRender=false;
   const a=document.activeElement,live=a&&a.dataset&&a.dataset.live,sel=live&&a.selectionStart;
   const y=window.scrollY;
-  document.querySelectorAll("nav.tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===S.tab));
+  document.querySelectorAll("nav.tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===S.tab));applyTabOrder();
 
   const m=$("#main");
   const autoFlip=!S.animate&&!RM&&m.firstElementChild&&m.dataset.tab===S.tab;
@@ -7624,6 +7627,28 @@ document.querySelector(".mbar").addEventListener("click",e=>{const b=e.target.cl
 document.addEventListener("click",e=>{const mm=$("#moreMenu");if(mm&&!mm.hidden&&!e.target.closest("#moreMenu,#moreBtn")){mm.hidden=true;$("#moreBtn").setAttribute("aria-expanded","false")}});
 
 /* ---------- motion: sliding tab indicator ---------- */
+/* v152: drag the tabs into any order. Each person's order is saved on their own browser */
+const TORD_K=()=>"pb-tab-order:"+(S.me||"");
+function tabOrder(){try{return JSON.parse(localStorage.getItem(TORD_K())||"null")}catch(_){return null}}
+function applyTabOrder(){const nav=document.querySelector("nav.tabs");if(!nav||nav.classList.contains("tdrag"))return;const O=tabOrder();if(!Array.isArray(O))return;
+  const B=[...nav.querySelectorAll("button[data-tab]")],cur=B.map(b=>b.dataset.tab);
+  const want=[...O.filter(t=>cur.includes(t)),...cur.filter(t=>!O.includes(t))];if(want.join()===cur.join())return;
+  want.forEach(t=>nav.appendChild(B.find(b=>b.dataset.tab===t)));requestAnimationFrame(moveInd)}
+(function(){const nav=document.querySelector("nav.tabs");if(!nav)return;let D=null,eat=false;
+  nav.querySelectorAll("button[data-tab]").forEach(b=>b.title="Drag to move this tab");
+  nav.addEventListener("pointerdown",e=>{const b=e.target.closest("button[data-tab]");if(!b||e.button!==0)return;
+    D={b,x:e.clientX,y:e.clientY,id:e.pointerId,on:false,touch:e.pointerType!=="mouse",t:Date.now()}});
+  function startDrag(){D.on=true;nav.classList.add("tdrag");D.b.classList.add("tab-drag");try{nav.setPointerCapture(D.id)}catch(_){}}
+  nav.addEventListener("pointermove",e=>{if(!D||e.pointerId!==D.id)return;const dx=e.clientX-D.x,dy=e.clientY-D.y;
+    if(!D.on){if(D.touch){if(Math.hypot(dx,dy)>10){if(Date.now()-D.t<350){D=null;return}startDrag()}else return}else if(Math.abs(dx)>6)startDrag();else return}
+    e.preventDefault();const B=[...nav.querySelectorAll("button[data-tab]")].filter(x=>x!==D.b&&x.offsetParent!==null);
+    const over=B.find(x=>{const r=x.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right});
+    if(over){const r=over.getBoundingClientRect(),after=e.clientX>r.left+r.width/2;const ref=after?over.nextElementSibling:over;if(ref!==D.b&&ref!==D.b.nextElementSibling){nav.insertBefore(D.b,ref);moveInd()}}});
+  function end(e){if(!D||(e&&e.pointerId!==D.id))return;const was=D.on;D.b.classList.remove("tab-drag");nav.classList.remove("tdrag");D=null;
+    if(was){eat=true;setTimeout(()=>eat=false,50);try{localStorage.setItem(TORD_K(),JSON.stringify([...nav.querySelectorAll("button[data-tab]")].map(b=>b.dataset.tab)))}catch(_){}moveInd();toast("Tab order saved")}}
+  nav.addEventListener("pointerup",end);nav.addEventListener("pointercancel",end);
+  nav.addEventListener("click",e=>{if(eat){e.preventDefault();e.stopPropagation();eat=false}},true);
+  nav.addEventListener("dragstart",e=>e.preventDefault())})();
 function moveInd(){
   const nav=document.querySelector("nav.tabs"),ind=nav&&nav.querySelector(".tab-ind"),b=nav&&nav.querySelector('button[aria-selected="true"]');
   if(ind)ind.style.opacity=b?"":"0";
