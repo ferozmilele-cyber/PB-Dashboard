@@ -4152,7 +4152,7 @@ async function fbWrite(ops,by){const F=fbBoot(),now=Date.now();
   for(let i=0;i<ops.length;i+=400){const b=F.db.batch();
     ops.slice(i,i+400).forEach(o=>{const ref=F.db.collection(CN(o.collection)).doc(String(o.id));
       b.set(ref,o.op==="delete"?{j:"null",u:now,x:true,by}:{j:JSON.stringify(o.data||{}),u:now,x:false,by})});
-    const p=b.commit();p.catch(e=>console.warn("save",e));
+    const p=b.commit();p.catch(e=>{console.warn("save",e);if(/permission/i.test(String(e&&(e.code||e.message))))toast("Firebase didn’t accept that change. The Firebase rules need the update from Claude")});
     // offline: Firestore keeps the write on this device and sends it when the connection is back
     await Promise.race([p,new Promise(r=>setTimeout(r,8000))])}}
 async function fbSetSys(patch){const F=fbBoot();F.sys={...(F.sys||{}),...patch};await F.db.collection(CN("meta")).doc("sys").set({j:JSON.stringify(F.sys),u:Date.now(),x:false})}
