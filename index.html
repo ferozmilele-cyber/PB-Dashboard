@@ -2437,6 +2437,28 @@ body.dlonly header.top h1::after{content:"Trial"!important}
 .rw-set .as-cover{aspect-ratio:16/9}
 @media (max-width:600px){.rw-wait{grid-template-columns:minmax(0,1fr) auto}.rw-wait .slate{display:none}.rw-dt{display:inline}.rw-dh>b{width:100%;order:-1}}
 
+/* ===== v158: a cleaner header and tab bar — less used tabs, Milele Prime and Sign out live in the ⋯ menu; Import/Export CSV in Settings ===== */
+#importBtn,#exportBtn,#wsBtn,#logoutBtn{display:none!important}
+.searchbtn{width:44px!important;min-width:0!important;height:44px;padding:0!important;justify-content:center;border-radius:50%!important;flex:none}
+.searchbtn>:not(svg){display:none!important}
+.morebtn{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--glass-border);color:var(--ink);flex:none;cursor:pointer}
+.morebtn.has-n{box-shadow:inset 0 0 0 2px #D0694A!important}
+.actions{position:relative}
+.moremenu:not([hidden]){display:grid;position:absolute;right:0;top:54px;z-index:120;min-width:220px;padding:6px;border-radius:18px;animation:dlgIn .35s var(--spring) both}
+.moremenu button{border:0;background:transparent;text-align:left;padding:10px 14px;border-radius:12px;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.moremenu button:hover{background:rgba(170,255,0,.18)}
+.moremenu .mm-sep{border:0;border-top:1px solid var(--line);margin:4px 8px}
+.moremenu .m-only{display:none}
+nav.tabs button[data-tab="shoots"]:not([aria-selected="true"]),nav.tabs button[data-tab="raw"]:not([aria-selected="true"]),nav.tabs button[data-tab="ideas"]:not([aria-selected="true"]),nav.tabs button[data-tab="history"]:not([aria-selected="true"]),nav.tabs button[data-tab="assets"]:not([aria-selected="true"]),nav.tabs button[data-tab="settings"]:not([aria-selected="true"]){display:none!important}
+.data-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 12px}
+#moreMenu{z-index:400!important}
+body.dlonly .moremenu .mm-sep{display:none}
+:root[data-theme="dark"] body.dlonly header.top h1::after,:root[data-theme="dark"] body.viewonly header.top h1::after{background:rgba(255,255,255,.08);color:#c9cdc3}
+:root[data-theme="dark"] input,:root[data-theme="dark"] select{color-scheme:dark}
+/* panel intros sit on their own line under the title, not floating in the middle */
+.phead>h2+.sub{order:9;flex:0 0 100%;max-width:none!important;margin:-8px 0 0}
+header.top{position:relative;z-index:200}
+@media (max-width:600px){.moremenu .m-only{display:block}.moremenu .d-only{display:none}}
 /* ===== v133: Community tab ===== */
 body.prime [data-tab="community"],body.prime [data-tab-go="community"]{display:none!important}
 .comm-plan{margin:0 0 16px;padding:12px 16px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.55)}
@@ -3508,7 +3530,7 @@ dialog.ig-dlg{width:min(860px,96vw)}
       <button class="btn" id="logoutBtn">Sign out</button>
       <button class="btn primary" data-act="openAdd">Log a shoot</button>
       <button class="morebtn" id="moreBtn" data-act="more" aria-label="More" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></svg></button>
-      <div class="moremenu" id="moreMenu" hidden><button data-act="wsSwitch" id="wsMore" hidden></button><button data-act="goTab" data-tab-go="community">Community</button><button data-act="goTab" data-tab-go="dubs">Trial</button><button data-act="goTab" data-tab-go="raw">Raw footage</button><button data-act="goTab" data-tab-go="karak">Karak Collection</button><button data-act="goTab" data-tab-go="assets">Asset library</button><button data-act="goTab" data-tab-go="downloader">Downloader</button><button data-act="mImport">Import CSV</button><button data-act="mExport">Export CSV</button><button data-act="mOut" class="danger">Sign out</button></div>
+      <div class="moremenu" id="moreMenu" hidden><button data-act="wsSwitch" id="wsMore" hidden></button><button data-act="goTab" data-tab-go="community" class="m-only">Community</button><button data-act="goTab" data-tab-go="dubs" class="m-only">Trial</button><button data-act="goTab" data-tab-go="karak" class="m-only">Karak Collection</button><button data-act="goTab" data-tab-go="downloader" class="m-only">Downloader</button><button data-act="goTab" data-tab-go="shoots" class="d-only">Shoot plan</button><button data-act="goTab" data-tab-go="raw">Raw footage</button><button data-act="goTab" data-tab-go="ideas" class="d-only">Content bank</button><button data-act="goTab" data-tab-go="history" class="d-only">History</button><button data-act="goTab" data-tab-go="assets">Assets</button><button data-act="goTab" data-tab-go="settings" class="d-only">Settings</button><hr class="mm-sep"><button data-act="mOut" class="danger">Sign out</button></div>
     </div>
   </header>
 
@@ -5319,7 +5341,7 @@ function changeSlotTime(d,k,old,nw){
 }
 // the move from the Google Sheet is done; only the "load fresh" button stays
 function importPanel(){return `<section class="panel"><div class="phead"><h2>Data</h2><span class="stat">Saved in Firebase · syncs instantly</span></div>
-  <p class="sub">If this device ever looks out of date, load everything fresh from the cloud.</p><button class="btn small" data-act="freshLoad">Reload everything from the cloud</button>
+  <p class="sub">If this device ever looks out of date, load everything fresh from the cloud.</p><div class="data-btns"><button class="btn small" data-act="freshLoad">Reload everything from the cloud</button>${viewOnly()?"":`<button class="btn small ghost" data-act="mImport">Import CSV</button>`}<button class="btn small ghost" data-act="mExport">Export CSV</button></div>
   <p class="sub diag">Speed check (this open): page ${(T0/1000).toFixed(1)}s · saved copy ${TIMES.copy!=null?(TIMES.copy/1000).toFixed(1)+"s":"–"} · signed in ${TIMES.signin!=null?(TIMES.signin/1000).toFixed(1)+"s":"–"} · board shown ${TIMES.data!=null?(TIMES.data/1000).toFixed(1)+"s":"–"} from ${TIMES.src||"–"} · cloud up to date ${TIMES.cloud!=null?(TIMES.cloud/1000).toFixed(1)+"s":"–"}${IOS?" · iPhone mode":""}${TIMES.err?" · error: "+esc(TIMES.err):""}</p></section>`}
 function vSettings(){
   const P=plans(),t=today(),cur=planFor(t);
@@ -7932,7 +7954,7 @@ document.addEventListener("click",async e=>{
   else if(act==="more"){const mm=$("#moreMenu");mm.hidden=!mm.hidden;b.setAttribute("aria-expanded",String(!mm.hidden))}
   else if(act==="mGame"){$("#moreMenu").hidden=true;GR.open()}
   else if(act==="copyPlan"){copyPlan()}
-  else if(act==="mImport"){$("#moreMenu").hidden=true;$("#importBtn").click()}
+  else if(act==="mImport"){$("#moreMenu").hidden=true;$("#importFile").click()}
   else if(act==="mExport"){$("#moreMenu").hidden=true;$("#exportBtn").click()}
   else if(act==="mOut"){$("#moreMenu").hidden=true;$("#logoutBtn").click()}
   else if(act==="newShoot"){openShoot(null,b.dataset.d)}
@@ -9338,7 +9360,7 @@ const RAW=(()=>{
     if(d){markSeen(d);openUp(d,true)}}
   function paintBadge(){const b=document.querySelector('nav.tabs [data-tab="raw"]');if(!b)return;const n=on()?pending().length:0;
     let e=b.querySelector(".tab-n");if(!n){e&&e.remove();return}if(!e){e=document.createElement("em");e.className="tab-n";b.appendChild(e)}e.textContent=n;
-    const m=document.querySelector('#moreMenu [data-tab-go="raw"]');if(m)m.dataset.n=n}
+    const m=document.querySelector('#moreMenu [data-tab-go="raw"]');if(m)m.dataset.n=n;const mb=document.getElementById("moreBtn");if(mb)mb.classList.toggle("has-n",!!n)}
   // ---------- uploading ----------
   let ud=null;const U={d:null,files:[]};
   function upDlg(){if(ud)return ud;ud=document.createElement("dialog");ud.id="rawDlg2";ud.className="wide rw-up";
