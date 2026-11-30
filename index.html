@@ -2356,6 +2356,26 @@ body.prime [data-tab="dubs"],body.prime [data-tab-go="dubs"]{display:none!import
 .dub-slot{grid-template-columns:150px minmax(0,1fr) auto!important;display:grid!important;align-items:center;gap:12px}
 .dub-slot .tm{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.dub-slot .tm .dub-lang{margin:0}
 .dub-slot.posted{opacity:.7}
+.sch-slot{grid-template-columns:44px minmax(0,1fr) auto!important;display:grid!important;align-items:center;gap:12px}
+.sch-slot.posted{opacity:.7}.sch-slot .tm{font-weight:700;color:var(--muted);text-align:center}
+.sch-day header{display:flex;align-items:center;gap:10px}
+.sch-def{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 6px 3px 12px}
+.sch-def b{min-width:18px;text-align:center;color:var(--ink);font-size:14px}
+.sch-dim{opacity:.35}
+.dub-acs{margin:0 0 10px}
+body.viewonly .sch-slot .xbtn,body.viewonly .dub-sbar .shuffle{display:inline-flex!important}
+body.viewonly #main .dub-panel input{pointer-events:auto;background:revert!important;border-color:var(--line)!important}
+.dub-fbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
+.dub-fc{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--ink);background:transparent;padding:0;overflow:hidden}
+button.dub-fc,.dub-fc>button{background:none;border:0;color:inherit;font:inherit;padding:5px 12px;cursor:pointer}
+button.dub-fc{border:1px solid var(--line)}
+.dub-fc em{font-style:normal;color:var(--muted);margin-left:2px;font-size:12px}
+.dub-fc.on{border-color:var(--lc,var(--accent));box-shadow:inset 0 0 0 1px var(--lc,var(--accent));font-weight:600}
+.dub-fc .dub-fx{padding:5px 10px 5px 2px;color:var(--muted)}.dub-fc .dub-fx:hover{color:var(--warn)}
+.dub-fc.add{border-style:dashed;color:var(--muted)}
+.dub-tin{border:1px solid var(--accent);border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;background:transparent;color:var(--ink);width:190px}
+.dub-tsel{font:inherit;font-size:12.5px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);padding:3px 6px;max-width:130px}
+@media (max-width:600px){.sch-slot{grid-template-columns:32px minmax(0,1fr)!important}.sch-slot .dub-a{grid-column:1/-1}}
 .dub-cfg{padding:16px 18px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.6);margin-bottom:16px}.dub-cfg h3{margin:0 0 4px;font-size:15px}
 .dub-cfg-r{display:grid;grid-template-columns:160px minmax(0,1fr) auto auto;gap:10px;align-items:center;margin-top:10px}
 .dub-cfg-r input{height:38px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font:inherit;font-size:14px;background:#fff;color:var(--ink)}
@@ -2386,7 +2406,7 @@ body.prime [data-tab="karak"],body.prime [data-tab-go="karak"]{display:none!impo
 /* v143: Downloader-only account */
 body.dlonly .mbar,body.dlonly #bellBtn,body.dlonly #searchBtn,body.dlonly #tasksBtn,body.dlonly #importBtn,body.dlonly #exportBtn,body.dlonly #wsBtn,body.dlonly [data-act="openAdd"],body.dlonly .od-pill,body.dlonly #alerts,body.dlonly #moreMenu [data-tab-go]{display:none!important}
 body.dlonly #meBtn{pointer-events:none}
-body.dlonly header.top h1::after{content:"Dubbing"!important}
+body.dlonly header.top h1::after{content:"Trial"!important}
 .smenu-b{color:var(--muted)}.smenu-b.open,.smenu-b:hover{color:var(--ink)}
 .slotpop button.danger span{color:#B4502F}
 .slotpop hr{border:0;border-top:1px solid var(--line);margin:4px 8px}
@@ -3472,7 +3492,7 @@ dialog.ig-dlg{width:min(860px,96vw)}
       <button class="btn" id="logoutBtn">Sign out</button>
       <button class="btn primary" data-act="openAdd">Log a shoot</button>
       <button class="morebtn" id="moreBtn" data-act="more" aria-label="More" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></svg></button>
-      <div class="moremenu" id="moreMenu" hidden><button data-act="wsSwitch" id="wsMore" hidden></button><button data-act="goTab" data-tab-go="community">Community</button><button data-act="goTab" data-tab-go="dubs">Dubbing</button><button data-act="goTab" data-tab-go="raw">Raw footage</button><button data-act="goTab" data-tab-go="karak">Karak Collection</button><button data-act="goTab" data-tab-go="assets">Asset library</button><button data-act="goTab" data-tab-go="downloader">Downloader</button><button data-act="mImport">Import CSV</button><button data-act="mExport">Export CSV</button><button data-act="mOut" class="danger">Sign out</button></div>
+      <div class="moremenu" id="moreMenu" hidden><button data-act="wsSwitch" id="wsMore" hidden></button><button data-act="goTab" data-tab-go="community">Community</button><button data-act="goTab" data-tab-go="dubs">Trial</button><button data-act="goTab" data-tab-go="raw">Raw footage</button><button data-act="goTab" data-tab-go="karak">Karak Collection</button><button data-act="goTab" data-tab-go="assets">Asset library</button><button data-act="goTab" data-tab-go="downloader">Downloader</button><button data-act="mImport">Import CSV</button><button data-act="mExport">Export CSV</button><button data-act="mOut" class="danger">Sign out</button></div>
     </div>
   </header>
 
@@ -3482,7 +3502,7 @@ dialog.ig-dlg{width:min(860px,96vw)}
     <button role="tab" data-tab="order">Edit order</button>
     <button role="tab" data-tab="schedule">Posting schedule</button>
     <button role="tab" data-tab="community">Community</button>
-    <button role="tab" data-tab="dubs">Dubbing</button>
+    <button role="tab" data-tab="dubs">Trial</button>
     <button role="tab" data-tab="shoots">Shoot plan</button>
     <button role="tab" data-tab="raw">Raw footage</button>
     <button role="tab" data-tab="karak">Karak Collection</button>
@@ -4225,7 +4245,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
     putVideo({...v,assignee:S.me,assignedBy:S.me,assignedAt:Date.now()});toast(`“${v.title||"Untitled"}” is yours. It’s in Your edits`)}
   else{if(a!==S.me)return;putVideo({...v,assignee:"",assignedBy:S.me,assignedAt:Date.now()});toast("Given back. It’s not assigned to anyone now")}});
 function asgTag(v){const a=asgOf(v);return a?`<span class="tag asg-tag${a===S.me?" me":""}" title="Edited by ${esc(nameOf(a))}">${a===S.me?"You":esc(nameOf(a))}</span>`:""}
-function roleName(u){return u===ADMIN?"Admin":reviewers().includes(u)?"Reviewer":isEdAcct(u)?"Editor":isMember(u)?"Member":VIEW_ONLY.includes(u)?"View only":DL_ONLY.includes(u)?"Dubbing":"Member"}
+function roleName(u){return u===ADMIN?"Admin":reviewers().includes(u)?"Reviewer":isEdAcct(u)?"Editor":isMember(u)?"Member":VIEW_ONLY.includes(u)?"View only":DL_ONLY.includes(u)?"Trial":"Member"}
 // the name this member goes by in the Away plan team list
 function memberName(){const T=new Set();awayList().forEach(a=>tripTeam(a).forEach(n=>T.add(n)));const me=String(S.me||"").toLowerCase(),dn=String(dispName(S.me)||"").toLowerCase();
   return [...T].find(n=>{const l=n.toLowerCase();return l===dn||l===me||me.includes(l)||[...MEMBERS,...EDITORS].some(m=>me.includes(m)&&l.includes(m))})||""}
@@ -4241,8 +4261,8 @@ function mayWrite(id){return isEdAcct()||(isMember()&&myVideos().has(id))}
 function timerMine(o){if(isMember())return myVideos().has(o.id);if(isEdAcct())return o.editBy===S.me||myVideos().has(o.id);
   return !teamOwned().has(o.id)&&!(o.editBy&&o.editBy!==S.me&&helperAcct(o.editBy))&&!(asgOf(o)&&helperAcct(asgOf(o)))}
 let voT=0;function voNote(){if(Date.now()-voT<2500)return;voT=Date.now();toast(isEdAcct()?"You can change the video status on Edit order and Posting schedule":isMember()?"You can change the status of the videos assigned to you":PRIME?"View only. Ask Waleed or Dorota to make changes":"View only. Ask Shibli or Zain to make changes")}
-const VIEW_OK=new Set(["dubRe","dubSub","dubLang","dubDays","dubShuffle","dubPosted","dubOff","dubCfg","dubCfgDone","dubCfgAdd","dubCfgRm","kkUp","kkTake","kkBack","kkSel","kkTakeSel","kkTakeAll","kkView","kkRefresh","kkSignin","dubGo","dubWatch","dubDl","dubMore","tdToggle","tdDel","tdUp","tdClear","tdFilter","tdEdit","schedPrev","shrOpen","shrView","shrDl","shrHide","shrSignin","asgSelf","asgDrop","rawUp","rawSkip","rawDay","rawBack","rawRefresh","rawSignin","rawZip","rawEach","asCat","asOpenSet","asBack","asRefresh","asSignin","asUpload","asView","asPlay","asDl","asDel","asDlAll","asDelSet","wsSwitch","musListen","musLink","musClear","musJob","edWho","viewDraft","viewCar","tripGo","tripOpen","tripWho","tripCopy","copy","days","dialBack","dialTry","dialType","dlBackup","fclear","ffmt","fnolink","fnopil","fsched","fst","goShoots","goTab","grpToggle","histView","hrange","ideaArch","ideaCopy","ideaPil","ideaType","mExport","mOut","mday","mnav","more","newWin","openCmd","osnOn","osnTest","ovGo","ovMode","ovStatus","plByDay","plMode","playWrapped","printSum","rowMore","schedToday","shView","sumMode","sview","testAlert","vaultLock","vaultOpen","vcopy","viewScript","vshow","clearSel","chpw","freshLoad"]);
-const VIEW_FIELDS=["live","plr","sumr","ovr","opt","schedgo","todo","dubq","dubf","dubslot","dubc"];
+const VIEW_OK=new Set(["sch","dubAcct","dubDel","dubTag","dubTagRm","dubTagAdd","dubPickTag","dubRe","dubSub","dubLang","dubDays","dubShuffle","dubPosted","dubOff","dubCfg","dubCfgDone","dubCfgAdd","dubCfgRm","kkUp","kkTake","kkBack","kkSel","kkTakeSel","kkTakeAll","kkView","kkRefresh","kkSignin","dubGo","dubWatch","dubDl","dubMore","tdToggle","tdDel","tdUp","tdClear","tdFilter","tdEdit","schedPrev","shrOpen","shrView","shrDl","shrHide","shrSignin","asgSelf","asgDrop","rawUp","rawSkip","rawDay","rawBack","rawRefresh","rawSignin","rawZip","rawEach","asCat","asOpenSet","asBack","asRefresh","asSignin","asUpload","asView","asPlay","asDl","asDel","asDlAll","asDelSet","wsSwitch","musListen","musLink","musClear","musJob","edWho","viewDraft","viewCar","tripGo","tripOpen","tripWho","tripCopy","copy","days","dialBack","dialTry","dialType","dlBackup","fclear","ffmt","fnolink","fnopil","fsched","fst","goShoots","goTab","grpToggle","histView","hrange","ideaArch","ideaCopy","ideaPil","ideaType","mExport","mOut","mday","mnav","more","newWin","openCmd","osnOn","osnTest","ovGo","ovMode","ovStatus","plByDay","plMode","playWrapped","printSum","rowMore","schedToday","shView","sumMode","sview","testAlert","vaultLock","vaultOpen","vcopy","viewScript","vshow","clearSel","chpw","freshLoad"]);
+const VIEW_FIELDS=["live","plr","sumr","ovr","opt","schedgo","todo","dubq","dubf","dubslot","dubc","schsel","dubtag","dubtagsel"];
 // Waleed and Hamza also use PB Downloader and the editing timer
 const HELPER_OK=new Set(["startEdit","dlAdd","dlDo","dlQ","dlCk","dlClear","dlRetry","dlVideo","pauseEdit","resumeEdit","pauseAll","resumeAll","upDraft"]);
 function isViewField(el){const d=el&&el.dataset||{};return VIEW_FIELDS.some(k=>k in d)||el.type==="search"||!!(el.closest&&el.closest("#login,#cmd,.tpw,.vault-form"))||!!((helperAcct()||dlOnly())&&el.closest&&el.closest(".dl-panel"))||!!(el.closest&&el.closest(".mus-panel,#musDlg"))}
@@ -5578,7 +5598,7 @@ function upPaint(){let el=document.getElementById("upPill");
     const total=j.file&&j.file.size,p=total?Math.min(100,Math.floor(100*j.sent/total)):100,busy=["Starting","Uploading","Saving"].includes(j.state);
     const cls="up-j "+j.state.toLowerCase();if(c.className!==cls)c.className=cls;
     const set=(sel,prop,val)=>{const x=c.querySelector(sel);if(x[prop]!==val)x[prop]=val;return x};
-    set(".up-h b","textContent",j.title);set(".up-h span","textContent",j.kind==="asset"?"assets":j.kind==="raw"?"raw footage":j.kind==="dub"?"dub":j.kind==="karak"?"Karak clips":j.kind==="final"?"final":j.kind==="carousel"?"photos":"draft");
+    set(".up-h b","textContent",j.title);set(".up-h span","textContent",j.kind==="asset"?"assets":j.kind==="raw"?"raw footage":j.kind==="dub"?"trial":j.kind==="karak"?"Karak clips":j.kind==="final"?"final":j.kind==="carousel"?"photos":"draft");
     set(".up-l","innerHTML",j.state==="Failed"?`<span class="up-bad">${esc(j.error)}</span>`:j.state==="Sent"?`<span class="up-ok">✓ ${esc(j.msg||"Uploaded")}</span>`:j.state==="Uploading"?`<b class="up-p">${p}%</b> · ${fmtMB(j.sent)} of ${fmtMB(total)}`:j.state==="Saving"?(j.file?"Finishing…":"Saving the approved draft as the final…"):"Starting…");
     const bar=c.querySelector(".up-bar");bar.hidden=!busy;bar.classList.toggle("busy",busy&&!j.file);const w=(j.state==="Starting"?3:j.state==="Saving"?100:p)+"%";if(bar.firstChild.style.width!==w)bar.firstChild.style.width=w;
     c.querySelector(".up-x").hidden=busy;
@@ -9584,72 +9604,123 @@ const TODO=(()=>{
   return {panel,load,badge,count,st};
 })();
 
-/* ================= v148: Dubbing — Aman uploads Hindi and Arabic dubs; each one lands on the dubbing posting schedule; Zain watches, downloads and posts them ================= */
+/* ================= v150: a simple daily posting schedule with no times: a set number of posts a day, one more or one less on any day, and a reshuffle ================= */
+const SCH={};
+function mkSched(o){
+  const st={days:14};
+  const per=d=>{const c=o.cfg()||{};const v=(c.cnt||{})[d];return v!=null?v:(c.perDay!=null?c.perDay:o.def)};
+  const defN=()=>{const c=o.cfg()||{};return c.perDay!=null?c.perDay:o.def};
+  function layout(d,L){L=L||o.items();const n=per(d),D=L.filter(x=>x.postDate===d),slots=Array(n).fill(null),extra=[];
+    D.filter(x=>Number.isInteger(x.slot)).forEach(x=>{if(x.slot<n&&!slots[x.slot])slots[x.slot]=x;else extra.push(x)});
+    D.filter(x=>!Number.isInteger(x.slot)).sort((a,b)=>String(a.postTime||"").localeCompare(String(b.postTime||""))||(a.at||0)-(b.at||0)).forEach(x=>{const i=slots.indexOf(null);if(i>=0)slots[i]=x;else extra.push(x)});
+    extra.slice().forEach(x=>{const i=slots.indexOf(null);if(i>=0){slots[i]=x;extra.splice(extra.indexOf(x),1)}});
+    return {slots,extra}}
+  function place(taken,L){const t=today();for(let i=0;i<180;i++){const d=addDays(t,i),{slots}=layout(d,L);for(let j=0;j<slots.length;j++){if(slots[j])continue;const k=d+"|"+j;if(taken.has(k))continue;taken.add(k);return {postDate:d,slot:j}}}return null}
+  function autoPlace(x,L){const p=place(new Set(),L);return p?{...x,...p}:x}
+  function reshuffle(){const t=today(),L=o.items(),mov=L.filter(x=>!x.posted&&!x.pinned&&(!x.postDate||x.postDate>=t));
+    const before=new Map(mov.map(x=>[x.id,(x.postDate||"")+"|"+(Number.isInteger(x.slot)?x.slot:"")]));mov.forEach(x=>{x.postDate="";x.slot=null});
+    const taken=new Set();let n=0;mov.slice().sort((a,b)=>(a.at||0)-(b.at||0)).forEach(x=>{const p=place(taken,L);if(p){x.postDate=p.postDate;x.slot=p.slot;n++}});
+    mov.forEach(x=>{if(before.get(x.id)!==(x.postDate||"")+"|"+(Number.isInteger(x.slot)?x.slot:""))o.save(x,{postDate:x.postDate,slot:x.slot,postTime:""})});o.paint();toast(n?`Reshuffled. ${n} placed`:"Nothing to place yet")}
+  function setDay(d,n){n=Math.max(0,Math.min(12,n));const c=JSON.parse(JSON.stringify(o.cfg()||{}));c.cnt=c.cnt&&typeof c.cnt==="object"?c.cnt:{};
+    const {slots,extra}=layout(d);slots.slice(n).filter(Boolean).concat(extra).forEach(x=>o.save(x,{postDate:"",slot:null,postTime:"",pinned:false}));
+    const t=today();Object.keys(c.cnt).forEach(k=>{if(k<addDays(t,-7))delete c.cnt[k]});c.cnt[d]=n;o.setCfg(c)}
+  function setDef(n){const c=JSON.parse(JSON.stringify(o.cfg()||{}));c.perDay=Math.max(1,Math.min(12,n));o.setCfg(c)}
+  const pool=()=>o.items().filter(x=>!x.postDate&&!x.posted).sort((a,b)=>(a.at||0)-(b.at||0));
+  const B=(op,extra,cls,lbl,title)=>`<button class="${cls}" data-act="sch" data-k="${o.key}" data-op="${op}"${extra||""}${title?` title="${title}" aria-label="${title}"`:""}>${lbl}</button>`;
+  function view(){const t=today(),E=o.canEdit(),FL=o.filter||(()=>true),P=pool().filter(FL),L=o.items(),pre=o.pre||(()=>"");let html="";
+    for(let i=0;i<st.days;i++){const d=addDays(t,i),{slots,extra}=layout(d,L),filled=slots.filter(Boolean).length,dd=` data-d="${d}"`;
+      const ctl=x=>`${o.btns(x)}${E?B(x.posted?"posted":"posted",` data-id="${esc(x.id)}"`,`btn small${x.posted?" ghost":" primary"}`,x.posted?"✓ Posted":"Mark posted")+B("off",` data-id="${esc(x.id)}"`,"xbtn","×","Take off this day"):x.posted?`<span class="tag dub-ok">Posted</span>`:""}`;
+      const rows=slots.map((x,j)=>x?`<div class="slot filled sch-slot${x.posted?" posted":""}${FL(x)?"":" sch-dim"}"><div class="tm">${j+1}</div><div class="ttl"><b>${pre(x)}${esc(o.title(x))}</b><small>${o.sub(x)}</small></div><div class="dub-a">${ctl(x)}</div></div>`
+        :`<div class="slot empty sch-slot"><div class="tm">${j+1}</div><div>${E&&P.length?`<select class="assign" data-schsel="${o.key}|${d}|${j}" aria-label="Add a post"><option value="">Add a post…</option>${P.map(x=>`<option value="${esc(x.id)}">${esc((o.preTx?o.preTx(x):"")+o.title(x))}</option>`).join("")}</select>`:`<span class="sub">${P.length?"Open":"Nothing waiting"}</span>`}</div><div class="dub-a">${E?B("rmslot",dd+` data-j="${j}"`,"xbtn","×","Remove this slot"):""}</div></div>`).join("")+
+        extra.map(x=>`<div class="slot filled sch-slot"><div class="tm">+</div><div class="ttl"><b>${pre(x)}${esc(o.title(x))}</b><small>Extra · ${o.sub(x)}</small></div><div class="dub-a">${ctl(x)}</div></div>`).join("");
+      html+=`<div class="card sday sch-day"><header><h3>${d===t?"Today":d===addDays(t,1)?"Tomorrow":esc(niceW(d))}</h3><span class="count${filled<slots.length?" low":""}">${filled}/${slots.length}</span>
+        ${E?`<span style="flex:1"></span>${B("daymore",dd,"btn small ghost","＋ Add a slot")}`:""}</header>${rows||`<div class="carou">No posts this day</div>`}</div>`}
+    return `<div class="dub-sbar"><div class="seg" role="group" aria-label="Days shown">${[7,14,30].map(n=>`<button data-act="sch" data-k="${o.key}" data-op="days" data-n="${n}" aria-pressed="${st.days===n}">${n} days</button>`).join("")}</div>
+      ${P.length?`<span class="stat">${P.length} unscheduled</span>`:""}<span style="flex:1"></span>
+      ${E?`<span class="sch-def"><span>Posts a day</span>${B("defless","","iconbtn","−","Fewer posts a day")}<b>${defN()}</b>${B("defmore","","iconbtn","＋","More posts a day")}</span><button class="shuffle" data-act="sch" data-k="${o.key}" data-op="shuffle">Reshuffle</button>`:`<span class="stat">${defN()} a day</span>`}</div>${html}`}
+  const api={view,autoPlace,reshuffle,layout,st,per};
+  api.act=(op,b)=>{const x=b.dataset.id?o.items().find(y=>y.id===b.dataset.id):null;
+    if(op==="days"){st.days=+b.dataset.n;o.paint();return}
+    if(!o.canEdit())return;
+    if(op==="shuffle")reshuffle();
+    else if(op==="posted"&&x)o.save(x,{posted:!x.posted,postedAt:x.posted?0:Date.now()});
+    else if(op==="off"&&x){o.save(x,{postDate:"",slot:null,postTime:"",pinned:false});toast("Back to unscheduled")}
+    else if(op==="daymore"){const d=b.dataset.d;setDay(d,per(d)+1)}
+    else if(op==="rmslot"){const d=b.dataset.d,j=+b.dataset.j,{slots}=layout(d);slots.forEach((y,k)=>{if(y&&k>j)o.save(y,{slot:k-1,postTime:""})});
+      setTimeout(()=>setDay(d,per(d)-1),0);toast(`One slot less on ${d===today()?"today":niceW(d)}`)}
+    else if(op==="defmore"||op==="defless")setDef(defN()+(op==="defmore"?1:-1))};
+  api.pick=(d,j,id)=>{const x=o.items().find(y=>y.id===id);if(x&&o.canEdit())o.save(x,{postDate:d,slot:+j,postTime:"",pinned:true})};
+  SCH[o.key]=api;return api}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('[data-act="sch"]');if(!b)return;e.preventDefault();const s=SCH[b.dataset.k];if(s)s.act(b.dataset.op,b)});
+document.addEventListener("change",e=>{const t=e.target;if(!t||!t.dataset||!t.dataset.schsel||!t.value)return;const [k,d,j]=t.dataset.schsel.split("|");const s=SCH[k];if(s)s.pick(d,j,t.value)},true);
+
+/* ================= v150: Trial — reposts of old viral videos, dubs in other languages and other trial reels. Aman uploads and runs the schedule; Zain watches, downloads and posts them ================= */
 const DUB=(()=>{
-  const DUBBERS=["aman"],WATCH=["zain","shibili"],EDIT=["zain","shibili"];
-  const FOLDER_URL="https://milelemotors.sharepoint.com/:f:/r/sites/milelecentralhub-Milele-MarketingDepartment/Shared%20Documents/Milele%20-%20Marketing%20Department/Fahad%27s%20Personal%20Branding/Hindi%20Dubbed";
-  const DEF_CFG={langs:[{name:"Hindi",times:["18:00"]},{name:"Arabic",times:["21:00"]}],days:14};
-  const st={list:[],cfg:null,on:false,q:"",busy:null,more:40,sub:null,days:14,lang:"",editCfg:false};
+  const DUBBERS=["aman"],WATCH=["zain","shibili"],EDIT=["zain","shibili","aman"];
+  // two accounts, each with its own uploads, folder and posting schedule
+  const ACCTS=[{k:"",name:"Trial reels",folder:"Trial Reels",cfg:"_config"},{k:"a2",name:"Fahad account 2",folder:"Fahad Account 2",cfg:"_config2"}];
+  const AC=()=>ACCTS.find(a=>a.k===st.acct)||ACCTS[0];
+  const acOf=x=>ACCTS.find(a=>a.k===(x.acct||""))||ACCTS[0];
+  const urlOf=a=>"https://milelemotors.sharepoint.com/:f:/r/sites/milelecentralhub-Milele-MarketingDepartment/Shared%20Documents/Milele%20-%20Marketing%20Department/Fahad%27s%20Personal%20Branding/"+encodeURIComponent(a.folder);
+  const st={list:[],cfg:null,cfg2:null,acct:"",kk:[],kcfg:null,on:false,q:"",busy:null,more:40,sub:null,tag:"",upTag:"",addTag:false};
+  const DEF_TAGS=["Hindi","Arabic"];
+  const tags=()=>{const c=st.cfg||{};return Array.isArray(c.tags)?c.tags:DEF_TAGS};
+  const tagOf=x=>x.tag!=null?x.tag:(x.lang||"");
+  const LC=["#E8833A","#2E9E6B","#5B7FD1","#8B72CF","#D0694A","#C2A12B","#3AA3B5"];
+  const tcol=t=>{const i=tags().indexOf(t);return LC[(i<0?tags().length:i)%LC.length]};
+  const ttag=t=>t?`<span class="dub-lang" style="--lc:${tcol(t)}">${esc(t)}</span> `:"";
+  const inAc=x=>(x.acct||"")===st.acct;
+  const mine=()=>st.list.filter(inAc);
+  const match=x=>!st.tag||tagOf(x)===st.tag;
   const SEEN_K="pb-dub-seen2";
   const on=()=>!PRIME;
   const isDubber=()=>DUBBERS.includes(S.me||"");
   const canEdit=()=>EDIT.includes(S.me||"");
-  const cfg=()=>st.cfg||DEF_CFG;
-  const langs=()=>(cfg().langs||[]).filter(l=>l&&l.name);
-  const langOf=d=>d.lang||"Hindi";
-  const folderFor=l=>spRoot()+"/"+spName(l)+" Dubbed";
+  const folder=a=>spRoot()+"/"+(a||AC()).folder;
   const rd=()=>{try{return JSON.parse(localStorage.getItem(SEEN_K)||"{}")}catch(_){return {}}};
   const wr=o=>{try{localStorage.setItem(SEEN_K,JSON.stringify(o))}catch(_){}};
   const vk=d=>d.id+(d.ver?":"+d.ver:"");
   const isNew=d=>!isDubber()&&d.by!==S.me&&!rd()[vk(d)];
   const ago=t=>{const m=Math.round((Date.now()-t)/60000);return m<1?"just now":m<60?m+" min ago":m<1440?Math.round(m/60)+" h ago":niceW(new Date(t).toISOString().slice(0,10))};
-  const LC=["#E8833A","#2E9E6B","#5B7FD1","#8B72CF","#D0694A"];
-  const lcol=l=>{const i=langs().findIndex(x=>x.name===l);return LC[(i<0?0:i)%LC.length]};
-  const ltag=l=>`<span class="dub-lang" style="--lc:${lcol(l)}">${esc(l)}</span>`;
-  // ---------- data ----------
+  const errTx=e=>/permission/i.test(String(e&&(e.code||e.message)))?"Firebase rules need the update from Claude":"Couldn’t save that change";
+  // ---------- data (the "dubs" collection also keeps the Karak Collection schedule: k_<clip> and _kconfig) ----------
   const db=()=>fbBoot().db.collection("dubs");
-  async function save(d){const {id,...rec}=d;await db().doc(id).set({j:JSON.stringify(rec),u:Date.now(),x:false,by:S.me||""})}
-  function put(d){const i=st.list.findIndex(x=>x.id===d.id);if(i<0)st.list.unshift(d);else st.list[i]=d;save(d).catch(e=>toast(/permission/i.test(String(e&&(e.code||e.message)))?"Firebase rules need the update from Claude":"Couldn’t save that change"));paint()}
-  async function saveCfg(c){st.cfg=c;paint();try{await db().doc("_config").set({j:JSON.stringify(c),u:Date.now(),x:false,by:S.me||""})}catch(e){toast("Couldn’t save the dubbing plan")}}
+  async function saveDoc(id,rec,x){await db().doc(id).set({j:JSON.stringify(rec),u:Date.now(),x:!!x,by:S.me||""})}
+  async function save(d){const {id,...rec}=d;await saveDoc(id,rec)}
+  function put(d){const i=st.list.findIndex(x=>x.id===d.id);if(i<0)st.list.unshift(d);else st.list[i]=d;save(d).catch(e=>toast(errTx(e)));paint()}
+  async function saveCfg(c){st.cfg=c;paint();try{await saveDoc("_config",c)}catch(e){toast("Couldn’t save the posting plan")}}
+  async function saveCfg2(c){st.cfg2=c;paint();try{await saveDoc("_config2",c)}catch(e){toast("Couldn’t save the posting plan")}}
+  function kkPut(r){const i=st.kk.findIndex(x=>x.id===r.id);if(i<0)st.kk.push(r);else st.kk[i]=r;const {id,...rec}=r;saveDoc(id,rec).catch(e=>toast(errTx(e)));kkPaint()}
+  async function kkCfg(c){st.kcfg=c;kkPaint();try{await saveDoc("_kconfig",c)}catch(e){toast("Couldn’t save the posting plan")}}
+  const kkPaint=()=>{try{KK.paint()}catch(_){}};
   function start(){if(st.on||!on())return;let F;try{F=fbBoot()}catch(_){return}if(!F||!F.db)return;st.on=true;let first=true;
-    try{F.db.collection("dubs").onSnapshot(snap=>{const L=[];(snap.docs||[]).forEach(d=>{try{const x=d.data();if(x.x)return;const r={...JSON.parse(x.j),id:d.id};if(d.id==="_config"){st.cfg=r;return}if(r.itemId)L.push(r)}catch(_){}});
-      st.list=L.sort((a,b)=>b.at-a.at);if(first||bootQuiet())popped(L);else notify();first=false;paint()},err=>{console.warn("dubs",err);st.on=false;st.err=true;paint()})}catch(_){st.on=false}}
-  // ---------- schedule ----------
-  function slotsOn(d){const out=[];langs().forEach(l=>(l.times||[]).forEach(tm=>out.push({d,tm,lang:l.name})));return out.sort((a,b)=>a.tm.localeCompare(b.tm)||a.lang.localeCompare(b.lang))}
-  const at=(d,tm,lang)=>st.list.find(x=>x.postDate===d&&x.postTime===tm&&langOf(x)===lang);
-  const open=(s)=>{const t=today();return s.d>t||(s.d===t&&s.tm>nowHM())};
-  function place(dub,taken){const t=today();for(let i=0;i<90;i++){const d=addDays(t,i);for(const s of slotsOn(d)){if(s.lang!==langOf(dub)||!open(s))continue;const k=s.d+"|"+s.tm+"|"+s.lang;if(taken.has(k)||at(s.d,s.tm,s.lang))continue;taken.add(k);return s}}return null}
-  function autoPlace(dub){const s=place(dub,new Set());if(!s)return dub;return {...dub,postDate:s.d,postTime:s.tm}}
-  function reshuffle(){const t=today(),nowT=nowHM();const movable=st.list.filter(x=>!x.posted&&!x.pinned&&(!x.postDate||x.postDate>t||(x.postDate===t&&(x.postTime||"")>nowT)));
-    const keep=new Set(movable.map(x=>x.id));const tmp=st.list.map(x=>keep.has(x.id)?{...x,postDate:"",postTime:""}:x);const old=st.list;st.list=tmp;
-    const order=movable.slice().sort((a,b)=>a.at-b.at);let n=0;const taken=new Set();
-    order.forEach(x=>{const cur=st.list.find(y=>y.id===x.id);const s=place(cur,taken);const nx={...cur,postDate:s?s.d:"",postTime:s?s.tm:""};const i=st.list.findIndex(y=>y.id===x.id);st.list[i]=nx;if(s)n++});
-    st.list.forEach(x=>{const o=old.find(y=>y.id===x.id);if(o&&(o.postDate!==x.postDate||o.postTime!==x.postTime))save(x).catch(()=>{})});
-    paint();toast(n?`Reshuffled. ${n} dub${n===1?"":"s"} placed`:"Nothing to place yet")}
+    try{F.db.collection("dubs").onSnapshot(snap=>{const L=[],K=[];(snap.docs||[]).forEach(d=>{try{const x=d.data();if(x.x)return;const r={...JSON.parse(x.j),id:d.id};
+        if(d.id==="_config"){st.cfg=r;return}if(d.id==="_config2"){st.cfg2=r;return}if(d.id==="_kconfig"){st.kcfg=r;return}if(d.id.startsWith("k_")){K.push(r);return}if(d.id.startsWith("_"))return;if(r.itemId)L.push(r)}catch(_){}});
+      st.list=L.sort((a,b)=>b.at-a.at);st.kk=K;if(first||bootQuiet())popped(L);else notify();first=false;paint();kkPaint()},err=>{console.warn("dubs",err);st.on=false;st.err=true;paint();kkPaint()})}catch(_){st.on=false}}
+  // ---------- schedule: 2 a day by default, no times ----------
+  const mkTr=(key,acct,cfg,setCfg)=>mkSched({key,def:2,items:()=>st.list.filter(x=>(x.acct||"")===acct),cfg,setCfg,canEdit,paint:()=>paint(),
+    save:(x,p)=>put({...st.list.find(y=>y.id===x.id)||x,...p}),title:x=>x.title||"Untitled",
+    filter:match,pre:x=>ttag(tagOf(x)),preTx:x=>tagOf(x)?tagOf(x)+" · ":"",
+    sub:x=>`${esc(nameOf(x.by||"aman"))} · uploaded ${esc(ago(x.at))}${x.note?` · “${esc(x.note)}”`:""}`,
+    btns:x=>`<button class="btn small ghost" data-act="dubWatch" data-did="${esc(x.id)}" title="Watch" aria-label="Watch">▶</button><button class="btn small ghost" data-act="dubDl" data-did="${esc(x.id)}" title="Download" aria-label="Download">⬇</button>`});
+  const SCS={"":mkTr("tr","",()=>st.cfg,saveCfg),a2:mkTr("tr2","a2",()=>st.cfg2,saveCfg2)};
+  const SC_=()=>SCS[st.acct]||SCS[""];
   // ---------- notifications ----------
   const POP_K="pb-dub-popped";
-  function popped(L){try{const o=JSON.parse(localStorage.getItem(POP_K)||"{}");L.forEach(d=>{o[vk(d)]=1;if(d.reedit)o["re:"+d.id+":"+d.reedit.at]=1});localStorage.setItem(POP_K,JSON.stringify(o))}catch(_){}}
+  function popped(L){try{const o=JSON.parse(localStorage.getItem(POP_K)||"{}");L.forEach(d=>{o[vk(d)]=1});localStorage.setItem(POP_K,JSON.stringify(o))}catch(_){}}
   function wasPopped(k){try{return !!JSON.parse(localStorage.getItem(POP_K)||"{}")[k]}catch(_){return false}}
-  function markPop(k){try{const o=JSON.parse(localStorage.getItem(POP_K)||"{}");o[k]=1;localStorage.setItem(POP_K,JSON.stringify(o))}catch(_){}}
-  function notifyRe(){if(!isDubber())return;const box=$("#alerts");if(!box)return;
-    st.list.filter(d=>d.reedit&&!wasPopped("re:"+d.id+":"+d.reedit.at)).slice(0,3).forEach(d=>{markPop("re:"+d.id+":"+d.reedit.at);
-      const el=document.createElement("div");el.className="alert al-review al-dub";el.setAttribute("role","alert");
-      el.innerHTML=`<div class="al-top"><span class="al-pill warn">Re-edit</span><button class="al-x" data-duba="x" aria-label="Dismiss">×</button></div><b class="al-t">${esc(d.title||"Untitled")} · ${esc(langOf(d))}</b>
-        <small>${esc(nameOf(d.reedit.by))} asked for changes${d.reedit.note?`: “${esc(d.reedit.note)}”`:"."}</small>
-        <div class="al-btns"><button class="al-done" data-duba="x">Later</button><button class="al-open" data-duba="re">Open Dubbing</button></div>`;
-      const bar=box.querySelector(".al-bar");if(bar)bar.after(el);else box.prepend(el);try{alertsLayout()}catch(_){}try{chime()}catch(_){}})}
-  function notify(){notifyRe();if(!WATCH.includes(S.me||"")||isDubber())return;const box=$("#alerts");if(!box)return;
+  function notify(){if(!WATCH.includes(S.me||"")||isDubber())return;const box=$("#alerts");if(!box)return;
     const L=st.list.filter(d=>isNew(d)&&!wasPopped(vk(d))&&Date.now()-(d.verAt||d.at)<14*86400000).slice(0,3);popped(L);L.forEach(d=>{
       if(document.getElementById("al-dub-"+d.id))return;
       const el=document.createElement("div");el.className="alert al-review al-dub";el.id="al-dub-"+d.id;el.setAttribute("role","alert");
-      el.innerHTML=`<div class="al-top"><span class="al-pill">${esc(langOf(d))} dub ready</span><button class="al-x" data-duba="x" aria-label="Dismiss">×</button></div><b class="al-t">${esc(d.title||"Untitled")}</b>
-        <small>${esc(nameOf(d.by||"aman"))} uploaded ${d.ver?"a new version of":"the"} ${esc(langOf(d))} ${d.ver?"dub":"version"}${d.postDate?`. It’s on the schedule for ${esc(niceW(d.postDate))}, ${esc(fmtT(d.postTime))}`:""}.</small>
+      el.innerHTML=`<div class="al-top"><span class="al-pill">${d.acct?esc(acOf(d).name):"Trial reel"} ready</span><button class="al-x" data-duba="x" aria-label="Dismiss">×</button></div><b class="al-t">${esc(d.title||"Untitled")}</b>
+        <small>${esc(nameOf(d.by||"aman"))} uploaded ${d.acct?"a reel for "+esc(acOf(d).name):"a trial reel"}${d.postDate?`. It’s on the schedule for ${esc(d.postDate===today()?"today":niceW(d.postDate))}`:""}.</small>
         <div class="al-btns"><button class="al-done" data-duba="x">Later</button><button class="al-open" data-duba="watch" data-did="${esc(d.id)}">▶ Watch</button></div>`;
       const bar=box.querySelector(".al-bar");if(bar)bar.after(el);else box.prepend(el);try{alertsLayout()}catch(_){}try{chime()}catch(_){}
-      try{if(osOn()&&document.hidden)new Notification(`${langOf(d)} dub ready`,{body:`${nameOf(d.by||"aman")} uploaded ${d.title}`,icon:"icon-192.png",tag:"dub-"+d.id})}catch(_){}})}
+      try{if(osOn()&&document.hidden)new Notification("Trial reel ready",{body:`${nameOf(d.by||"aman")} uploaded ${d.title}`,icon:"icon-192.png",tag:"dub-"+d.id})}catch(_){}})}
   function markSeen(id){const d=st.list.find(x=>x.id===id);const s=rd();s[d?vk(d):id]=1;wr(s);const el=document.getElementById("al-dub-"+id);if(el)try{closeAlert(el)}catch(_){el.remove()}paint()}
   document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-duba]");if(!b)return;const el=b.closest(".alert");
-    if(b.dataset.duba==="watch")watch(b.dataset.did);if(b.dataset.duba==="re"){st.sub="uploads";goTab("dubs")}if(el)try{closeAlert(el)}catch(_){el.remove()}});
+    if(b.dataset.duba==="watch"){const d=st.list.find(x=>x.id===b.dataset.did);if(d)st.acct=d.acct||"";watch(b.dataset.did)}if(el)try{closeAlert(el)}catch(_){el.remove()}});
   // ---------- files ----------
   async function needMs(){if(!spOn()){toast("SharePoint isn’t set up yet");return false}try{await msApp()}catch(e){toast(e.message);return false}if(!msAccount()){msSignIn(()=>paint());return false}return true}
   async function itemOf(d){const drive=d.drive||await spDrive();return gjson(`/drives/${drive}/items/${d.itemId}?$expand=thumbnails`)}
@@ -9657,18 +9728,20 @@ const DUB=(()=>{
     try{const it=await itemOf(d);AS.st.cache["dub:"+id]={at:Date.now(),items:[it]};AS.view(it.id);markSeen(id)}catch(e){toast(e.status===404?"The file was moved or deleted in SharePoint":(e.message||"Couldn’t open it"))}}
   async function dl(id){const d=st.list.find(x=>x.id===id);if(!d||!await needMs())return;
     try{const it=await itemOf(d);const u=it["@microsoft.graph.downloadUrl"];if(!u)throw new Error("No download link");saveUrl(u,it.name);markSeen(id)}catch(e){toast(e.message||"Couldn’t download it")}}
+  async function remove(id){const d=st.list.find(x=>x.id===id);if(!d||!canEdit())return;
+    if(!await ask(`Remove “${d.title||"Untitled"}” from Trial Reels?`,"It comes off the schedule and the list. The file stays in SharePoint.","Remove"))return;
+    st.list=st.list.filter(x=>x.id!==id);paint();try{const {id:_,...rec}=d;await saveDoc(id,rec,true);toast("Removed")}catch(e){toast(errTx(e))}}
   // ---------- uploading ----------
   const F={file:null};
-  const nameFor=(t,l,f)=>spName(`${t} (${l})`).slice(0,120)+((/\.[a-z0-9]{2,4}$/i.exec(f.name)||[".mp4"])[0].toLowerCase());
-  const curLang=()=>st.lang&&langs().some(l=>l.name===st.lang)?st.lang:(langs()[0]||{name:"Hindi"}).name;
+  const nameFor=(t,f,g)=>spName(g?`${t} (${g})`:t).slice(0,120)+((/\.[a-z0-9]{2,4}$/i.exec(f.name)||[".mp4"])[0].toLowerCase());
   function canGo(){const t=($("#dubTitle")||{}).value||"";return !!(F.file&&t.trim()&&!st.busy)}
-  function refreshForm(){const g=$("#dubGo");if(g)g.disabled=!canGo();const p=$("#dubPick");if(p)p.textContent=F.file?`${F.file.name} · ${AS.sizeTx(F.file.size)}`:"Drop the dubbed video here";
-    const to=$("#dubTo"),t=(($("#dubTitle")||{}).value||"").trim(),l=curLang();if(to)to.innerHTML=F.file&&t?`Saves to SharePoint › ${esc(l)} Dubbed › <b>${esc(nameFor(t,l,F.file))}</b>`:`Saves to SharePoint › Fahad’s Personal Branding › ${esc(l)} Dubbed`}
-  async function go(){if(!canGo())return;const title=$("#dubTitle").value.trim(),note=(($("#dubNote")||{}).value||"").trim(),lang=curLang(),f=F.file;if(!await needMs())return;
-    const job={id:"d"+Date.now(),kind:"dub",title:`${lang} · ${title}`,file:{size:f.size},sent:0,state:"Starting"};job.retry=()=>run(job,title,note,lang,f);UP.list.push(job);run(job,title,note,lang,f)}
-  async function run(job,title,note,lang,f){Object.assign(job,{sent:0,state:"Starting",error:""});st.busy=job;upPaint();paint();
-    try{const drive=await spDrive(),fo=folderFor(lang);await spEnsure(drive,fo);job.state="Uploading";upPaint();
-      const name=nameFor(title,lang,f);
+  function refreshForm(){const g=$("#dubGo");if(g)g.disabled=!canGo();const p=$("#dubPick");if(p)p.textContent=F.file?`${F.file.name} · ${AS.sizeTx(F.file.size)}`:"Drop the reel here";
+    const to=$("#dubTo"),t=(($("#dubTitle")||{}).value||"").trim();if(to)to.innerHTML=F.file&&t?`Saves to SharePoint › ${AC().folder} › <b>${esc(nameFor(t,F.file,st.upTag))}</b>`:`Saves to SharePoint › Fahad’s Personal Branding › ${AC().folder}`}
+  async function go(){if(!canGo())return;const title=$("#dubTitle").value.trim(),note=(($("#dubNote")||{}).value||"").trim(),f=F.file,tag=tags().includes(st.upTag)?st.upTag:"";if(!await needMs())return;
+    const job={id:"d"+Date.now(),kind:"dub",title:`${st.acct?AC().name:"Trial"} · ${tag?tag+" · ":""}${title}`,file:{size:f.size},sent:0,state:"Starting"};const ac=AC();job.retry=()=>run(job,title,note,f,tag,ac);UP.list.push(job);run(job,title,note,f,tag,ac)}
+  async function run(job,title,note,f,tag,ac){ac=ac||AC();Object.assign(job,{sent:0,state:"Starting",error:""});st.busy=job;upPaint();paint();
+    try{const drive=await spDrive(),fo=folder(ac);await spEnsure(drive,fo);job.state="Uploading";upPaint();
+      const name=nameFor(title,f,tag);
       const ses=await gjson(`/drives/${drive}/root:/${encP(fo+"/"+name)}:/createUploadSession`,{method:"POST",body:{item:{"@microsoft.graph.conflictBehavior":"rename"}}});
       let item=null;
       for(let a=0;a<f.size;a+=SP_CHUNK){const b=Math.min(f.size,a+SP_CHUNK);let tries=0;
@@ -9676,104 +9749,65 @@ const DUB=(()=>{
           catch(err){if(++tries>4||(err.status&&err.status<500&&err.status!==429))throw err;await new Promise(r=>setTimeout(r,2000*tries))}}}
       if(!item)throw new Error("SharePoint didn’t confirm the file");
       const now=Date.now(),id="d"+now.toString(36);
-      let rec={id,title,note,lang,itemId:item.id,drive,name:item.name||name,size:f.size,webUrl:item.webUrl||"",by:S.me||"",at:now};
-      rec=autoPlace(rec);await save(rec);if(!st.list.some(x=>x.id===id))st.list.unshift(rec);
-      F.file=null;st.busy=null;job.state="Sent";job.msg=`Saved to ${lang} Dubbed › ${rec.name}`;upPaint();
+      let rec={id,title,note,tag,acct:ac.k,itemId:item.id,drive,name:item.name||name,size:f.size,webUrl:item.webUrl||"",by:S.me||"",at:now};
+      rec=(SCS[ac.k]||SCS[""]).autoPlace(rec);await save(rec);if(!st.list.some(x=>x.id===id))st.list.unshift(rec);
+      F.file=null;st.busy=null;job.state="Sent";job.msg=`Saved to ${ac.folder} › ${rec.name}`;upPaint();
       const ti=$("#dubTitle"),no=$("#dubNote");if(ti)ti.value="";if(no)no.value="";paint();
-      toast(rec.postDate?`Uploaded and scheduled for ${niceW(rec.postDate)}, ${fmtT(rec.postTime)}`:`Uploaded. ${nameOf("zain")} gets a notification`);setTimeout(()=>{UP.list=UP.list.filter(j=>j!==job);upPaint()},7000)}
+      toast(rec.postDate?`Uploaded and scheduled for ${rec.postDate===today()?"today":niceW(rec.postDate)}`:`Uploaded. ${nameOf("zain")} gets a notification`);setTimeout(()=>{UP.list=UP.list.filter(j=>j!==job);upPaint()},7000)}
     catch(e){st.busy=null;const m=String(e&&(e.code||e.message)||"");job.state="Failed";job.error=/permission/i.test(m)?"Firebase rules need the update from Claude":(e.message||"Upload failed");job.signin=!!e.signin;upPaint();paint();toast(`Upload failed: ${job.error}`)}}
   let bT=0;function busySoon(){if(bT)return;bT=setTimeout(()=>{bT=0;const el=$("#dubProg"),j=st.busy;if(el&&j){const p=j.file.size?j.sent/j.file.size:0;el.style.setProperty("--p",p);el.querySelector("small").textContent=`Uploading ${Math.round(p*100)}% · ${AS.sizeTx(j.sent)} of ${AS.sizeTx(j.file.size)}`}},250)}
-  // ---------- re-edits ----------
-  function askRe(id){const d=st.list.find(x=>x.id===id);if(!d)return;const dlg=$("#noteDlg");$("#noteFor").textContent=`“${d.title||"Untitled"}” · ${langOf(d)} dub`;const box=$("#noteBox");box.value="";dlg.returnValue="";
-    dlg.addEventListener("close",()=>{if(dlg.returnValue!=="ok")return;const note=box.value.trim(),cur=st.list.find(x=>x.id===id);if(!cur)return;
-      put({...cur,reedit:{note,by:S.me||"",at:Date.now()},posted:false});toast(`Sent back to ${nameOf(cur.by||"aman")} with your notes`)},{once:true});
-    openDlg(dlg);setTimeout(()=>box.focus(),80)}
-  async function replace(id,f){const d=st.list.find(x=>x.id===id);if(!d||!f||st.busy)return;if(!await needMs())return;
-    const job={id:"r"+Date.now(),kind:"dub",title:`${langOf(d)} · ${d.title} (new version)`,file:{size:f.size},sent:0,state:"Starting"};UP.list.push(job);st.busy=job;upPaint();paint();
-    try{const drive=d.drive||await spDrive(),fo=folderFor(langOf(d));await spEnsure(drive,fo);job.state="Uploading";upPaint();const name=nameFor(d.title,langOf(d),f);
-      const ses=await gjson(`/drives/${drive}/root:/${encP(fo+"/"+name)}:/createUploadSession`,{method:"POST",body:{item:{"@microsoft.graph.conflictBehavior":"replace"}}});let item=null;
-      for(let a=0;a<f.size;a+=SP_CHUNK){const b=Math.min(f.size,a+SP_CHUNK);let tries=0;for(;;){try{const j=await putChunk(ses.uploadUrl,f,a,b,n=>{job.sent=n;upPaintSoon()});if(j&&j.id)item=j;break}catch(err){if(++tries>4||(err.status&&err.status<500&&err.status!==429))throw err;await new Promise(r=>setTimeout(r,2000*tries))}}}
-      if(!item)throw new Error("SharePoint didn’t confirm the file");
-      const nx={...d,itemId:item.id,drive,name:item.name||name,size:f.size,webUrl:item.webUrl||"",ver:(d.ver||0)+1,verAt:Date.now(),reedit:null,lastNote:d.reedit?d.reedit.note:""};
-      await save(nx);const i=st.list.findIndex(x=>x.id===id);if(i>=0)st.list[i]=nx;st.busy=null;job.state="Sent";job.msg="New version saved";upPaint();paint();
-      toast(`New version uploaded. ${nameOf((d.reedit||{}).by||"zain")} gets a notification`);setTimeout(()=>{UP.list=UP.list.filter(j=>j!==job);upPaint()},7000)}
-    catch(e){st.busy=null;job.state="Failed";job.error=e.message||"Upload failed";upPaint();paint();toast(`Upload failed: ${job.error}`)}}
-  function reBox(){const L=st.list.filter(d=>d.reedit);if(!L.length)return "";
-    return `<div class="dub-re"><h3>Re-edits asked <em>${L.length}</em></h3>${L.map(d=>`<div class="dub-row re"><div class="dub-m"><b>${ltag(langOf(d))} ${esc(d.title)}</b><small>${esc(nameOf(d.reedit.by))} · ${esc(ago(d.reedit.at))}${d.reedit.note?` · “${esc(d.reedit.note)}”`:""}</small></div><span></span>
-      <div class="dub-a"><button class="btn small ghost" data-act="dubWatch" data-did="${d.id}">▶ Current</button><label class="btn small primary dub-repl">⬆ Upload new version<input type="file" data-dubre="${d.id}" data-dubf="1" accept="video/*,.mov,.mp4,.m4v" hidden></label></div></div>`).join("")}</div>`}
   // ---------- views ----------
-  function upCard(){const j=st.busy,l=curLang();
-    return `<div class="dub-up-card"><h3>Upload a dub</h3>
-      <div class="dub-langs" role="group" aria-label="Language">${langs().map(x=>`<button type="button" class="dub-lb${x.name===l?" on":""}" data-act="dubLang" data-l="${esc(x.name)}" aria-pressed="${x.name===l}" style="--lc:${lcol(x.name)}">${esc(x.name)}</button>`).join("")}</div>
-      <div class="dub-form"><label class="field"><span class="as-lbl">Video title</span><input type="text" id="dubTitle" data-dubf="1" placeholder="e.g. Why buy a Nissan Patrol" maxlength="140" autocomplete="off"${j?" disabled":""}></label>
-        <label class="field"><span class="as-lbl">Note for Zain (optional)</span><input type="text" id="dubNote" data-dubf="1" placeholder="e.g. Original posted on 12 March" maxlength="200" autocomplete="off"${j?" disabled":""}></label></div>
+  function upCard(){const j=st.busy;
+    return `<div class="dub-up-card"><h3>${st.acct?"Upload a reel for "+esc(AC().name):"Upload a trial reel"}</h3>
+      <div class="dub-langs" role="group" aria-label="Filter for this reel"><span class="as-lbl">Filter</span>${["",...tags()].map(t=>`<button type="button" class="dub-lb${st.upTag===t?" on":""}" data-act="dubPickTag" data-t="${esc(t)}" aria-pressed="${st.upTag===t}"${t?` style="--lc:${tcol(t)}"`:""}>${t?esc(t):"None"}</button>`).join("")}</div>
+      <div class="dub-form"><label class="field"><span class="as-lbl">Title</span><input type="text" id="dubTitle" data-dubf="1" placeholder="e.g. Nissan Patrol repost, Hindi dub" maxlength="140" autocomplete="off"${j?" disabled":""}></label>
+        <label class="field"><span class="as-lbl">Note for Zain (optional)</span><input type="text" id="dubNote" data-dubf="1" placeholder="e.g. Original went viral in March" maxlength="200" autocomplete="off"${j?" disabled":""}></label></div>
       ${j?`<div class="rw-zip" id="dubProg" style="--p:${j.file.size?j.sent/j.file.size:0}"><small>Uploading ${Math.round(100*(j.file.size?j.sent/j.file.size:0))}% · ${AS.sizeTx(j.sent)} of ${AS.sizeTx(j.file.size)}</small><span>Keep this tab open until it finishes</span></div>`:
-      `<label class="up-drop as-drop" id="dubDrop"><input type="file" id="dubFile" data-dubf="1" accept="video/*,.mov,.mp4,.m4v" hidden><span class="up-ic"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V5M7 9.5l5-5 5 5M5 19h14"/></svg></span><b id="dubPick">Drop the dubbed video here</b><span>or click to choose the file</span></label>
-      <p class="rw-to" id="dubTo">Saves to SharePoint › Fahad’s Personal Branding › ${esc(l)} Dubbed</p>
-      <div class="dub-go"><span class="sub">It goes on the dubbing schedule by itself.</span><button class="btn primary" data-act="dubGo" id="dubGo" disabled>⬆ Upload</button></div>`}</div>`}
+      `<label class="up-drop as-drop" id="dubDrop"><input type="file" id="dubFile" data-dubf="1" accept="video/*,.mov,.mp4,.m4v" hidden><span class="up-ic"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V5M7 9.5l5-5 5 5M5 19h14"/></svg></span><b id="dubPick">Drop the reel here</b><span>or click to choose the file</span></label>
+      <p class="rw-to" id="dubTo">Saves to SharePoint › Fahad’s Personal Branding › ${esc(AC().folder)}</p>
+      <div class="dub-go"><span class="sub">It goes on the next open slot by itself.</span><button class="btn primary" data-act="dubGo" id="dubGo" disabled>⬆ Upload</button></div>`}</div>`}
   function row(d){const nw=isNew(d);
-    return `<div class="dub-row${nw?" new":""}"><div class="dub-m"><b>${ltag(langOf(d))} ${esc(d.title||"Untitled")}</b><small>${esc(nameOf(d.by||"aman"))} · ${esc(ago(d.at))}${d.size?" · "+AS.sizeTx(d.size):""}${d.note?` · “${esc(d.note)}”`:""}${d.posted?" · Posted":d.postDate?` · Scheduled ${esc(niceW(d.postDate))}, ${esc(fmtT(d.postTime))}`:" · Not scheduled"}</small></div>
-      <span class="dub-st">${d.reedit?`<span class="tag dub-reedit">Re-edit asked</span>`:d.ver?`<span class="tag">Version ${d.ver+1}</span>`:""}${nw?`<span class="tag dub-new">New</span>`:""}</span>
-      <div class="dub-a"><button class="btn small${nw?" primary":""}" data-act="dubWatch" data-did="${esc(d.id)}">▶ Watch</button><button class="btn small ghost" data-act="dubDl" data-did="${esc(d.id)}">⬇ Download</button>${canEdit()&&!d.reedit?`<button class="btn small ghost" data-act="dubRe" data-did="${esc(d.id)}">↺ Re-edit</button>`:""}</div></div>`}
-  function uploads(){const q=st.q.trim().toLowerCase(),L=q?st.list.filter(d=>String(d.title+" "+(d.note||"")+" "+langOf(d)).toLowerCase().includes(q)):st.list;
-    return `${isDubber()?reBox()+upCard():""}<div class="dub-head"><h3>All uploads <em>${st.list.length}</em></h3>${st.list.length>6?`<input type="search" class="dub-q" data-dubq="1" placeholder="Search" value="${esc(st.q)}" aria-label="Search dubs">`:""}</div>
-      ${L.length?`<div class="dub-list">${L.slice(0,st.more).map(row).join("")}</div>${L.length>st.more?`<button class="btn small ghost dub-more" data-act="dubMore">Show more (${L.length-st.more})</button>`:""}`:`<div class="empty"><b>${q?"Nothing matches":"No dubs uploaded yet"}</b>${q?"":isDubber()?"Your uploads show up here.":"They show up here as soon as Aman uploads them."}</div>`}`}
-  function planCard(){if(!st.editCfg)return "";const L=langs();
-    return `<div class="dub-cfg"><h3>Dubbing plan</h3><p class="sub">Each language gets its own posting times every day. Times separated by commas. Add a time to post more per day.</p>
-      ${L.map((l,i)=>`<div class="dub-cfg-r"><input type="text" value="${esc(l.name)}" data-dubc="name" data-i="${i}" aria-label="Language" maxlength="24"><input type="text" value="${esc((l.times||[]).map(fmtT).join(", "))}" data-dubc="times" data-i="${i}" aria-label="Posting times" placeholder="6:00 PM, 9:00 PM"><span class="cnt">${(l.times||[]).length} a day</span><button class="btn small ghost" data-act="dubCfgRm" data-i="${i}">Remove</button></div>`).join("")}
-      <div class="dub-cfg-f"><button class="btn small" data-act="dubCfgAdd">＋ Add a language</button><span style="flex:1"></span><button class="btn small primary" data-act="dubCfgDone">Done</button></div></div>`}
-  function sched(){const t=today(),N=st.days;let html="";
-    const pool=l=>st.list.filter(x=>!x.postDate&&!x.posted&&langOf(x)===l);
-    for(let i=0;i<N;i++){const d=addDays(t,i),S_=slotsOn(d);const extra=st.list.filter(x=>x.postDate===d&&!S_.some(s=>s.tm===x.postTime&&s.lang===langOf(x)));
-      const rows=S_.map(s=>{const x=at(d,s.tm,s.lang);
-        if(x)return `<div class="slot filled dub-slot${x.posted?" posted":""}"><div class="tm">${fmtT(s.tm)}${ltag(s.lang)}</div><div class="ttl"><b>${esc(x.title||"Untitled")}</b><small>${esc(nameOf(x.by||"aman"))} · uploaded ${esc(ago(x.at))}${x.note?` · “${esc(x.note)}”`:""}</small></div>
-          <div class="dub-a"><button class="btn small ghost" data-act="dubWatch" data-did="${x.id}">▶</button><button class="btn small ghost" data-act="dubDl" data-did="${x.id}" title="Download">⬇</button>${x.reedit?`<span class="tag dub-reedit">Re-edit asked</span>`:""}${canEdit()&&!x.reedit&&!x.posted?`<button class="btn small ghost" data-act="dubRe" data-did="${x.id}">↺ Re-edit</button>`:""}${canEdit()?`<button class="btn small${x.posted?" ghost":" primary"}" data-act="dubPosted" data-did="${x.id}">${x.posted?"✓ Posted":"Mark posted"}</button><button class="xbtn" data-act="dubOff" data-did="${x.id}" title="Take off this day" aria-label="Take off this day">×</button>`:x.posted?`<span class="tag dub-ok">Posted</span>`:""}</div></div>`;
-        const P=pool(s.lang);return `<div class="slot empty dub-slot"><div class="tm">${fmtT(s.tm)}${ltag(s.lang)}</div><div>${canEdit()&&P.length?`<select class="assign" data-dubslot="${d}|${s.tm}|${esc(s.lang)}" aria-label="Add ${/^[aeiou]/i.test(s.lang)?"an":"a"} ${esc(s.lang)} dub"><option value="">Add ${/^[aeiou]/i.test(s.lang)?"an":"a"} ${esc(s.lang)} dub…</option>${P.map(x=>`<option value="${x.id}">${esc(x.title)}</option>`).join("")}</select>`:`<span class="sub">${P.length?"Open":"No "+esc(s.lang)+" dub waiting"}</span>`}</div><div></div></div>`}).join("")+
-        extra.map(x=>`<div class="slot filled dub-slot"><div class="tm">${fmtT(x.postTime)||"No time"}${ltag(langOf(x))}</div><div class="ttl"><b>${esc(x.title)}</b><small><span class="tag">Off-plan time</span></small></div><div class="dub-a">${canEdit()?`<button class="xbtn" data-act="dubOff" data-did="${x.id}" title="Take off this day">×</button>`:""}</div></div>`).join("");
-      const filled=S_.filter(s=>at(d,s.tm,s.lang)).length;
-      html+=`<div class="card sday dub-day"><header><h3>${d===t?"Today":d===addDays(t,1)?"Tomorrow":esc(niceW(d))}</h3>${S_.length?`<span class="count${filled<S_.length?" low":""}">${filled}/${S_.length}</span>`:""}</header>${rows||`<div class="carou">No dubbing slots</div>`}</div>`}
-    const waiting=st.list.filter(x=>!x.postDate&&!x.posted).length;
-    return `<div class="dub-sbar"><div class="seg" role="group" aria-label="Days shown">${[7,14,30].map(n=>`<button data-act="dubDays" data-n="${n}" aria-pressed="${N===n}">${n} days</button>`).join("")}</div>
-      ${waiting?`<span class="stat">${waiting} unscheduled</span>`:""}<span style="flex:1"></span>
-      ${canEdit()?`<button class="btn small ghost" data-act="dubCfg">⚙ Customize</button><button class="shuffle" data-act="dubShuffle">Reshuffle</button>`:""}</div>
-      ${planCard()}<div class="dub-legend">${langs().map(l=>`${ltag(l.name)} ${(l.times||[]).length} a day at ${esc((l.times||[]).map(fmtT).join(", ")||"no time set")}`).join(" · ")}</div>${html}`}
-  function panel(){if(!on())return `<section class="panel"><div class="empty"><b>Dubbing is on the Personal Branding board</b></div></section>`;
-    setTimeout(start,0);const sub=st.sub||(isDubber()?"uploads":"schedule"),newN=st.list.filter(isNew).length;
-    return `<section class="panel dub-panel" id="dubPanel"><div class="phead"><h2>Dubbing</h2><span class="sub">${isDubber()?"Upload each dub here. It goes on the dubbing schedule and Zain gets a notification.":"Hindi and Arabic versions of Fahad’s older videos, with their own posting schedule."}</span>
-      <div class="pactions"><a class="btn small ghost" href="${FOLDER_URL}" target="_blank" rel="noopener noreferrer">Open in SharePoint</a></div></div>
-      <div class="dub-tabs seg" role="tablist" aria-label="Dubbing"><button data-act="dubSub" data-v="schedule" aria-pressed="${sub==="schedule"}">Posting schedule</button><button data-act="dubSub" data-v="uploads" aria-pressed="${sub==="uploads"}">Uploads <em>${st.list.length}</em>${newN?` <span class="tag dub-new">${newN} new</span>`:""}</button></div>
-      ${st.err?`<div class="empty"><b>Can’t load the dubs yet</b>The Firebase rules need the update from Claude.</div>`:sub==="uploads"?uploads():sched()}</section>`}
+    return `<div class="dub-row${nw?" new":""}"><div class="dub-m"><b>${ttag(tagOf(d))}${esc(d.title||"Untitled")}</b><small>${esc(nameOf(d.by||"aman"))} · ${esc(ago(d.at))}${d.size?" · "+AS.sizeTx(d.size):""}${d.note?` · “${esc(d.note)}”`:""}${d.posted?" · Posted":d.postDate?` · Scheduled ${esc(d.postDate===today()?"today":niceW(d.postDate))}`:" · Not scheduled"}</small></div>
+      <span class="dub-st">${canEdit()?`<select class="dub-tsel" data-dubtagsel="${esc(d.id)}" aria-label="Filter for ${esc(d.title||"this reel")}"><option value="">No filter</option>${[...new Set([...tags(),tagOf(d)].filter(Boolean))].map(t=>`<option${t===tagOf(d)?" selected":""}>${esc(t)}</option>`).join("")}</select>`:""}${nw?`<span class="tag dub-new">New</span>`:""}</span>
+      <div class="dub-a"><button class="btn small${nw?" primary":""}" data-act="dubWatch" data-did="${esc(d.id)}">▶ Watch</button><button class="btn small ghost" data-act="dubDl" data-did="${esc(d.id)}">⬇ Download</button>${canEdit()?`<button class="btn small ghost" data-act="dubDel" data-did="${esc(d.id)}">Remove</button>`:""}</div></div>`}
+  function uploads(){const q=st.q.trim().toLowerCase(),L=mine().filter(match).filter(d=>!q||String(d.title+" "+(d.note||"")+" "+tagOf(d)).toLowerCase().includes(q));
+    return `${canEdit()?upCard():""}<div class="dub-head"><h3>All uploads <em>${mine().length}</em></h3>${mine().length>6?`<input type="search" class="dub-q" data-dubq="1" placeholder="Search" value="${esc(st.q)}" aria-label="Search trial reels">`:""}</div>
+      ${L.length?`<div class="dub-list">${L.slice(0,st.more).map(row).join("")}</div>${L.length>st.more?`<button class="btn small ghost dub-more" data-act="dubMore">Show more (${L.length-st.more})</button>`:""}`:`<div class="empty"><b>${q||st.tag?"Nothing matches":"No trial reels uploaded yet"}</b>${q||st.tag?"":isDubber()?"Your uploads show up here.":"They show up here as soon as Aman uploads them."}</div>`}`}
+  function fbar(){const E=canEdit();
+    return `<div class="dub-fbar" role="group" aria-label="Filter"><button class="dub-fc${st.tag?"":" on"}" data-act="dubTag" data-t="" aria-pressed="${!st.tag}">All <em>${mine().length}</em></button>${tags().map(t=>`<span class="dub-fc${st.tag===t?" on":""}" style="--lc:${tcol(t)}"><button data-act="dubTag" data-t="${esc(t)}" aria-pressed="${st.tag===t}">${esc(t)} <em>${mine().filter(x=>tagOf(x)===t).length}</em></button>${E?`<button class="dub-fx" data-act="dubTagRm" data-t="${esc(t)}" aria-label="Delete the ${esc(t)} filter" title="Delete this filter">×</button>`:""}</span>`).join("")}
+      ${E?(st.addTag?`<input type="text" id="dubTagIn" class="dub-tin" data-dubtag="1" placeholder="New filter, e.g. Repost" maxlength="24" autocomplete="off" aria-label="New filter name">`:`<button class="dub-fc add" data-act="dubTagAdd">＋ Add filter</button>`):""}</div>`}
+  function addTag(v){v=String(v||"").trim().slice(0,24);st.addTag=false;if(!v){paint();return}if(tags().some(t=>t.toLowerCase()===v.toLowerCase())){toast(`“${v}” is already a filter`);paint();return}
+    saveCfg({...(st.cfg||{}),tags:[...tags(),v]});toast(`Filter “${v}” added`)}
+  async function rmTag(t){const n=st.list.filter(x=>tagOf(x)===t).length;
+    if(!await ask(`Delete the “${t}” filter?`,n?`${n} reel${n===1?"":"s"} lose this filter. The reels stay on the schedule.`:"No reels use it.","Delete"))return;
+    if(st.tag===t)st.tag="";st.list.filter(x=>tagOf(x)===t).forEach(x=>put({...x,tag:"",lang:""}));saveCfg({...(st.cfg||{}),tags:tags().filter(x=>x!==t)})}
+  function panel(){if(!on())return `<section class="panel"><div class="empty"><b>Trial is on the Personal Branding board</b></div></section>`;
+    setTimeout(start,0);const sub=st.sub||(isDubber()?"uploads":"schedule"),newN=mine().filter(isNew).length,nOf=a=>st.list.filter(x=>(x.acct||"")===a.k&&isNew(x)).length;
+    return `<section class="panel dub-panel" id="dubPanel"><div class="phead"><h2>Trial</h2><span class="sub">${isDubber()?"Upload each trial reel here and pick its filter. It goes on the next open slot and Zain gets a notification.":"Trial reels: reposts of earlier viral videos, dubs in other languages and more. No fixed plan, add or remove slots on any day."}</span>
+      <div class="pactions"><a class="btn small ghost" href="${urlOf(AC())}" target="_blank" rel="noopener noreferrer">Open in SharePoint</a></div></div>
+      <div class="dub-acs seg" role="group" aria-label="Account">${ACCTS.map(a=>`<button data-act="dubAcct" data-a="${a.k}" aria-pressed="${st.acct===a.k}">${esc(a.name)}${nOf(a)?` <span class="tag dub-new">${nOf(a)} new</span>`:""}</button>`).join("")}</div>
+      <div class="dub-tabs seg" role="tablist" aria-label="Trial"><button data-act="dubSub" data-v="schedule" aria-pressed="${sub==="schedule"}">Posting schedule</button><button data-act="dubSub" data-v="uploads" aria-pressed="${sub==="uploads"}">Uploads <em>${mine().length}</em>${newN?` <span class="tag dub-new">${newN} new</span>`:""}</button></div>
+      ${st.err?"":fbar()}${st.err?`<div class="empty"><b>Can’t load the trial reels yet</b>The Firebase rules need the update from Claude.</div>`:sub==="uploads"?uploads():SC_().view()}</section>`}
   let pT=0;function paint(){badge();if(S.tab!=="dubs")return;clearTimeout(pT);pT=setTimeout(()=>{const el=document.getElementById("dubPanel");if(!el)return;
     const keep={t:($("#dubTitle")||{}).value,n:($("#dubNote")||{}).value},a=document.activeElement,fid=a&&a.id,pos=a&&a.selectionStart;
-    if(a&&a.dataset&&a.dataset.dubc)return;   // don't repaint while the plan is being typed
     el.outerHTML=panel();const t=$("#dubTitle"),n=$("#dubNote");if(t&&keep.t!=null)t.value=keep.t;if(n&&keep.n!=null)n.value=keep.n;
     if(fid){const f=document.getElementById(fid)||(a.dataset&&a.dataset.dubq&&document.querySelector("[data-dubq]"));if(f&&f.focus){f.focus();try{f.setSelectionRange(pos,pos)}catch(_){}}}refreshForm();bindDrop()},60)}
   function bindDrop(){const dz=$("#dubDrop");if(!dz||dz._b)return;dz._b=1;["dragenter","dragover"].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.add("over")}));
     ["dragleave","drop"].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.remove("over")}));dz.addEventListener("drop",e=>{const f=e.dataTransfer&&e.dataTransfer.files[0];if(f){F.file=f;refreshForm()}})}
   function badge(){const b=document.querySelector('nav.tabs [data-tab="dubs"]');if(!b)return;const n=st.list.filter(isNew).length;let e=b.querySelector(".tab-n");if(!n){e&&e.remove();return}if(!e){e=document.createElement("em");e.className="tab-n";b.appendChild(e)}e.textContent=n}
-  const parseTimes=v=>String(v||"").split(/[,;]+/).map(x=>{const m=/^\s*(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm)?\s*$/i.exec(x);if(!m)return null;let h=+m[1],mi=+(m[2]||0);const ap=(m[3]||"").toLowerCase();if(ap==="pm"&&h<12)h+=12;if(ap==="am"&&h===12)h=0;if(h>23||mi>59)return null;return pad(h)+":"+pad(mi)}).filter(Boolean).sort();
-  document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-act^='dub']");if(!b)return;e.preventDefault();const a=b.dataset.act,id=b.dataset.did,x=st.list.find(y=>y.id===id);
+  document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-act^='dub']");if(!b)return;e.preventDefault();const a=b.dataset.act,id=b.dataset.did;
     if(a==="dubWatch")watch(id);else if(a==="dubDl")dl(id);else if(a==="dubGo")go();else if(a==="dubMore"){st.more+=40;paint()}
-    else if(a==="dubSub"){st.sub=b.dataset.v;paint()}else if(a==="dubLang"){st.lang=b.dataset.l;paint()}else if(a==="dubDays"){st.days=+b.dataset.n;paint()}
+    else if(a==="dubSub"){st.sub=b.dataset.v;paint()}else if(a==="dubTag"){st.tag=b.dataset.t;paint()}else if(a==="dubAcct"){st.acct=b.dataset.a||"";paint()}else if(a==="dubPickTag"){st.upTag=b.dataset.t;paint()}
     else if(!canEdit())return;
-    else if(a==="dubShuffle")reshuffle();
-    else if(a==="dubRe")askRe(id);
-    else if(a==="dubPosted"&&x)put({...x,posted:!x.posted,postedAt:x.posted?0:Date.now()});
-    else if(a==="dubOff"&&x){put({...x,postDate:"",postTime:"",pinned:false});toast(`“${x.title}” is back to unscheduled`)}
-    else if(a==="dubCfg"){st.editCfg=!st.editCfg;paint()}else if(a==="dubCfgDone"){st.editCfg=false;paint()}
-    else if(a==="dubCfgAdd"){const c=JSON.parse(JSON.stringify(cfg()));c.langs.push({name:"New language",times:["19:00"]});saveCfg(c)}
-    else if(a==="dubCfgRm"){const c=JSON.parse(JSON.stringify(cfg()));c.langs.splice(+b.dataset.i,1);saveCfg(c)}});
+    else if(a==="dubDel")remove(id);else if(a==="dubTagRm")rmTag(b.dataset.t);else if(a==="dubTagAdd"){st.addTag=true;paint();setTimeout(()=>{const i=$("#dubTagIn");if(i)i.focus()},120)}});
   document.addEventListener("change",e=>{const t=e.target;if(!t)return;
     if(t.id==="dubFile"&&t.files[0]){F.file=t.files[0];t.value="";refreshForm();return}
-    if(t.dataset&&t.dataset.dubre&&t.files[0]){const f=t.files[0];t.value="";replace(t.dataset.dubre,f);return}
-    if(t.dataset&&t.dataset.dubslot&&t.value&&canEdit()){const [d,tm,l]=t.dataset.dubslot.split("|"),x=st.list.find(y=>y.id===t.value);if(x)put({...x,postDate:d,postTime:tm,lang:l,pinned:true});return}
-    if(t.dataset&&t.dataset.dubc&&canEdit()){const c=JSON.parse(JSON.stringify(cfg())),i=+t.dataset.i;if(!c.langs[i])return;
-      if(t.dataset.dubc==="name"){const v=t.value.trim();if(!v)return;const old=c.langs[i].name;c.langs[i].name=v;if(old!==v)st.list.filter(y=>langOf(y)===old).forEach(y=>put({...y,lang:v}))}
-      else{const T=parseTimes(t.value);if(!T.length&&t.value.trim()){toast("Write times like 6:00 PM, 9:00 PM");return}c.langs[i].times=T}
-      saveCfg(c)}},true);
+    if(t.dataset&&t.dataset.dubtagsel&&canEdit()){const x=st.list.find(y=>y.id===t.dataset.dubtagsel);if(x)put({...x,tag:t.value,lang:""})}},true);
+  document.addEventListener("keydown",e=>{const t=e.target;if(!t||t.id!=="dubTagIn")return;if(e.key==="Enter"){e.preventDefault();addTag(t.value)}else if(e.key==="Escape"){st.addTag=false;paint()}},true);
+  document.addEventListener("focusout",e=>{const t=e.target;if(t&&t.id==="dubTagIn"&&st.addTag)setTimeout(()=>{if(st.addTag&&document.activeElement!==t)addTag(t.value)},150)},true);
   document.addEventListener("input",e=>{const t=e.target;if(!t||!t.dataset)return;if(t.dataset.dubq){st.q=t.value;paint()}else if(t.dataset.dubf)refreshForm()},true);
   new MutationObserver(()=>{if(S.tab==="dubs"){bindDrop();refreshForm()}}).observe(document.getElementById("main")||document.body,{childList:true});
-  return {panel,start,badge,st,isDubber};
+  return {panel,start,badge,st,isDubber,kkPut,kkCfg};
 })();
 
 /* ================= v146: Karak Collection — the team uploads car B-roll; Zain downloads it, and each downloaded clip moves to “Downloaded” so the main folder only shows new ones ================= */
@@ -9783,21 +9817,33 @@ const KK=(()=>{
   const on=()=>!PRIME;
   const canUp=()=>UPL.includes(S.me||"");
   const canTake=()=>TAKERS.includes(S.me||"");
+  const canSched=()=>canUp()||canTake();
   const root=()=>String(S.settings.spKarak||"").trim().replace(/^\/+|\/+$/g,"")||spRoot()+"/Karak Collection";
   const done=()=>root()+"/Downloaded";
   const cur=()=>st.view==="done"?done():root();
+  // ---------- posting schedule: 1 a day by default, no times. Kept in Firebase as k_<clip id> ----------
+  const isDone=id=>filesOf(done()).some(x=>x.id===id);
+  function schItems(){const R=DUB.st.kk,seen=new Set(),out=[];
+    [...filesOf(root()),...filesOf(done())].forEach(f=>{if(seen.has(f.id))return;seen.add(f.id);const r=R.find(x=>x.itemId===f.id)||{};
+      out.push({at:Date.parse(f.createdDateTime||f.lastModifiedDateTime||"")||0,...r,id:"k_"+f.id,itemId:f.id,name:f.name,by:r.by||(f.createdBy&&f.createdBy.user&&String(f.createdBy.user.displayName||"").split(" ")[0])||""})});
+    R.forEach(r=>{if(!seen.has(r.itemId)&&r.postDate)out.push({...r,gone:!(AS.st.cache[root()]&&AS.st.cache[done()])?0:1})});return out}
+  const recOf=x=>({itemId:x.itemId,name:x.name,by:x.by||"",at:x.at||Date.now(),postDate:x.postDate||"",slot:Number.isInteger(x.slot)?x.slot:null,posted:!!x.posted,postedAt:x.postedAt||0,pinned:!!x.pinned});
+  const SC=mkSched({key:"kk",def:1,items:schItems,cfg:()=>DUB.st.kcfg,setCfg:c=>DUB.kkCfg(c),canEdit:canSched,paint:()=>paint(),
+    save:(x,p)=>DUB.kkPut({id:x.id,...recOf({...x,...p})}),title:x=>x.name||"Clip",
+    sub:x=>`${x.by?esc(x.by)+" · ":""}${x.at?esc(AS.dateTx(new Date(x.at).toISOString())):""}${isDone(x.itemId)?" · Downloaded":x.gone?" · Not in the folder any more":""}`,
+    btns:x=>x.gone?"":`<button class="btn small ghost" data-act="asView" data-id="${esc(x.itemId)}" title="View" aria-label="View">▶</button><button class="btn small ghost" data-act="${canTake()?"kkTake":"asDl"}" data-id="${esc(x.itemId)}" title="Download" aria-label="Download">⬇</button>`});
   const filesOf=p=>((AS.st.cache[p]||{}).items||[]).filter(x=>!x.folder);
   async function load(force){if(!on()||!spOn())return;try{await msApp()}catch(e){st.err=e.message;paint();return}if(!msAccount()){paint();return}
-    st.err="";try{await AS.list(root(),force);if(st.view==="done")await AS.list(done(),force)}catch(e){st.err=e.signin?"":(e.message||"Couldn’t open the Karak Collection")}paint()}
+    st.err="";try{await AS.list(root(),force);if(st.view!=="new")await AS.list(done(),force).catch(e=>{if(e.status!==404)throw e})}catch(e){st.err=e.signin?"":(e.message||"Couldn’t open the Karak Collection")}paint()}
   // ---------- Zain downloads: the file is saved, then moved to Downloaded ----------
   let doneId=null;
   async function doneFolderId(drive){if(doneId)return doneId;await spEnsure(drive,done());const it=await gjson(`/drives/${drive}/root:/${encP(done())}?$select=id`);return doneId=it.id}
   async function take(id,quiet){const it0=AS.find(id);if(!it0||st.moving[id])return false;st.moving[id]=1;paint();
     try{const it=await AS.fresh(it0);const u=it["@microsoft.graph.downloadUrl"];if(!u)throw new Error("SharePoint didn’t give a download link");saveUrl(u,it.name);
-      if(st.view!=="done"){const drive=await spDrive(),fid=await doneFolderId(drive);
+      if(filesOf(root()).some(x=>x.id===it.id)){const drive=await spDrive(),fid=await doneFolderId(drive);
         await gjson(`/drives/${drive}/items/${it.id}?@microsoft.graph.conflictBehavior=rename`,{method:"PATCH",body:{parentReference:{id:fid}}});
         const c=AS.st.cache[root()];if(c)c.items=c.items.filter(x=>x.id!==it.id);delete AS.st.cache[done()]}
-      if(!quiet)toast(st.view==="done"?`Downloading “${it.name}”`:`Downloading “${it.name}”. Moved to Downloaded`);return true}
+      if(!quiet)toast(st.view==="new"?`Downloading “${it.name}”. Moved to Downloaded`:`Downloading “${it.name}”`);return true}
     catch(e){toast(e.message||"Couldn’t download it");return false}
     finally{delete st.moving[id];st.sel.delete(id);paint()}}
   async function takeMany(ids){if(!ids.length)return;toast(`Downloading ${ids.length} clip${ids.length===1?"":"s"}. Allow multiple downloads if the browser asks`);let n=0;
@@ -9832,8 +9878,9 @@ const KK=(()=>{
         for(let a=0;a<f.size;a+=SP_CHUNK){const b=Math.min(f.size,a+SP_CHUNK);let tries=0;
           for(;;){try{const j=await putChunk(ses.uploadUrl,f,a,b,n=>{job.sent=sent+n;upPaintSoon()});if(j&&j.id)item=j;break}
             catch(err){if(++tries>4||(err.status&&err.status<500&&err.status!==429))throw err;await new Promise(r=>setTimeout(r,2000*tries))}}}
-        if(!item)throw new Error(`SharePoint didn’t confirm “${f.name}”`);sent+=f.size;job.sent=sent;upPaintSoon()}
-      job.state="Sent";job.msg=`${files.length} clip${files.length===1?"":"s"} saved to the Karak Collection`;st.busy=null;upPaint();delete AS.st.cache[root()];load(true);
+        if(!item)throw new Error(`SharePoint didn’t confirm “${f.name}”`);sent+=f.size;job.sent=sent;upPaintSoon();
+        try{const c=AS.st.cache[root()];if(c&&!c.items.some(x=>x.id===item.id))c.items.push(item);const x=SC.autoPlace({id:"k_"+item.id,itemId:item.id,name:item.name||f.name,by:nameOf(S.me||""),at:Date.now()});DUB.kkPut({id:x.id,...recOf(x)})}catch(_){}}
+      job.state="Sent";job.msg=`${files.length} clip${files.length===1?"":"s"} saved to the Karak Collection and put on the schedule`;st.busy=null;upPaint();delete AS.st.cache[root()];load(true);
       toast(`Uploaded ${files.length} clip${files.length===1?"":"s"} to the Karak Collection`);setTimeout(()=>{UP.list=UP.list.filter(j=>j!==job);upPaint()},7000)}
     catch(e){st.busy=null;job.state="Failed";job.error=e.message||"Upload failed";job.signin=!!e.signin;upPaint();toast(`Upload failed: ${job.error}`)}}
   // ---------- the tab ----------
@@ -9846,19 +9893,21 @@ const KK=(()=>{
     if(!MS.app)return `<div class="as-load">${"<i></i>".repeat(6)}</div>`;
     if(!msAccount())return `<div class="as-sign"><b>Sign in with your Milele Microsoft account to see the clips</b><span>The Karak Collection is in the Marketing SharePoint.</span><button class="btn primary" data-act="kkSignin">Sign in with Microsoft</button></div>`;
     if(st.err)return `<div class="empty"><b>Couldn’t open the Karak Collection</b>${esc(st.err)}<div style="margin-top:12px"><button class="btn small" data-act="kkRefresh">Try again</button></div></div>`;
+    if(st.view==="sched")return AS.st.cache[root()]?SC.view():`<div class="as-load">${"<i></i>".repeat(6)}</div>`;
     const c=AS.st.cache[cur()];if(!c)return `<div class="as-load">${"<i></i>".repeat(6)}</div>`;
     const L=filesOf(cur());
     if(!L.length)return `<div class="empty"><b>${st.view==="done"?"Nothing downloaded yet":"No new clips"}</b>${st.view==="done"?"Clips Zain downloads from New end up here.":canTake()?"You’re all caught up. New clips show up here as soon as someone uploads them.":"Upload clips and they show up here for Zain."}</div>`;
     return `<div class="as-grid">${L.map(tile).join("")}</div>`}
   function panel(painting){if(!on())return `<section class="panel"><div class="empty"><b>The Karak Collection is on the Personal Branding board</b></div></section>`;
+    setTimeout(()=>{try{DUB.start()}catch(_){}},0);
     if(!painting)setTimeout(()=>{if(!spOn())return;if(!MS.app){msApp().then(()=>{msAccount()?load():paint()},e=>{st.err=e.message;paint()});return}if(msAccount()&&!AS.st.cache[cur()]&&!st.err)load()},0);
-    const nNew=filesOf(root()).length,L=filesOf(cur()),selN=[...st.sel].filter(id=>L.some(x=>x.id===id)).length;
+    const nNew=filesOf(root()).length,L=st.view==="sched"?[]:filesOf(cur()),selN=[...st.sel].filter(id=>L.some(x=>x.id===id)).length;
     return `<section class="panel as-panel kk-panel" id="kkPanel"><div class="phead"><h2>Karak Collection</h2><span class="sub">${canTake()?"Car B-roll from the team. Downloading a clip moves it to Downloaded, so New only shows what you haven’t taken yet.":"Car B-roll for Zain. Upload clips here and he sees them as new."}</span>
       <div class="pactions">${msAccount()?`<button class="btn small ghost" data-act="kkRefresh" title="Check for new clips">↻ Refresh</button>`:""}${canUp()?`<button class="btn small primary" data-act="kkUp">＋ Upload clips</button>`:""}</div></div>
-      <div class="kk-bar"><div class="seg" role="group" aria-label="Show"><button data-act="kkView" data-v="new" aria-pressed="${st.view==="new"}">New <em>${AS.st.cache[root()]?nNew:"…"}</em></button><button data-act="kkView" data-v="done" aria-pressed="${st.view==="done"}">Downloaded</button></div>
+      <div class="kk-bar"><div class="seg" role="group" aria-label="Show"><button data-act="kkView" data-v="new" aria-pressed="${st.view==="new"}">New <em>${AS.st.cache[root()]?nNew:"…"}</em></button><button data-act="kkView" data-v="done" aria-pressed="${st.view==="done"}">Downloaded</button><button data-act="kkView" data-v="sched" aria-pressed="${st.view==="sched"}">Posting schedule</button></div>
         ${canTake()&&L.length?`<span style="flex:1"></span>${selN?`<button class="btn small primary" data-act="kkTakeSel">⬇ Download ${selN} selected</button>`:""}${st.view==="new"?`<button class="btn small${selN?" ghost":" primary"}" data-act="kkTakeAll">⬇ Download all new (${L.length})</button>`:""}`:""}</div>
       <div id="kkBody">${body()}</div></section>`}
-  function paint(){badge();const el=document.getElementById("kkPanel");if(el&&S.tab==="karak")el.outerHTML=panel(true)}
+  let kT=0;function paint(){badge();if(S.tab!=="karak")return;clearTimeout(kT);kT=setTimeout(()=>{const el=document.getElementById("kkPanel");if(el)el.outerHTML=panel(true)},30)}
   function badge(){const b=document.querySelector('nav.tabs [data-tab="karak"]');if(!b)return;const n=canTake()&&AS.st.cache[root()]?filesOf(root()).length:0;let e=b.querySelector(".tab-n");if(!n){e&&e.remove();return}if(!e){e=document.createElement("em");e.className="tab-n";b.appendChild(e)}e.textContent=n}
   // Zain (and Shibli) get a pop-up when new clips land: checks on open and every 2 minutes
   const SEEN_K="pb-kk-seen";
@@ -9887,7 +9936,7 @@ const KK=(()=>{
     else if(a==="kkView"){st.view=b.dataset.v;st.sel.clear();paint();load()}
     else if(a==="kkRefresh"){delete AS.st.cache[root()];delete AS.st.cache[done()];st.err="";paint();load(true)}
     else if(a==="kkSignin")msSignIn(()=>{paint();load(true)})});
-  return {panel,badge,st};
+  return {panel,badge,st,paint};
 })();
 
 })();
