@@ -2450,6 +2450,8 @@ body.dlonly header.top h1::after{content:"Trial"!important}
 .moremenu .mm-sep{border:0;border-top:1px solid var(--line);margin:4px 8px}
 .moremenu .m-only{display:none}
 nav.tabs button[data-tab="shoots"]:not([aria-selected="true"]),nav.tabs button[data-tab="raw"]:not([aria-selected="true"]),nav.tabs button[data-tab="ideas"]:not([aria-selected="true"]),nav.tabs button[data-tab="history"]:not([aria-selected="true"]),nav.tabs button[data-tab="assets"]:not([aria-selected="true"]),nav.tabs button[data-tab="settings"]:not([aria-selected="true"]){display:none!important}
+.gd-frame{display:block;width:100%;height:min(54vh,560px);border:0;border-radius:14px;background:#000}
+.gd-note{display:block;margin-top:8px;color:var(--muted);font-size:12.5px}
 .data-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 12px}
 #moreMenu{z-index:400!important}
 body.dlonly .moremenu .mm-sep{display:none}
@@ -5644,6 +5646,107 @@ async function spPromoteDraft(id){
     const cur=S.videos[id];if(cur&&cur.finalPending)putVideo({...cur,finalPending:0});   // so the editor is asked to finish it instead
     toast(`Couldn’t save the final of “${job.title}”: ${job.error}`,e.signin?"Sign in":"Retry",e.signin?()=>msSignIn(()=>{UP.list=UP.list.filter(j=>j!==job);spPromoteDraft(id)}):()=>{UP.list=UP.list.filter(j=>j!==job);spPromoteDraft(id)})}
   upPaint()}
+
+/* ================= v160: Google Drive drafts — temporary, for editors who can't reach SharePoint (Hamza).
+   Their draft uploads to a Google Drive folder; Zain reviews it there; Approve copies it into the SharePoint Final folder and files the Drive copy away ================= */
+const GD_CLIENT="";            // Google OAuth Client ID (…apps.googleusercontent.com)
+const GD_FOLDER="";            // the Drive folder id for drafts
+const GD_USERS=["hamza"];
+const GD={tok:"",exp:0,tc:null,loading:null};
+try{const o=JSON.parse(sessionStorage.getItem("pb-gd")||"null");if(o&&o.e>Date.now()+60000){GD.tok=o.t;GD.exp=o.e}}catch(_){}
+function gdOn(){return !!(GD_CLIENT&&GD_FOLDER)&&!PRIME}
+function gdMine(){return gdOn()&&GD_USERS.includes(S.me||"")}
+const gdHas=()=>!!GD.tok&&Date.now()<GD.exp-60000;
+function gdLoad(){if(window.google&&google.accounts&&google.accounts.oauth2)return Promise.resolve();if(GD.loading)return GD.loading;
+  GD.loading=new Promise((res,rej)=>{const s=document.createElement("script");s.src="https://accounts.google.com/gsi/client";s.async=true;s.onload=()=>res();s.onerror=()=>{GD.loading=null;rej(new Error("Couldn’t load Google sign-in"))};document.head.appendChild(s)});return GD.loading}
+const gdErr=m=>{const e=new Error(m);e.gsignin=true;return e};
+// must be called straight from a click, so the Google window can open
+function gdToken(){if(gdHas())return Promise.resolve(GD.tok);
+  if(!(window.google&&google.accounts&&google.accounts.oauth2)){gdLoad().catch(()=>{});return Promise.reject(gdErr("Sign in to Google to continue"))}
+  return new Promise((res,rej)=>{
+    if(!GD.tc)GD.tc=google.accounts.oauth2.initTokenClient({client_id:GD_CLIENT,scope:"https://www.googleapis.com/auth/drive",callback:()=>{}});
+    GD.tc.callback=r=>{if(!r||r.error){rej(gdErr("Google sign-in was cancelled"));return}GD.tok=r.access_token;GD.exp=Date.now()+(+r.expires_in||3600)*1000;
+      try{sessionStorage.setItem("pb-gd",JSON.stringify({t:GD.tok,e:GD.exp}))}catch(_){}res(GD.tok)};
+    GD.tc.error_callback=er=>rej(gdErr(er&&er.type==="popup_closed"?"Google sign-in was closed":"Google sign-in didn’t open. Allow pop-ups for this page and try again"));
+    GD.tc.requestAccessToken()})}
+async function gapi(path,o={}){const r=await fetch("https://www.googleapis.com/"+path,{...o,headers:{Authorization:"Bearer "+GD.tok,...(o.headers||{})}});
+  if(r.status===401){GD.tok="";throw gdErr("Your Google sign-in ran out. Sign in again")}
+  if(!r.ok){let m="";try{m=(await r.json()).error.message}catch(_){}const e=new Error(m||("Google Drive error "+r.status));e.status=r.status;throw e}return r}
+const gjs=async(p,o)=>(await gapi(p,o)).json();
+const gdView=id=>`https://drive.google.com/file/d/${id}/view`;
+function gdPut(url,file,a,b,onp){return new Promise((res,rej)=>{const x=new XMLHttpRequest();x.open("PUT",url);x.setRequestHeader("Content-Range",`bytes ${a}-${b-1}/${file.size}`);
+  x.upload.onprogress=e=>onp(a+e.loaded);x.onload=()=>{if(x.status===308)res(null);else if(x.status>=200&&x.status<300){let j=null;try{j=JSON.parse(x.responseText)}catch(_){}res(j)}else{const e=new Error("Upload stopped ("+x.status+")");e.status=x.status;rej(e)}};
+  x.onerror=()=>rej(new Error("Network error"));x.send(file.slice(a,b))})}
+async function gdUpload(id,file,job){
+  const v0=S.videos[id];if(!v0)return;
+  if(!job){job={id:"u"+Date.now()+Math.random().toString(36).slice(2,6),vid:id,kind:"draft",file,title:v0.title||"Untitled",sent:0,state:"Starting"};UP.list.push(job)}
+  else Object.assign(job,{sent:0,state:"Starting",error:""});
+  job.retry=()=>gdUpload(id,file,job);upPaint();
+  try{await gdToken();
+    const round=nextRound(S.videos[id]||v0),ext=((file.name.match(/\.[a-z0-9]{2,5}$/i)||[".mp4"])[0]).toLowerCase(),name=spName(v0.title)+` - Draft ${round}`+ext;
+    const r=await gapi("upload/drive/v3/files?uploadType=resumable&supportsAllDrives=true&fields=id,name,size,webViewLink",{method:"POST",
+      headers:{"Content-Type":"application/json; charset=UTF-8","X-Upload-Content-Type":file.type||"video/mp4","X-Upload-Content-Length":String(file.size)},body:JSON.stringify({name,parents:[GD_FOLDER]})});
+    const url=r.headers.get("Location");if(!url)throw new Error("Google Drive didn’t start the upload");
+    job.state="Uploading";upPaint();let item=null;
+    for(let a=0;a<file.size;a+=SP_CHUNK){const b=Math.min(file.size,a+SP_CHUNK);let tries=0;
+      for(;;){try{const j=await gdPut(url,file,a,b,n=>{job.sent=n;upPaintSoon()});if(j&&j.id)item=j;break}
+        catch(err){if(++tries>3||(err.status&&err.status<500&&err.status!==429))throw err;await new Promise(r=>setTimeout(r,1500*tries))}}
+      job.sent=b;upPaintSoon()}
+    if(!item)throw new Error("Google Drive didn’t confirm the upload");
+    job.state="Saving";upPaint();
+    const cur=S.videos[id];if(!cur)throw new Error("The video was deleted from the board");
+    sendForReview({...cur,draft:{gd:true,gdId:item.id,name:item.name||name,size:+item.size||file.size,webUrl:item.webViewLink||gdView(item.id),at:Date.now(),by:S.me||"",round}});
+    job.state="Sent";job.msg=`Sent to ${reviewerName()}`;job.file=null;setTimeout(()=>{UP.list=UP.list.filter(j=>j!==job);upPaint()},7000);
+  }catch(e){job.state="Failed";job.error=e.message||"Upload failed";toast(`Upload of “${job.title}” failed: ${job.error}`,"Retry",()=>gdUpload(id,file,job))}
+  upPaint()}
+// Approve: copy the Drive draft into SharePoint › Final, piece by piece through this browser
+async function gdPromote(id,job){
+  const v0=S.videos[id];if(!v0||!v0.draft||!v0.draft.gd)return;
+  if(!job){job={id:"u"+Date.now()+Math.random().toString(36).slice(2,6),vid:id,kind:"final",file:null,title:v0.title||"Untitled",sent:0,state:"Starting",msg:""};UP.list.push(job)}
+  else Object.assign(job,{sent:0,state:"Starting",error:""});
+  job.retry=()=>gdPromote(id,job);
+  const tk=gdToken();upPaint();
+  try{await tk;await msApp();if(!msAccount())throw spSignErr("Sign in to Microsoft to save the final");
+    const dr=v0.draft,meta=await gjs(`drive/v3/files/${dr.gdId}?fields=id,name,size,parents&supportsAllDrives=true`),size=+meta.size||dr.size;
+    job.file={size};job.state="Uploading";upPaint();
+    const drive=await spDrive(),folder=spFolder(v0,"final");await spEnsure(drive,folder);
+    const ext=((String(dr.name||"").match(/\.[a-z0-9]{2,5}$/i)||[".mp4"])[0]).toLowerCase(),name=spName(v0.title)+ext;
+    const ses=await gjson(`/drives/${drive}/root:/${encP(folder+"/"+name)}:/createUploadSession`,{method:"POST",body:{item:{"@microsoft.graph.conflictBehavior":"replace"}}});
+    let item=null;
+    for(let a=0;a<size;a+=SP_CHUNK){const b=Math.min(size,a+SP_CHUNK);let tries=0;
+      for(;;){try{const blob=await (await gapi(`drive/v3/files/${dr.gdId}?alt=media&supportsAllDrives=true`,{headers:{Range:`bytes=${a}-${b-1}`}})).blob();
+          const j=await putChunk(ses.uploadUrl,{size,slice:()=>blob},a,b,n=>{job.sent=n;upPaintSoon()});if(j&&j.id)item=j;break}
+        catch(err){if(err.gsignin||++tries>3||(err.status&&err.status<500&&err.status!==429))throw err;await new Promise(r=>setTimeout(r,1500*tries))}}
+      job.sent=b;upPaintSoon()}
+    if(!item)throw new Error("SharePoint didn’t confirm the copy");
+    job.state="Saving";upPaint();
+    let link=item.webUrl;try{const l=await gjson(`/drives/${drive}/items/${item.id}/createLink`,{method:"POST",body:{type:"view",scope:"organization"}});link=(l.link&&l.link.webUrl)||link}catch(_){}
+    const cur=S.videos[id];if(!cur)throw new Error("The video was deleted from the board");
+    const ok=["Approved","Ready"].includes(cur.status);
+    putVideo({...(ok?withStatus(cur,"Ready"):cur),finalLink:link,finalPending:0,final:{itemId:item.id,driveId:drive,name:item.name,size:item.size||size,webUrl:item.webUrl,at:Date.now(),by:S.me||"",round:dr.round||cur.round||1,fromDraft:true,fromDrive:true}});
+    job.state="Sent";job.msg=ok?"Moved to SharePoint · ready to post":"Moved to SharePoint";toast(`“${cur.title||"Untitled"}” is in the SharePoint Final folder and ready to post`);
+    setTimeout(()=>{UP.list=UP.list.filter(j=>j!==job);upPaint()},7000);
+    // file the Drive copy away so the drafts folder only shows what's still waiting
+    try{const q=encodeURIComponent(`'${GD_FOLDER}' in parents and name='Moved to SharePoint' and mimeType='application/vnd.google-apps.folder' and trashed=false`);
+      let f=(await gjs(`drive/v3/files?q=${q}&fields=files(id)&supportsAllDrives=true&includeItemsFromAllDrives=true`)).files[0];
+      if(!f)f=await gjs("drive/v3/files?supportsAllDrives=true&fields=id",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:"Moved to SharePoint",mimeType:"application/vnd.google-apps.folder",parents:[GD_FOLDER]})});
+      await gapi(`drive/v3/files/${dr.gdId}?addParents=${f.id}&removeParents=${(meta.parents||[GD_FOLDER]).join(",")}&supportsAllDrives=true`,{method:"PATCH",headers:{"Content-Type":"application/json"},body:"{}"})}catch(e){console.warn("drive tidy",e)}
+  }catch(e){job.state="Failed";job.error=e.message||"Couldn’t move it to SharePoint";job.signin=!!e.signin;
+    const cur=S.videos[id];if(cur&&cur.finalPending)putVideo({...cur,finalPending:0});
+    toast(`Couldn’t move “${job.title}” to SharePoint: ${job.error}`,e.signin?"Sign in":"Retry",e.signin?()=>msSignIn(()=>gdPromote(id,job)):()=>gdPromote(id,job))}
+  upPaint()}
+function gdPlayer(id,o){const v=S.videos[id];const d=$("#draftDlg"),vid=$("#drVideo"),msg=$("#drMsg"),dr=o.ref;DRV.id=id;DRV.url="";DRV.mode=o.mode;
+  $("#drTitle").textContent=v.title||"Untitled";$("#drSub").textContent=(o.sub||"")+" · on Google Drive";
+  $("#drOk").hidden=!o.decide;$("#drRe").hidden=!(o.decide||o.reOnly);
+  const sp=$("#drSp");sp.href=dr.webUrl||gdView(dr.gdId);sp.hidden=false;sp.textContent="Open in Google Drive";
+  const dl=$("#drDl");dl.href=`https://drive.google.com/uc?export=download&id=${dr.gdId}`;dl.removeAttribute("download");dl.setAttribute("target","_blank");dl.classList.remove("dis");
+  vid.removeAttribute("src");vid.hidden=true;msg.hidden=false;
+  msg.innerHTML=`<iframe class="gd-frame" src="https://drive.google.com/file/d/${encodeURIComponent(dr.gdId)}/preview" allow="autoplay; fullscreen" allowfullscreen title="Draft on Google Drive"></iframe><small class="gd-note">Playing from Google Drive. Sign in to Google in this browser if it asks. Approve copies it into SharePoint › Final.</small>`;
+  d.returnValue="";openDlg(d);gdLoad().catch(()=>{});
+  d.addEventListener("close",()=>{sp.textContent="Open in SharePoint";dl.removeAttribute("target");if(DRV.id===id)msg.innerHTML=""},{once:true})}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-gd]");if(!b)return;e.preventDefault();
+  gdToken().then(()=>{toast("Signed in to Google");const d=$("#upDlg");if(d.open){$("#upMs").innerHTML=upMsHTML();$("#upDrop").classList.toggle("off",!gdHas())}},er=>toast(er.message))});
+document.addEventListener("pointerdown",()=>{try{if(gdOn()&&(gdMine()||isReviewer()))gdLoad().catch(()=>{})}catch(_){}},{once:true,capture:true});
 let upT=null;function upPaintSoon(){if(!upT)upT=setTimeout(()=>{upT=null;upPaint()},200)}
 const fmtMB=n=>n>=1073741824?(n/1073741824).toFixed(1)+" GB":Math.max(0.1,n/1048576).toFixed(n<10485760?1:0)+" MB";
 function upPaint(){let el=document.getElementById("upPill");
@@ -5674,6 +5777,8 @@ window.addEventListener("beforeunload",e=>{if(UP.list.some(j=>["Starting","Uploa
 /* the upload window: drop a file, or (for a draft) send without one, or (for a final) paste a link */
 const UPD={id:null,kind:"draft"};
 function upMsHTML(){
+  if(UPD.kind==="draft"&&gdMine())return gdHas()?`<div class="up-ms on"><span>Signed in to <b>Google Drive</b>. Your draft goes to the Google Drive folder for now.</span></div>`
+    :`<div class="up-ms"><span>For now your drafts go to Google Drive. Sign in with the Google account that has the drafts folder.</span><button type="button" class="btn small primary" data-gd="signin">Sign in with Google</button></div>`;
   if(!spOn())return `<div class="up-ms off">SharePoint isn’t set up yet. ${isAdm()?"Add the two IDs in Settings › SharePoint.":`Ask ${nameOf(ADMIN)} to finish the SharePoint setup.`}</div>`;
   const a=msAccount();
   return a?`<div class="up-ms on"><span>Signed in as <b>${esc(a.username)}</b></span><button type="button" class="linkbtn" data-ms="switch">Switch account</button></div>`
@@ -5685,11 +5790,13 @@ function openUpload(id,kind){const v=S.videos[id];if(!v)return;UPD.id=id;UPD.kin
   $("#upFor").textContent=kind==="final"?`“${v.title||"Untitled"}” is approved. ${!isCar(v)&&v.draft&&v.draft.itemId?"Use the approved draft as the final, or upload a different file.":"The final link is added by itself and it becomes ready to post."}`:`“${v.title||"Untitled"}”${round>1?`, round ${round}`:""}. It goes to ${reviewerName()} for review as soon as it’s uploaded.`;
   $("#upWhere").textContent=spOn()?`Saved to SharePoint › …/${spCfg().base.split("/").slice(-1)[0]}/${spMonth(v)}/${kind==="final"?spCfg().final:spCfg().drafts}`:"";
   $("#upMs").innerHTML=upMsHTML();$("#upDrop").classList.toggle("off",!(spOn()&&msAccount()));
+  if(kind==="draft"&&gdMine()){$("#upWhere").textContent="Saved to Google Drive › drafts folder. It moves to SharePoint › Final when it’s approved";$("#upDrop").classList.toggle("off",!gdHas());gdLoad().catch(()=>{})}
   $("#upNoFile").hidden=kind!=="draft";$("#upUseDraft").hidden=!(kind==="final"&&!isCar(v)&&v.draft&&v.draft.itemId);$("#upAlt").hidden=kind!=="final";$("#upAlt").open=!spOn();$("#upLink").value="";$("#upFile").value="";
   d.returnValue="";openDlg(d);
-  if(spOn())msApp().then(()=>{if(d.open&&UPD.id===id){$("#upMs").innerHTML=upMsHTML();$("#upDrop").classList.toggle("off",!msAccount())}},e=>{$("#upMs").innerHTML=`<div class="up-ms off">${esc(e.message)}</div>`})}
+  if(spOn()&&!(kind==="draft"&&gdMine()))msApp().then(()=>{if(d.open&&UPD.id===id){$("#upMs").innerHTML=upMsHTML();$("#upDrop").classList.toggle("off",!msAccount())}},e=>{$("#upMs").innerHTML=`<div class="up-ms off">${esc(e.message)}</div>`})}
 function upStart(file){const v=S.videos[UPD.id];if(!v)return;
   if(!isVideoFile(file)){toast("That isn’t a video file");return}
+  if(UPD.kind==="draft"&&gdMine()){if(!gdHas()){toast("Sign in with Google first");return}$("#upDlg").close("upload");gdUpload(v.id,file);toast(`Uploading the draft of “${v.title||"Untitled"}” to Google Drive in the background. You can keep working`);return}
   if(!spOn()){toast("SharePoint isn’t set up yet");return}
   if(!msAccount()){toast("Sign in with Microsoft first");return}
   $("#upDlg").close("upload");spUpload(v.id,UPD.kind,file);
@@ -5709,7 +5816,7 @@ async function spResolve(ref,link){
   let it=await gjson(`/shares/u!${btoa(unescape(encodeURIComponent(link))).replace(/=+$/,"").replace(/\//g,"_").replace(/\+/g,"-")}/driveItem`);
   if(!it.folder&&!it["@microsoft.graph.downloadUrl"]&&it.parentReference&&it.parentReference.driveId)it=await spItem(it.parentReference.driveId,it.id);
   return it}
-async function openPlayer(id,o){const v=S.videos[id];if(!v)return;DRV.id=id;DRV.url="";DRV.mode=o.mode;const d=$("#draftDlg"),vid=$("#drVideo"),msg=$("#drMsg");
+async function openPlayer(id,o){const v=S.videos[id];if(!v)return;if(o.ref&&o.ref.gd)return gdPlayer(id,o);DRV.id=id;DRV.url="";DRV.mode=o.mode;const d=$("#draftDlg"),vid=$("#drVideo"),msg=$("#drMsg");
   $("#drTitle").textContent=v.title||"Untitled";$("#drSub").textContent=o.sub||"";
   $("#drOk").hidden=!o.decide;$("#drRe").hidden=!(o.decide||o.reOnly);
   const sp=$("#drSp");sp.href=safeUrl(o.link)||"#";sp.hidden=!safeUrl(o.link);
@@ -7345,11 +7452,12 @@ function approveVideo(v){
   stampFx();
   const base={...v,reviewNote:"",approvedBy:S.me||"",approvedAt:Date.now(),reviewLog:hist(v,"approved")};
   if(!safeUrl(base.finalLink)&&isCar(v)&&v.car&&safeUrl(v.car.link))base.finalLink=v.car.link;   // the photos folder is the final
-  const promote=!isCar(v)&&!safeUrl(base.finalLink)&&spOn()&&v.draft&&v.draft.itemId;            // the approved draft becomes the final video
+  const promote=!isCar(v)&&!safeUrl(base.finalLink)&&spOn()&&v.draft&&(v.draft.itemId||v.draft.gd);            // the approved draft becomes the final video
   if(promote)base.finalPending=Date.now();
   putVideo(withStatus(base,"Ready"));celebrate(v.id,"Ready");
   try{const nv=S.videos[v.id];if(nv&&safeUrl(nv.finalLink))seeKey(alertKey(nv,"ready"))}catch(_){}   // no "ready" pop-up for a video you just approved
   try{pruneAlerts()}catch(_){}
+  if(promote&&v.draft.gd){gdPromote(v.id);toast("Approved. Moving it from Google Drive to SharePoint. Keep this tab open until it’s done");return}
   if(promote){spPromoteDraft(v.id);toast("Approved. Saving the draft as the final video");return}
   toast(safeUrl(base.finalLink)?"Approved. It’s ready to post":`Approved and Ready. ${dispName(v.editedBy||"")||"The editor"} will add the final link`)
 }
