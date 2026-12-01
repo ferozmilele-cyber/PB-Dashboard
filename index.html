@@ -2457,7 +2457,10 @@ body.dlonly .moremenu .mm-sep{display:none}
 :root[data-theme="dark"] input,:root[data-theme="dark"] select{color-scheme:dark}
 /* panel intros sit on their own line under the title, not floating in the middle */
 .phead>h2+.sub{order:9;flex:0 0 100%;max-width:none!important;margin:-8px 0 0}
-header.top{position:relative;z-index:200}
+/* lift the header only while the ⋯ menu is open, so pop-ups like the bell's always sit on top of the header buttons */
+header.top{position:relative}
+header.top:has(#moreMenu:not([hidden])){z-index:300}
+.alerts{z-index:260}
 @media (max-width:600px){.moremenu .m-only{display:block}.moremenu .d-only{display:none}}
 /* ===== v133: Community tab ===== */
 body.prime [data-tab="community"],body.prime [data-tab-go="community"]{display:none!important}
