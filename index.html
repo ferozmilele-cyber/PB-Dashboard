@@ -5649,8 +5649,8 @@ async function spPromoteDraft(id){
 
 /* ================= v160: Google Drive drafts — temporary, for editors who can't reach SharePoint (Hamza).
    Their draft uploads to a Google Drive folder; Zain reviews it there; Approve copies it into the SharePoint Final folder and files the Drive copy away ================= */
-const GD_CLIENT="";            // Google OAuth Client ID (…apps.googleusercontent.com)
-const GD_FOLDER="";            // the Drive folder id for drafts
+const GD_CLIENT="992379152466-mb0bv0njurr52qoe4qaeo4ls08pbntrh.apps.googleusercontent.com";            // Google OAuth Client ID (…apps.googleusercontent.com)
+const GD_FOLDER="1S0j3atDrzMpUJ7UmD0ldb3UbzxiZJV7E";            // the Drive folder id for drafts
 const GD_USERS=["hamza"];
 const GD={tok:"",exp:0,tc:null,loading:null};
 try{const o=JSON.parse(sessionStorage.getItem("pb-gd")||"null");if(o&&o.e>Date.now()+60000){GD.tok=o.t;GD.exp=o.e}}catch(_){}
