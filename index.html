@@ -2452,6 +2452,11 @@ body.dlonly header.top h1::after{content:"Trial"!important}
 nav.tabs button[data-tab="shoots"]:not([aria-selected="true"]),nav.tabs button[data-tab="raw"]:not([aria-selected="true"]),nav.tabs button[data-tab="ideas"]:not([aria-selected="true"]),nav.tabs button[data-tab="history"]:not([aria-selected="true"]),nav.tabs button[data-tab="assets"]:not([aria-selected="true"]),nav.tabs button[data-tab="settings"]:not([aria-selected="true"]){display:none!important}
 .gd-frame{display:block;width:100%;height:min(54vh,560px);border:0;border-radius:14px;background:#000}
 .gd-note{display:block;margin-top:8px;color:var(--muted);font-size:12.5px}
+.rdl-panel .dl-opts{flex-wrap:wrap;gap:10px}
+.rdl-job .dl-acts{gap:6px}
+.rdl-job .dl-t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.rdl-job .dl-body{min-width:0}
+.rdl-panel .seg{max-width:100%;overflow-x:auto}
 .data-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 12px}
 #moreMenu{z-index:400!important}
 body.dlonly .moremenu .mm-sep{display:none}
@@ -4321,7 +4326,7 @@ function mayWrite(id){return isEdAcct()||(isMember()&&myVideos().has(id))}
 function timerMine(o){if(isMember())return myVideos().has(o.id);if(isEdAcct())return o.editBy===S.me||myVideos().has(o.id);
   return !teamOwned().has(o.id)&&!(o.editBy&&o.editBy!==S.me&&helperAcct(o.editBy))&&!(asgOf(o)&&helperAcct(asgOf(o)))}
 let voT=0;function voNote(){if(Date.now()-voT<2500)return;voT=Date.now();toast(isEdAcct()?"You can change the video status on Edit order and Posting schedule":isMember()?"You can change the status of the videos assigned to you":PRIME?"View only. Ask Waleed or Dorota to make changes":"View only. Ask Shibli or Zain to make changes")}
-const VIEW_OK=new Set(["cslAdd","cslRm","sch","dubAcct","dubDel","dubTag","dubTagRm","dubTagAdd","dubPickTag","dubRe","dubSub","dubLang","dubDays","dubShuffle","dubPosted","dubOff","dubCfg","dubCfgDone","dubCfgAdd","dubCfgRm","kkUp","kkTake","kkBack","kkSel","kkTakeSel","kkTakeAll","kkView","kkRefresh","kkSignin","dubGo","dubWatch","dubDl","dubMore","tdToggle","tdDel","tdUp","tdClear","tdFilter","tdEdit","schedPrev","shrOpen","shrView","shrDl","shrHide","shrSignin","asgSelf","asgDrop","rawUp","rawSkip","rawDay","rawBack","rawRefresh","rawSignin","rawZip","rawEach","asCat","asOpenSet","asBack","asRefresh","asSignin","asUpload","asView","asPlay","asDl","asDel","asDlAll","asDelSet","wsSwitch","musListen","musLink","musClear","musJob","edWho","viewDraft","viewCar","tripGo","tripOpen","tripWho","tripCopy","copy","days","dialBack","dialTry","dialType","dlBackup","fclear","ffmt","fnolink","fnopil","fsched","fst","goShoots","goTab","grpToggle","histView","hrange","ideaArch","ideaCopy","ideaPil","ideaType","mExport","mOut","mday","mnav","more","newWin","openCmd","osnOn","osnTest","ovGo","ovMode","ovStatus","plByDay","plMode","playWrapped","printSum","rowMore","schedToday","shView","sumMode","sview","testAlert","vaultLock","vaultOpen","vcopy","viewScript","vshow","clearSel","chpw","freshLoad"]);
+const VIEW_OK=new Set(["rdlAdd","rdlPaste","rdlQ","rdlSave","rdlRetry","rdlDel","cslAdd","cslRm","sch","dubAcct","dubDel","dubTag","dubTagRm","dubTagAdd","dubPickTag","dubRe","dubSub","dubLang","dubDays","dubShuffle","dubPosted","dubOff","dubCfg","dubCfgDone","dubCfgAdd","dubCfgRm","kkUp","kkTake","kkBack","kkSel","kkTakeSel","kkTakeAll","kkView","kkRefresh","kkSignin","dubGo","dubWatch","dubDl","dubMore","tdToggle","tdDel","tdUp","tdClear","tdFilter","tdEdit","schedPrev","shrOpen","shrView","shrDl","shrHide","shrSignin","asgSelf","asgDrop","rawUp","rawSkip","rawDay","rawBack","rawRefresh","rawSignin","rawZip","rawEach","asCat","asOpenSet","asBack","asRefresh","asSignin","asUpload","asView","asPlay","asDl","asDel","asDlAll","asDelSet","wsSwitch","musListen","musLink","musClear","musJob","edWho","viewDraft","viewCar","tripGo","tripOpen","tripWho","tripCopy","copy","days","dialBack","dialTry","dialType","dlBackup","fclear","ffmt","fnolink","fnopil","fsched","fst","goShoots","goTab","grpToggle","histView","hrange","ideaArch","ideaCopy","ideaPil","ideaType","mExport","mOut","mday","mnav","more","newWin","openCmd","osnOn","osnTest","ovGo","ovMode","ovStatus","plByDay","plMode","playWrapped","printSum","rowMore","schedToday","shView","sumMode","sview","testAlert","vaultLock","vaultOpen","vcopy","viewScript","vshow","clearSel","chpw","freshLoad"]);
 const VIEW_FIELDS=["live","plr","sumr","ovr","opt","schedgo","todo","dubq","dubf","dubslot","dubc","schsel","schname","csltime","scht","dubtag","dubtagsel"];
 // Waleed and Hamza also use PB Downloader and the editing timer
 const HELPER_OK=new Set(["startEdit","dlAdd","dlDo","dlQ","dlCk","dlClear","dlRetry","dlVideo","pauseEdit","resumeEdit","pauseAll","resumeAll","upDraft"]);
@@ -5490,11 +5495,13 @@ function dlJobsHTML(){
   if(!DLR.jobs.length)return `<div class="empty">Nothing downloading yet. Paste a reel, TikTok or YouTube link above.</div>`;
   return DLR.jobs.map(dlCard).join("")}
 function vDownloader(){
+  if(RDL.isPhone())return RDL.view();
   const seg=(act,list,cur,lbl)=>`<div class="seg" role="group" aria-label="${lbl}">${list.map(([k,l])=>`<button data-act="${act}" data-v="${k}" aria-pressed="${cur===k}">${l}</button>`).join("")}</div>`;
   const n=DLR.jobs.filter(j=>!dlDone(j)).length,fin=DLR.jobs.some(dlDone);
   setTimeout(dlStart,0);
   return `<section class="panel dl-panel">
     <div class="phead"><h2>Downloader</h2><span class="dl-pill ${DLR.ok?"on":DLR.ok===false?"off":""}" id="dlPill">${DLR.ok?"Connected":DLR.ok===false?(DLR.why==="blocked"?"Blocked":"Not running"):"Connecting…"}</span>
+      ${RDL.canWork()&&RDL.st.ver>=2?`<span class="dl-pill on" title="Links sent from phones are downloaded here and saved to SharePoint › PB Downloads">Phone downloads on</span>`:""}
       <div class="pactions"><button class="btn small" data-act="dlDo" data-a="show"${DLR.ok?"":" disabled"}>Open folder</button></div></div>
     <p class="dl-sub">Instagram, TikTok, YouTube, Facebook and more. Saved to Downloads › PB Downloads on this PC. SharePoint links download through your Microsoft sign-in.</p>
     <div class="dl-in"><textarea id="dlIn" rows="1" placeholder="Paste a link, or several (one per line)" spellcheck="false" aria-label="Video links">${esc(DLR.draft)}</textarea>
@@ -5541,6 +5548,113 @@ document.addEventListener("keydown",e=>{if(e.target.id==="dlIn"&&e.key==="Enter"
 document.addEventListener("paste",e=>{if(S.tab!=="downloader")return;const a=e.target;if(a&&(a.tagName==="TEXTAREA"||a.tagName==="INPUT"||a.isContentEditable))return;
   const t=(e.clipboardData||window.clipboardData).getData("text");if(dlUrls(t).length){e.preventDefault();dlAdd(t)}});
 
+
+/* ================= v162: phone downloads — a phone sends a link, an office PC with PB Downloader and the dashboard open downloads it,
+   saves it to SharePoint › PB Downloads, and the phone saves it from there. The queue lives in Firebase dubs/q_* (the team can already write there) ================= */
+const RDL=(()=>{
+  const WORKERS=["shibili","zain","waleed","hamza"];
+  const st={list:[],pc:null,busy:false,ver:0,verAt:0,prev:{},q:lsGet("seb-rdl-q")||"best",draft:""};
+  const isPhone=()=>{try{return matchMedia("(max-width:760px)").matches||/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)}catch(_){return false}};
+  const pcOn=()=>!!(st.pc&&Date.now()-(st.pc.at||0)<150000);
+  const mine=()=>st.list.filter(q=>q.by===S.me).sort((a,b)=>(b.at||0)-(a.at||0)).slice(0,25);
+  const db=()=>fbBoot().db.collection("dubs");
+  const strip=q=>{const {id,...r}=q;return r};
+  async function save(q,gone){await db().doc(q.id).set({j:JSON.stringify(strip(q)),u:Date.now(),x:!!gone,by:S.me||""})}
+  function put(q,gone){const i=st.list.findIndex(x=>x.id===q.id);if(gone){if(i>=0)st.list.splice(i,1)}else if(i<0)st.list.push(q);else st.list[i]=q;
+    save(q,gone).catch(e=>toast(/permission/i.test(String(e&&(e.code||e.message)))?"Firebase rules need the update from Claude":"Couldn’t save that"));paint()}
+  // fed by the Trial listener (same collection)
+  function feed(L,pc){st.list=L;if(pc)st.pc=pc;
+    L.forEach(q=>{const was=st.prev[q.id];if(q.by===S.me&&was&&was!=="done"&&q.state==="done"&&isPhone())toast(`Ready: ${q.title||"your video"}`,"Save",()=>saveIt(q.id));st.prev[q.id]=q.state});
+    paint();setTimeout(work,300)}
+  // ---------- phone ----------
+  function add(text){const urls=dlUrls(text).filter(u=>!isSpUrl(u));if(!urls.length){toast("Paste an Instagram, TikTok or YouTube link");return}
+    urls.forEach((u,i)=>put({id:"q_"+Date.now().toString(36)+i,url:u,quality:st.q,by:S.me||"",at:Date.now()+i,state:"waiting"}));
+    st.draft="";const t=document.getElementById("rdlIn");if(t)t.value="";
+    toast(pcOn()?(urls.length>1?`Sent ${urls.length} links to the office PC`:"Sent to the office PC"):"Sent. It starts as soon as the office PC is on")}
+  async function saveIt(id){const q=st.list.find(x=>x.id===id);if(!q||!q.itemId)return;await spDownload(q.webUrl||q.link,q.name,{itemId:q.itemId,driveId:q.driveId,name:q.name})}
+  const src=q=>/instagram/i.test(q.url)?"Instagram":/tiktok/i.test(q.url)?"TikTok":/youtu/i.test(q.url)?"YouTube":/facebook|fb\.watch/i.test(q.url)?"Facebook":"Link";
+  const short=u=>{try{const x=new URL(u);return (x.hostname.replace(/^www\./,"")+x.pathname).replace(/\/$/,"")}catch(_){return u}};
+  function card(q){const t=q.title||short(q.url),pct=Math.round(q.pct||0);
+    const stx=q.state==="done"?`<span class="dl-st ok">Ready</span>`:q.state==="error"?`<span class="dl-st bad">${esc(q.error||"Didn’t work")}</span>`
+      :q.state==="saving"?`<span class="dl-st">Saving to SharePoint ${pct}%</span>`:q.state==="downloading"||q.state==="taken"?`<span class="dl-st">Office PC downloading ${pct?pct+"%":"…"}</span>`
+      :`<span class="dl-st">${pcOn()?"Starting…":"Waiting for the office PC"}</span>`;
+    const acts=q.state==="done"?`<button class="btn small primary" data-act="rdlSave" data-id="${q.id}">⬇ Save</button>${safeUrl(q.link||q.webUrl)?`<a class="btn small ghost" href="${esc(q.link||q.webUrl)}" target="_blank" rel="noopener noreferrer">Open</a>`:""}`
+      :q.state==="error"?`<button class="btn small" data-act="rdlRetry" data-id="${q.id}">Try again</button>`:"";
+    const busy=!["done","error"].includes(q.state);
+    return `<article class="dl-job rdl-job"><div class="dl-th"${q.thumb?` style="background-image:url('${esc(q.thumb).replace(/'/g,"%27")}')"`:""}><span>${esc(src(q))}</span></div>
+      <div class="dl-body"><div class="dl-t">${esc(t)}</div>${busy?`<div class="dl-bar${q.state==="waiting"||!pct?" busy":""}"><i style="width:${Math.max(4,pct)}%"></i></div>`:""}
+      <div class="dl-row">${stx}<div class="dl-acts">${acts}<button class="iconbtn" data-act="rdlDel" data-id="${q.id}" aria-label="Remove" title="Remove from the list">×</button></div></div></div></article>`}
+  function listHTML(){const L=mine();return L.length?L.map(card).join(""):`<div class="empty">Nothing yet. Paste a reel, TikTok or YouTube link above.</div>`}
+  function view(){const on=pcOn();
+    return `<section class="panel dl-panel rdl-panel"><div class="phead"><h2>Downloader</h2><span class="dl-pill ${on?"on":"off"}" id="rdlPill">${on?"Office PC ready":"Office PC offline"}</span>
+        <span class="sub">Paste a link. The office PC downloads it, then save it to your phone from here.</span></div>
+      <div class="dl-in"><textarea id="rdlIn" rows="1" placeholder="Paste a link" spellcheck="false" aria-label="Video link">${esc(st.draft)}</textarea>
+        <button class="btn primary dl-go" data-act="rdlAdd"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>Download</button></div>
+      <div class="dl-opts"><button class="btn small ghost" data-act="rdlPaste">Paste from clipboard</button><span class="dl-l">Quality</span><div class="seg" role="group" aria-label="Quality">${DL_Q.filter(([k])=>k!=="max").map(([k,l])=>`<button data-act="rdlQ" data-v="${k}" aria-pressed="${st.q===k}">${l}</button>`).join("")}</div></div>
+      ${on?"":`<p class="dl-hint">The office PC needs PB Downloader running and the dashboard open. Your links wait here and start as soon as it’s back.</p>`}</section>
+    <section class="panel"><div class="phead"><h2>Your downloads</h2></div><div class="dl-list" id="rdlJobs">${listHTML()}</div></section>`}
+  let pT=0;function paint(){if(S.tab!=="downloader"||!isPhone())return;clearTimeout(pT);pT=setTimeout(()=>{const b=document.getElementById("rdlJobs");if(b)b.innerHTML=listHTML();
+    const p=document.getElementById("rdlPill");if(p){const on=pcOn();p.className="dl-pill "+(on?"on":"off");p.textContent=on?"Office PC ready":"Office PC offline"}},80)}
+  document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("[data-act^='rdl']");if(!b)return;e.preventDefault();const a=b.dataset.act,id=b.dataset.id,q=st.list.find(x=>x.id===id);
+    if(a==="rdlAdd")add((document.getElementById("rdlIn")||{}).value||"");
+    else if(a==="rdlPaste"){try{const t=await navigator.clipboard.readText();if(dlUrls(t).length)add(t);else toast("There’s no link on the clipboard")}catch(_){toast("Paste the link in the box instead")}}
+    else if(a==="rdlQ"){st.q=b.dataset.v;lsSet("seb-rdl-q",st.q);document.querySelectorAll('[data-act="rdlQ"]').forEach(x=>x.setAttribute("aria-pressed",x===b))}
+    else if(a==="rdlSave")saveIt(id);
+    else if(a==="rdlRetry"&&q)put({...q,state:"waiting",error:"",pct:0,pc:"",at2:Date.now()});
+    else if(a==="rdlDel"&&q)put(q,true)});
+  document.addEventListener("input",e=>{if(e.target&&e.target.id==="rdlIn"){st.draft=e.target.value;e.target.style.height="auto";e.target.style.height=Math.min(160,e.target.scrollHeight+2)+"px"}});
+  document.addEventListener("keydown",e=>{if(e.target&&e.target.id==="rdlIn"&&e.key==="Enter"&&!e.shiftKey){e.preventDefault();add(e.target.value)}});
+  // ---------- office PC: picks up waiting links ----------
+  const PCID=(()=>{let v=lsGet("seb-pcid");if(!v){v=Math.random().toString(36).slice(2,10);lsSet("seb-pcid",v)}return v})();
+  const canWork=()=>!isPhone()&&!PRIME&&WORKERS.includes(S.me||"")&&loaded;
+  async function ready(){if(!canWork())return false;
+    if(Date.now()-st.verAt>60000){st.verAt=Date.now();try{const p=await dlApi("ping");st.ver=+p.v||1}catch(_){st.ver=0}}
+    if(st.ver<2)return false;
+    try{await msApp()}catch(_){return false}return !!msAccount()}
+  async function beat(){if(!await ready())return;if(st.pc&&st.pc.id!==PCID&&Date.now()-(st.pc.at||0)<70000)return;   // another PC is already on duty
+    if(st.pc&&st.pc.id===PCID&&Date.now()-(st.pc.at||0)<50000)return;
+    st.pc={id:PCID,by:S.me,at:Date.now()};try{await saveDoc("_dlpc",st.pc)}catch(_){}}
+  async function saveDoc(id,r){await db().doc(id).set({j:JSON.stringify(r),u:Date.now(),x:false,by:S.me||""})}
+  const stale=q=>["taken","downloading","saving"].includes(q.state)&&Date.now()-(q.hb||q.at||0)>8*60000;
+  async function claim(q){const ref=db().doc(q.id);const mine={...q,state:"taken",pc:PCID,hb:Date.now(),pct:0};
+    const F=fbBoot().db;
+    if(F.runTransaction){let ok=false;await F.runTransaction(async tx=>{const d=await tx.get(ref);let cur=null;try{cur=d.exists?JSON.parse(d.data().j):null}catch(_){}
+        if(!cur||d.data().x||!(cur.state==="waiting"||stale(cur)))return;tx.set(ref,{j:JSON.stringify(strip(mine)),u:Date.now(),x:false,by:S.me||""});ok=true});return ok?mine:null}
+    await save(mine);return mine}
+  async function work(){if(st.busy||!canWork())return;
+    const next=st.list.filter(q=>(q.state==="waiting"||stale(q))&&Date.now()-(q.at||0)<24*3600000).sort((a,b)=>(a.at||0)-(b.at||0))[0];if(!next)return;
+    if(!await ready())return;
+    st.busy=true;let q=null;try{q=await claim(next)}catch(e){console.warn("claim",e)}
+    if(!q){st.busy=false;return}
+    try{await run(q)}catch(e){console.warn("phone download",e);put({...q,...(st.list.find(x=>x.id===q.id)||{}),state:"error",error:String(e&&e.message||"Didn’t work").slice(0,140)})}
+    st.busy=false;setTimeout(work,500)}
+  const wait=ms=>new Promise(r=>setTimeout(r,ms));
+  async function run(q){
+    const up=p=>{q={...q,...p,hb:Date.now()};put(q)};
+    const r=await dlApi("add",{urls:[q.url],quality:q.quality||"best",cookies:dlCk()},8000);const jid=(r.ids||[])[0];if(!jid)throw new Error("PB Downloader didn’t take the link");
+    up({state:"downloading",jid});let last=0,j=null;const t0=Date.now();
+    for(;;){await wait(1500);const s=await dlApi("state");j=(s.jobs||[]).find(x=>x.id===jid);if(!j)throw new Error("The download disappeared");
+      if(dlDone(j))break;if(Date.now()-t0>30*60000)throw new Error("Took too long");
+      if(Date.now()-last>3000){last=Date.now();up({pct:Math.round(j.pct||0),title:(j.info&&j.info.title)||q.title||"",thumb:(j.info&&j.info.thumbnail)||q.thumb||""})}}
+    if(j.state!=="done")throw new Error(j.error||"Download stopped");
+    const info=j.info||{};const fi=await dlApi("fileinfo?id="+encodeURIComponent(jid));const size=+fi.size;if(!size)throw new Error("The file is empty");
+    up({state:"saving",pct:0,title:info.title||q.title||fi.name,thumb:info.thumbnail||q.thumb||""});
+    const drive=await spDrive(),folder=spRoot()+"/PB Downloads";await spEnsure(drive,folder);
+    const ses=await gjson(`/drives/${drive}/root:/${encP(folder+"/"+fi.name)}:/createUploadSession`,{method:"POST",body:{item:{"@microsoft.graph.conflictBehavior":"rename"}}});
+    let item=null;last=0;
+    for(let a=0;a<size;a+=SP_CHUNK){const b=Math.min(size,a+SP_CHUNK);let tries=0;
+      for(;;){try{const res=await fetch(`${PBD}/api/file?id=${encodeURIComponent(jid)}&a=${a}&n=${b-a}`,{headers:{"X-PB":"1"}});if(!res.ok)throw new Error("Couldn’t read the file ("+res.status+")");
+          const blob=await res.blob();const it=await putChunk(ses.uploadUrl,{size,slice:()=>blob},a,b,()=>{});if(it&&it.id)item=it;break}
+        catch(err){if(++tries>3)throw err;await wait(1500*tries)}}
+      if(Date.now()-last>2500||b>=size){last=Date.now();up({pct:Math.round(b/size*100)})}}
+    if(!item)throw new Error("SharePoint didn’t confirm the file");
+    let link=item.webUrl;try{const l=await gjson(`/drives/${drive}/items/${item.id}/createLink`,{method:"POST",body:{type:"view",scope:"organization"}});link=(l.link&&l.link.webUrl)||link}catch(_){}
+    up({state:"done",pct:100,itemId:item.id,driveId:drive,name:item.name||fi.name,size,webUrl:item.webUrl||"",link,doneAt:Date.now()})}
+  setInterval(()=>{beat();work()},30000);
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(()=>{beat();work()},1500)});
+  setTimeout(()=>{beat();work()},8000);
+  return {feed,view,isPhone,st,pcOn,canWork};
+})();
 /* ---------- SharePoint: drafts and finals upload from the board, Zain reviews here ---------- */
 const SP_DEF={clientId:"0f1dd982-835d-4264-9955-a1a675188a46",tenantId:"fd7d97ec-46e1-4519-ab4e-0e4708b9a3cf",site:"https://milelemotors.sharepoint.com/sites/milelecentralhub-Milele-MarketingDepartment",base:"Milele - Marketing Department/Fahad's Personal Branding/Videos",drafts:"Drafts",final:"Final"};
 const SP_MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -9912,9 +10026,9 @@ const DUB=(()=>{
   const kkPaint=()=>{try{KK.paint()}catch(_){}};
   async function cslSave(c){st.cslots=c;try{render()}catch(_){}try{await saveDoc("_cslots",c)}catch(e){toast(errTx(e))}}
   function start(){if(st.on||!on())return;let F;try{F=fbBoot()}catch(_){return}if(!F||!F.db)return;st.on=true;let first=true;
-    try{F.db.collection("dubs").onSnapshot(snap=>{const L=[],K=[];let csl=false;(snap.docs||[]).forEach(d=>{try{const x=d.data();if(x.x)return;const r={...JSON.parse(x.j),id:d.id};
-        if(d.id==="_config"){st.cfg=r;return}if(d.id==="_config2"){st.cfg2=r;return}if(d.id==="_cslots"){st.cslots=r;csl=true;return}if(d.id==="_kconfig"){st.kcfg=r;return}if(d.id.startsWith("k_")){K.push(r);return}if(d.id.startsWith("_"))return;if(r.itemId||r.nameOnly)L.push(r)}catch(_){}});
-      st.list=L.sort((a,b)=>b.at-a.at);st.kk=K;if(first||bootQuiet())popped(L);else notify();first=false;paint();kkPaint();if(S.tab==="community")try{render()}catch(_){}},err=>{console.warn("dubs",err);st.on=false;st.err=true;paint();kkPaint()})}catch(_){st.on=false}}
+    try{F.db.collection("dubs").onSnapshot(snap=>{const L=[],K=[],Q=[];let csl=false,DLPC=null;(snap.docs||[]).forEach(d=>{try{const x=d.data();if(x.x)return;const r={...JSON.parse(x.j),id:d.id};
+        if(d.id==="_config"){st.cfg=r;return}if(d.id==="_config2"){st.cfg2=r;return}if(d.id==="_cslots"){st.cslots=r;csl=true;return}if(d.id==="_dlpc"){DLPC=r;return}if(d.id.startsWith("q_")){Q.push(r);return}if(d.id==="_kconfig"){st.kcfg=r;return}if(d.id.startsWith("k_")){K.push(r);return}if(d.id.startsWith("_"))return;if(r.itemId||r.nameOnly)L.push(r)}catch(_){}});
+      st.list=L.sort((a,b)=>b.at-a.at);st.kk=K;try{RDL.feed(Q,DLPC)}catch(_){}if(first||bootQuiet())popped(L);else notify();first=false;paint();kkPaint();if(S.tab==="community")try{render()}catch(_){}},err=>{console.warn("dubs",err);st.on=false;st.err=true;paint();kkPaint()})}catch(_){st.on=false}}
   // ---------- schedule: 2 a day by default, no times ----------
   function addName(acct,d,j,title){const now=Date.now(),id="n"+now.toString(36);put({id,title,nameOnly:true,acct,tag:st.tag||"",by:S.me||"",at:now,postDate:d,slot:j,pinned:true});toast(`“${title}” added to ${d===today()?"today":niceW(d)}`)}
   function offName(x){if(!x.nameOnly)return false;st.list=st.list.filter(y=>y.id!==x.id);paint();const {id,...rec}=x;saveDoc(id,rec,true).catch(e=>toast(errTx(e)));toast(`“${x.title}” removed`);return true}
