@@ -1586,7 +1586,9 @@ body.is-dragging .sday .slot:not(.drop-target):not(.drag-src)>*:not(.tm){filter:
 .pl-dd{min-width:110px;font-weight:700;font-size:13.5px}
 .pl-ok{font-size:12.5px;font-weight:700;color:#2E7D0F}
 
+body.noset nav.tabs [data-tab="settings"],body.noset .mbar [data-mtab="settings"],body.noset #moreMenu [data-tab-go="settings"]{display:none!important}
 /* summary */
+.sum-tw{overflow-x:auto;margin-bottom:18px}.sum-perf td:not(:first-child),.sum-perf th:not(:first-child){text-align:right;white-space:nowrap}.sum-perf tr.on td{background:rgba(170,255,0,.16)}.sum-perf tr.tot td{border-top:2px solid var(--line,rgba(0,0,0,.12));font-weight:700}.sum-perf .linkish{background:none;border:0;padding:0;font:inherit;font-weight:600;color:inherit;cursor:pointer;text-decoration:underline;text-decoration-color:rgba(0,0,0,.2);text-underline-offset:3px}
 .sumk{grid-template-columns:repeat(3,1fr)!important;margin-top:4px}
 .sumk .warn b{color:var(--warn)}
 .sum-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;margin-top:10px}
@@ -4139,26 +4141,28 @@ const FB_CONFIG={apiKey:"AIzaSyAb6oX0GBaUyMrOg4gktH3bOxrCYXupMrs",authDomain:"sh
   storageBucket:"shoot-edit-board.firebasestorage.app",messagingSenderId:"527953591815",appId:"1:527953591815:web:1bc8669fc95f109d7f34a2"};
 // sign-in email -> board username (keeps photos, reviewer, poster and all settings linked to the right person)
 const FB_TEAM={"muhammed.shibili@milele.com":"shibili","zain.ulabdin@milele.com":"zain","zain.nawaz@milele.com":"nawaz","waleed.farid@milele.com":"waleed","hamza.rajpoot@milele.com":"hamza","dorota.zeleszkiewicz@milele.com":"dorota","aman.danif@milele.com":"aman","libin.shan@milele.com":"libin"};
-const DL_ONLY=["aman"];      // PB Downloader only: no board, no data, just the Downloader tab
+const DL_ONLY=[];          // (Aman moved to the full editor view in v164)      // PB Downloader only: no board, no data, just the Downloader tab
 function dlOnly(u){return DL_ONLY.includes(u||S.me||"")}
 const VIEW_ONLY=["nawaz"];   // the manager: can see everything, can't change anything
-const MEMBERS=["waleed"];    // editors helping out: see everything, change only the videos assigned to them in the Away plan
-const FULL=["libin"];      // video editor with the same view and controls as Shibili, except he can't delete videos
+const MEMBERS=[];          // (Waleed removed from the PB board in v164; he keeps Milele Prime)    // editors helping out: see everything, change only the videos assigned to them in the Away plan
+const FULL=["libin","aman"];   // video editors with the same view as Shibili, except: no deleting videos, no Settings, no posting reminders
+const PB_OFF=["hamza","waleed"];   // removed from the PB board (Waleed still has Milele Prime)
+function noSet(){return !PRIME&&FULL.includes(S.me||"")}
 function noVidDel(){return !PRIME&&FULL.includes(S.me||"")}
-const EDITORS=["hamza"];     // editors: see everything, change video status on Edit order and Posting schedule, run the editing timer
+const EDITORS=[];          // (Hamza removed in v164)     // editors: see everything, change video status on Edit order and Posting schedule, run the editing timer
 /* Milele Prime: a second board inside the same app, with its own videos, plans and settings.
    Waleed edits and approves (his own videos need no review); Dorota edits and sends hers to Waleed.
    Both can plan and change settings; Shibili, Zain and Zain Nawaz can open it to look. */
 const PRIME_LEAD="waleed";
 const PRIME_TEAM=["waleed","dorota"];
-const PRIME_VIEW=["shibili","zain","nawaz","libin"];
+const PRIME_VIEW=["shibili","zain","nawaz","libin","aman"];
 const PRIME_ONLY=["dorota"];                       // these accounts only have the Prime board
 const WS=(()=>{try{return localStorage.getItem("pb-ws")==="prime"?"prime":"pb"}catch(_){return "pb"}})();
 const PRIME=WS==="prime";
 const CN=c=>PRIME&&!["profiles","games"].includes(c)?"p_"+c:c;   // Prime keeps its data in its own collections
 const KS=k=>PRIME?k+"-prime":k;                                  // and its own copy on this device
 const canPrime=u=>PRIME_TEAM.includes(u)||PRIME_VIEW.includes(u);
-const canPB=u=>!!u&&!PRIME_ONLY.includes(u);
+const canPB=u=>!!u&&!PRIME_ONLY.includes(u)&&!PB_OFF.includes(u);
 const ADMIN=PRIME?"waleed":"shibili";
 function isAdm(){return PRIME?PRIME_TEAM.includes(S.me||""):(S.me==="shibili"||FULL.includes(S.me||""))}
 if(PRIME){document.body.classList.add("prime");document.title="Milele Prime";const h=document.getElementById("brandH"),sl=document.getElementById("subline");if(h)h.textContent="Milele Prime";if(sl)sl.textContent="Milele Prime, content production"}
@@ -5166,19 +5170,23 @@ function sumRange(){
   return {from:iso(new Date(d0.getFullYear(),d0.getMonth(),1)),to:eom(d0.getFullYear(),d0.getMonth())};
 }
 function fmtDur(ms){if(!ms||!isFinite(ms))return "—";const h=ms/36e5;return h<1?Math.round(h*60)+" min":h<48?(Math.round(h*10)/10)+" h":(Math.round(h/24*10)/10)+" days"}
-function summaryData(){
+function editorOf(v){const L=v.log||[];let e="";for(let i=L.length-1;i>=0;i--){if(L[i].s==="Editing"&&L[i].by){e=L[i].by;break}}return String(v.editedBy||asgOf(v)||e||ADMIN).toLowerCase()}
+function sumPeople(){const P=[...editorsList()];vids().forEach(v=>{if(v.editedOn){const e=editorOf(v);if(e&&!P.includes(e)&&!PB_OFF.includes(e))P.push(e)}});return P}
+function summaryData(who){
   const {from,to}=sumRange(),inR=d=>!!d&&d>=from&&d<=to,dayOf=ms=>iso(new Date(ms));
+  if(who===undefined)who=S.sumWho||"";
+  const mine=v=>!who||editorOf(v)===who;
   const all=vids();
-  const shot=all.filter(v=>inR(v.shotDate)),edited=all.filter(v=>inR(v.editedOn)),posted=all.filter(v=>v.status==="Posted"&&inR(v.postDate));
+  const shot=all.filter(v=>inR(v.shotDate)),edited=all.filter(v=>inR(v.editedOn)&&mine(v)),posted=all.filter(v=>v.status==="Posted"&&inR(v.postDate)&&(!who||(DONE_EDIT.includes(v.status)&&mine(v))));
   const count=(L,f)=>{const m={};L.forEach(v=>{const k=f(v);if(k)m[k]=(m[k]||0)+1});return m};
   const shotBy=count(shot,v=>v.shotDate),editBy=count(edited,v=>v.editedOn);
   const top=m=>Object.entries(m).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))[0]||null;
   const wd={};Object.entries(editBy).forEach(([d,n])=>{const w=new Date(d+"T00:00:00").getDay();wd[w]=(wd[w]||0)+n});
   const busyW=Object.entries(wd).sort((a,b)=>b[1]-a[1])[0];
   let reedits=0,sent=0;const reVids=new Set();
-  all.forEach(v=>(v.reviewLog||[]).forEach(e=>{if(!e.at||!inR(dayOf(e.at)))return;if(e.what==="re-edit"){reedits++;reVids.add(v.id)}if(e.what==="sent for review")sent++}));
+  all.forEach(v=>(v.reviewLog||[]).forEach(e=>{if(!e.at||!inR(dayOf(e.at))||!mine(v))return;if(e.what==="re-edit"){reedits++;reVids.add(v.id)}if(e.what==="sent for review")sent++}));
   // edit time: from starting Editing (or Re-edit) to the next finished status, per round
-  const spans=[];all.forEach(v=>{const L=v.log||[];let st=null;L.forEach(e=>{if(e.s==="Editing")st=e.at;else if(st&&DONE_EDIT.includes(e.s)){if(inR(dayOf(e.at)))spans.push(Math.max(0,e.at-st-pausedMs(v,st,e.at)));st=null}})});
+  const spans=[];all.forEach(v=>{const L=v.log||[];let st=null,sb="";L.forEach(e=>{if(e.s==="Editing"){st=e.at;sb=String(e.by||"").toLowerCase()}else if(st&&DONE_EDIT.includes(e.s)){if(inR(dayOf(e.at))&&(!who||(sb||editorOf(v))===who))spans.push(Math.max(0,e.at-st-pausedMs(v,st,e.at)));st=null}})});
   const avgEdit=spans.length?spans.reduce((a,b)=>a+b,0)/spans.length:0;
   const turn=edited.filter(v=>v.shotDate&&v.editedOn>=v.shotDate).map(v=>daysBetween(v.shotDate,v.editedOn));
   const avgTurn=turn.length?turn.reduce((a,b)=>a+b,0)/turn.length:null;
@@ -5186,7 +5194,8 @@ function summaryData(){
   const sh=shoots().filter(s=>inR(s.date));
   const pil={};[...shot,...edited].forEach(v=>{if(isCar(v))return;const k=v.pillar||"No pillar";pil[k]=pil[k]||{shot:0,edited:0}});
   shot.forEach(v=>{if(!isCar(v))pil[v.pillar||"No pillar"].shot++});edited.forEach(v=>{if(!isCar(v))pil[v.pillar||"No pillar"].edited++});
-  return {from,to,shot,edited,posted,shotBy,editBy,topEdit:top(editBy),topShot:top(shotBy),busyW,reedits,reVids:reVids.size,sent,
+  const totEdit=spans.reduce((a,b)=>a+b,0);
+  return {who,totEdit,from,to,shot,edited,posted,shotBy,editBy,topEdit:top(editBy),topShot:top(shotBy),busyW,reedits,reVids:reVids.size,sent,
     firstPass:sent?Math.round(100*Math.max(0,sent-reedits)/sent):null,avgEdit,spans:spans.length,avgTurn,editDays,shootDays,
     shootsDone:sh.filter(s=>s.status==="Done").length,shootsPlanned:sh.length,pil,
     cars:{shot:shot.filter(isCar).length,edited:edited.filter(isCar).length}};
@@ -5237,17 +5246,23 @@ function vSummary(){
     D.shootDays?`Average on a shoot day: <b>${(Math.round(D.shot.length/D.shootDays*10)/10)}</b> videos`:"",
     D.avgTurn!=null?`Shot to edited: <b>${Math.round(D.avgTurn*10)/10} days</b> on average`:"",
     D.firstPass!=null?`Approved first time: <b>${D.firstPass}%</b> of ${D.sent} reviews`:""].filter(Boolean);
-  const pilRows=Object.entries(D.pil);
+  const pilRows=Object.entries(D.pil),PP=sumPeople(),who=D.who;
+  const perRows=PP.map(u=>{const d=summaryData(u);return {u,d}});
+  const tot=summaryData("");
+  const prow=(name,d,cls)=>`<tr${cls?` class="${cls}"`:""}><td>${name}</td><td>${d.edited.length}</td><td>${d.spans?fmtDur(d.spans?d.totEdit/d.spans:0):"—"}</td><td>${d.spans?fmtDur(d.totEdit):"—"}</td><td>${d.reedits}</td><td>${d.firstPass!=null?d.firstPass+"%":"—"}</td></tr>`;
+  const perf=`<h3 class="subh">Editor performance</h3><div class="sum-tw"><table class="sum-t sum-perf"><thead><tr><th>Editor</th><th>Edited</th><th>Avg edit time</th><th>Total edit time</th><th>Re-edits</th><th>Approved first time</th></tr></thead><tbody>${perRows.map(r=>prow(`<button class="linkish" data-act="sumWho" data-u="${esc(r.u)}">${esc(nameOf(r.u))}</button>`,r.d,r.u===who?"on":"")).join("")}${prow("<b>Team total</b>",tot,"tot")}</tbody></table></div>`;
   return `<section class="panel sumpanel">
     <div class="phead"><h2>Summary</h2><div class="pactions">${histSwitch()}<button class="btn small primary" data-act="playWrapped">▶ Play Wrapped</button><button class="btn small" data-act="printSum">Print / Save PDF</button></div></div>
     <div class="pl-filter"><div class="seg" role="group" aria-label="Summary range">${modes.map(([k,l])=>`<button data-act="sumMode" data-m="${k}" aria-pressed="${(R.mode||"thismonth")===k}">${l}</button>`).join("")}</div>
       ${R.mode==="custom"?`<span class="pl-cust"><input type="date" value="${esc(R.from||D.from)}" data-sumr="from" aria-label="From"><span>to</span><input type="date" value="${esc(R.to||D.to)}" data-sumr="to" aria-label="To"></span>`:""}
       <span class="stat">${esc(nice(D.from))} – ${esc(nice(D.to))}</span></div>
+    <div class="pl-filter"><div class="seg" role="group" aria-label="Editor">${[["","Everyone"],...PP.map(u=>[u,nameOf(u)])].map(([k,l])=>`<button data-act="sumWho" data-u="${esc(k)}" aria-pressed="${who===k}">${esc(l)}</button>`).join("")}</div></div>
     <div class="ovk sumk">
       ${tile(D.shot.length,`Videos shot · ${D.shootDays} shoot day${D.shootDays===1?"":"s"}`,"k1")}
       ${tile(D.edited.length,`Videos edited · ${D.editDays} editing day${D.editDays===1?"":"s"}`)}
       ${tile(D.reedits,`Re-edits · ${D.reVids} video${D.reVids===1?"":"s"}`,D.reedits?"warn":"")}
       ${tile(fmtDur(D.avgEdit),`Avg edit time${D.spans?` · ${D.spans} edit${D.spans===1?"":"s"} timed`:""}`)}
+      ${who?tile(D.spans?fmtDur(D.totEdit):"–","Total edit time"):""}
       ${tile(D.posted.length,"Videos posted")}
       ${tile(`${D.shootsDone}/${D.shootsPlanned}`,"Planned shoots done")}
     </div>
@@ -5256,6 +5271,7 @@ function vSummary(){
       <div><h3 class="subh">Highlights</h3>${hl.length?`<ul class="sum-hl">${hl.map(x=>`<li>${x}</li>`).join("")}</ul>`:`<p class="sub">Nothing logged in this range yet.</p>`}</div>
       <div><h3 class="subh">By pillar</h3>${pilRows.length?`<table class="sum-t"><thead><tr><th>Pillar</th><th>Shot</th><th>Edited</th></tr></thead><tbody>${pilRows.map(([p,r])=>`<tr><td><span class="ptag" style="--pc:${p==="No pillar"?"#8A939B":pillarColor(p)}">${esc(p)}</span></td><td>${r.shot}</td><td>${r.edited}</td></tr>`).join("")}<tr><td><span class="ptag" style="--pc:#6FAE00">Carousels</span></td><td>${D.cars.shot}</td><td>${D.cars.edited}</td></tr></tbody></table>`:`<p class="sub">No reels in this range.</p>`}</div>
     </div>
+    ${perf}
     <h3 class="subh">Per day</h3>${sumChart(D)}
   </section>`;
 }
@@ -5354,7 +5370,7 @@ function changeSlotTime(d,k,old,nw){
 // the move from the Google Sheet is done; only the "load fresh" button stays
 function importPanel(){return `<section class="panel"><div class="phead"><h2>Data</h2><span class="stat">Saved in Firebase · syncs instantly</span></div>
   <p class="sub">If this device ever looks out of date, load everything fresh from the cloud.</p><div class="data-btns"><button class="btn small" data-act="freshLoad">Reload everything from the cloud</button>${viewOnly()?"":`<button class="btn small ghost" data-act="mImport">Import CSV</button>`}<button class="btn small ghost" data-act="mExport">Export CSV</button></div>
-  <p class="sub diag">Speed check (this open): page ${(T0/1000).toFixed(1)}s · saved copy ${TIMES.copy!=null?(TIMES.copy/1000).toFixed(1)+"s":"–"} · signed in ${TIMES.signin!=null?(TIMES.signin/1000).toFixed(1)+"s":"–"} · board shown ${TIMES.data!=null?(TIMES.data/1000).toFixed(1)+"s":"–"} from ${TIMES.src||"–"} · cloud up to date ${TIMES.cloud!=null?(TIMES.cloud/1000).toFixed(1)+"s":"–"}${IOS?" · iPhone mode":""}${TIMES.err?" · error: "+esc(TIMES.err):""}</p></section>`}
+  <p class="sub diag">Speed check (this open): page ${(T0/1000).toFixed(1)}s · saved copy ${TIMES.copy!=null?(TIMES.copy/1000).toFixed(1)+"s":"—"} · signed in ${TIMES.signin!=null?(TIMES.signin/1000).toFixed(1)+"s":"—"} · board shown ${TIMES.data!=null?(TIMES.data/1000).toFixed(1)+"s":"—"} from ${TIMES.src||"–"} · cloud up to date ${TIMES.cloud!=null?(TIMES.cloud/1000).toFixed(1)+"s":"—"}${IOS?" · iPhone mode":""}${TIMES.err?" · error: "+esc(TIMES.err):""}</p></section>`}
 function vSettings(){
   const P=plans(),t=today(),cur=planFor(t);
   const maxPer=Math.max(...P.map(p=>p.times.length),0);
@@ -5554,7 +5570,7 @@ document.addEventListener("paste",e=>{if(S.tab!=="downloader")return;const a=e.t
 /* ================= v162: phone downloads — a phone sends a link, an office PC with PB Downloader and the dashboard open downloads it,
    saves it to SharePoint › PB Downloads, and the phone saves it from there. The queue lives in Firebase dubs/q_* (the team can already write there) ================= */
 const RDL=(()=>{
-  const WORKERS=["shibili","zain","waleed","hamza"];
+  const WORKERS=["shibili","zain"];
   const st={list:[],pc:null,busy:false,ver:0,verAt:0,prev:{},q:lsGet("seb-rdl-q")||"best",draft:""};
   const isPhone=()=>{try{return matchMedia("(max-width:760px)").matches||/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)}catch(_){return false}};
   const pcOn=()=>!!(st.pc&&Date.now()-(st.pc.at||0)<150000);
@@ -5767,7 +5783,7 @@ async function spPromoteDraft(id){
    Their draft uploads to a Google Drive folder; Zain reviews it there; Approve copies it into the SharePoint Final folder and files the Drive copy away ================= */
 const GD_CLIENT="992379152466-mb0bv0njurr52qoe4qaeo4ls08pbntrh.apps.googleusercontent.com";            // Google OAuth Client ID (…apps.googleusercontent.com)
 const GD_FOLDER="1S0j3atDrzMpUJ7UmD0ldb3UbzxiZJV7E";            // the Drive folder id for drafts
-const GD_USERS=["hamza"];
+const GD_USERS=[];
 const GD={tok:"",exp:0,tc:null,loading:null};
 try{const o=JSON.parse(sessionStorage.getItem("pb-gd")||"null");if(o&&o.e>Date.now()+60000){GD.tok=o.t;GD.exp=o.e}}catch(_){}
 function gdOn(){return !!(GD_CLIENT&&GD_FOLDER)&&!PRIME}
@@ -6442,6 +6458,7 @@ function rawSafe(f){try{return f()}catch(_){return ""}}
 function isTyping(){const a=document.activeElement;return a&&a.closest&&a.closest("#main")&&!a.dataset.live&&(a.tagName==="TEXTAREA"||(a.tagName==="INPUT"&&/^(text|number|time)$/.test(a.type)))}
 let VT_ON=false;
 function render(){
+  if(noSet()&&S.tab==="settings")S.tab="overview";document.body.classList.toggle("noset",noSet());
   if(dlOnly()&&!["downloader","dubs","karak",...(S.dlComm?["community"]:[])].includes(S.tab))S.tab="dubs";document.body.classList.toggle("dlonly",dlOnly());document.body.classList.toggle("dlcomm",dlOnly()&&!!S.dlComm);
   document.body.classList.toggle("viewonly",viewOnly());document.body.classList.toggle("member",isMember());document.body.classList.toggle("editor",isEdAcct());document.body.classList.toggle("helper",helperAcct());
   if(isTyping()||DIAL.busy||DIAL.trying||VT_ON||(typeof GX!=="undefined"&&GX.btn)||(typeof STM!=="undefined"&&STM.btn)){pendingRender=true;return}
@@ -6550,7 +6567,7 @@ function cmdRender(){
 }
 function openCmd(){const d=$("#cmdDlg");if(d.open)return;hidePop&&hidePop(true);CMD.idx=0;$("#cmdIn").value="";cmdRender();openDlg(d);setTimeout(()=>$("#cmdIn").focus(),30)}
 function closeCmd(){const d=$("#cmdDlg");if(d.open)softClose(d,"")}
-function goTab(tab,after){const b=document.querySelector(`nav.tabs button[data-tab="${tab}"]`);if(!b&&S.tab!==tab){S.tab=tab;S.animate=true;render();window.scrollTo(0,0);after&&setTimeout(after,120);return}if(S.tab===tab){render();after&&setTimeout(after,60)}else{b.click();after&&setTimeout(after,480)}}
+function goTab(tab,after){if(tab==="settings"&&noSet()){toast("Settings are only for Shibili");return}const b=document.querySelector(`nav.tabs button[data-tab="${tab}"]`);if(!b&&S.tab!==tab){S.tab=tab;S.animate=true;render();window.scrollTo(0,0);after&&setTimeout(after,120);return}if(S.tab===tab){render();after&&setTimeout(after,60)}else{b.click();after&&setTimeout(after,480)}}
 function flashRow(el){if(!el)return;el.scrollIntoView({block:"center",behavior:"smooth"});if(el.animate&&!RM)el.animate([{boxShadow:"0 0 0 0 rgba(170,255,0,0)",background:"rgba(170,255,0,.35)"},{boxShadow:"0 0 0 8px rgba(170,255,0,.35)",background:"rgba(170,255,0,.25)",offset:.4},{boxShadow:"0 0 0 0 rgba(170,255,0,0)",background:"transparent"}],{duration:1400,easing:"cubic-bezier(.22,1,.36,1)"})}
 function cmdRun(i,quick){
   const it=CMD.items[i];if(!it)return;
@@ -6921,7 +6938,7 @@ document.addEventListener("pointerup",()=>{const el=SL.el;if(!el)return;SL.el=nu
   else{k.style.transition="transform .45s cubic-bezier(.3,1.5,.5,1)";f.style.transition="width .45s cubic-bezier(.3,1.5,.5,1)";k.style.transform="translateX(0)";f.style.width="44px";el.querySelector(".sl-text").style.opacity="1";
     setTimeout(()=>{k.style.transition="";f.style.transition=""},480)}});
 // 8. monthly Wrapped
-function wrappedData(from,to){const keep=S.sumRange;S.sumRange={mode:"custom",from,to};const D=summaryData();S.sumRange=keep;return D}
+function wrappedData(from,to){const keep=S.sumRange;S.sumRange={mode:"custom",from,to};const D=summaryData("");S.sumRange=keep;return D}
 function openWrapped(from,to,label){
   const D=wrappedData(from,to),WDN=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
   const pil=Object.entries(D.pil).filter(([p])=>p!=="No pillar").sort((a,b)=>(b[1].shot+b[1].edited)-(a[1].shot+a[1].edited))[0];
@@ -7430,7 +7447,7 @@ function isReviewer(){return reviewers().includes(S.me||"")}
 // v149: Shibli can also ask for a re-edit on videos Hamza or Waleed edited
 function canReedit(v){if(isReviewer())return true;if(PRIME||!v||S.me!==ADMIN)return false;const by=v.editedBy||(v.draft&&v.draft.by)||asgOf(v);return [...EDITORS,...MEMBERS].includes(by)}
 function isEditor(){return PRIME?PRIME_TEAM.includes(S.me||""):!isReviewer()}
-function isPoster(){if(PRIME)return S.me===PRIME_LEAD;if(helperAcct())return false;const L=userList(S.settings.alertUsers);return !L.length||L.includes(S.me||"")}
+function isPoster(){if(PRIME)return S.me===PRIME_LEAD;if(helperAcct()||noSet())return false;const L=userList(S.settings.alertUsers);return !L.length||L.includes(S.me||"")}
 function reviewerName(){const u=reviewers()[0];const n=dispName(u)||u;return n.charAt(0).toUpperCase()+n.slice(1)}
 function isReadyPost(v){return !!(v&&safeUrl(v.finalLink)&&v.status==="Ready")}
 function alertKind(v){
@@ -7446,18 +7463,19 @@ function alertKind(v){
   return null;
 }
 // approvals and re-edits go to whoever edits that video
-function editsMine(v){if(PRIME)return (v.editedBy||v.editBy||"")===S.me;const a=asgOf(v);if(helperAcct())return a===S.me||myVideos().has(v.id);return !(a&&helperAcct(a))}
+function editsMine(v){if(PRIME)return (v.editedBy||v.editBy||"")===S.me;const a=asgOf(v);if(helperAcct()||FULL.includes(S.me||""))return a===S.me||(!a&&(v.editedBy||"")===S.me)||myVideos().has(v.id);return !(a&&(helperAcct(a)||FULL.includes(a)))&&!(!a&&FULL.includes(v.editedBy||""))}
 function posterName(){const u=userList(S.settings.alertUsers)[0]||reviewers()[0];const n=dispName(u)||u;return n.charAt(0).toUpperCase()+n.slice(1)}
 function dueMs(v){if(!v||!v.postDate||!v.postTime)return null;return new Date(v.postDate+"T"+v.postTime+":00").getTime()}
 // reminders around posting time: 15 minutes before, at posting time, and if it still isn't marked posted 30 minutes later
 function timeKind(v){
-  if(!v||v.status==="Posted"||helperAcct())return null;const due=dueMs(v);if(due==null)return null;const mins=(due-Date.now())/60000;
+  if(!v||v.status==="Posted"||helperAcct()||noSet())return null;const due=dueMs(v);if(due==null)return null;const mins=(due-Date.now())/60000;
   if(isPoster()&&v.status==="Ready"){if(mins>0&&mins<=15)return "soon";if(mins<=0&&mins>-30)return "now";if(mins<=-30&&mins>-2880)return "late"}
   if(!isPoster()){if(mins<=-30&&mins>-2880)return "late";if(mins>0&&mins<=120&&v.status!=="Ready"&&v.status!=="Approved")return "notready"}
   return null;
 }
 function alertKey(v,k){return v.id+"|"+k+"|"+(k==="assigned"?(v.assignedAt||0):k==="ready"?safeUrl(v.finalLink):["soon","now","late","notready"].includes(k)?(v.postDate+" "+v.postTime):(v.round||1))}
-function myAlerts(){const out=[];vids().forEach(v=>{const a=alertKind(v),b=timeKind(v);if(a&&!(a==="ready"&&b))out.push({v,k:a});if(b)out.push({v,k:b})});return out.sort((a,b)=>postKey(a.v).localeCompare(postKey(b.v)))}
+const QUIET_OK=["approved","reedit","assigned"];   // Libin and Aman: approvals, re-edits and new edits only, no posting or delay reminders
+function myAlerts(){const out=[];vids().forEach(v=>{const a=alertKind(v),b=timeKind(v);if(a&&!(a==="ready"&&b))out.push({v,k:a});if(b)out.push({v,k:b})});return (noSet()?out.filter(x=>QUIET_OK.includes(x.k)):out).sort((a,b)=>postKey(a.v).localeCompare(postKey(b.v)))}
 function alId(v,k){return "al-"+v.id+"-"+k}
 function seenKey(){return "seb-seen2-"+(S.me||"me")}
 let SEEN=null;
@@ -8053,6 +8071,7 @@ document.addEventListener("click",async e=>{
   else if(act==="restoreBk"){const n=b.dataset.n;if(!await ask("Restore this backup?",`The board goes back to how it was at ${n.replace(/^Backup /,"")}. A copy of the current state is saved first, so you can undo this.`,"Restore",true))return;
     toast("Restoring…");flush().then(()=>call("restoreBackup",token,n)).then(r=>{S.knownRestore=r.restoredAt;return call("loadAll",token)}).then(r=>{S.videos={};S.shoots={};S.scripts={};S.profiles={};S.ideas={};r.rows.forEach(applyDoc);render();loadBackups(true);toast("Backup restored")}).catch(e=>toast(String(e&&e.message||"Restore failed").replace(/^Error: /,"")))}
   else if(act==="ovH"){S.ovH=+b.dataset.n;render()}
+  else if(act==="sumWho"){S.sumWho=b.dataset.u||"";render()}
   else if(act==="goTab"){const mm=$("#moreMenu");if(mm&&!mm.hidden){mm.hidden=true;$("#moreBtn").setAttribute("aria-expanded","false")}goTab(b.dataset.tabGo)}
   else if(act==="ovStatus"){S.filter={q:"",st:[b.dataset.s],date:"all",fmt:"all",sched:"any",noLink:false};goTab("videos")}
   else if(act==="unpin"){e.stopPropagation();const p={...(S.queue.pins||{})};delete p[b.dataset.id];S.queue={...S.queue,pins:p};putQueue();render();toast("Unpinned. Shuffle can move it again")}
@@ -8383,6 +8402,7 @@ function keyLogin(key){
 }
 function sessionExpired(){token=null;lsSet("seb-token",null);clearInterval(pollT);if(QKEY&&!keyTried){keyLogin(QKEY);return}showLogin("Your session ended. Please sign in again.")}
 async function startSession(t,user){
+  {const u=String(user||"").toLowerCase();if(PB_OFF.includes(u)&&!canPrime(u)){lsSet("seb-token",null);try{const F=fbBoot();F.auth.signOut()}catch(_){}showLogin();toast("This account no longer has access to the PB Dashboard");return}}
   {const u=String(user||"").toLowerCase(),want=!canPB(u)?"prime":(PRIME&&!canPrime(u))?"pb":WS;
    if(want!==WS){lsSet("pb-ws",want==="prime"?"prime":null);location.reload();return}}
   let cached=await IDB.get(KS("cache"));mark("copy");
@@ -8995,7 +9015,7 @@ const OD=(()=>{
       if(!sameRow&&B&&H.right-B.right>=pw+12){top=bar.top+(bar.height-ph)/2;left=H.right-pw}
       else{top=H.top-ph-6<0?H.bottom+6:H.top-ph-6;left=H.right-pw}}
     pill.style.top=Math.round(top+sy)+"px";pill.style.left=Math.round(left+sx)+"px"}
-  function tick(){if(typeof loaded!=="undefined"&&!loaded)return;if(!pill)makePill();const L=typeof helperAcct==="function"&&helperAcct()?[]:list();   // posting is Zain's and Shibli's, so editors don't get it
+  function tick(){if(typeof loaded!=="undefined"&&!loaded)return;if(!pill)makePill();const L=typeof helperAcct==="function"&&(helperAcct()||noSet())?[]:list();   // posting is Zain's and Shibli's, so editors don't get it
     if(!L.length){if(!pill.hidden){pill.hidden=true}if(dlg&&dlg.open)paintDlg(L);return}
     const newest=L[0],ms=Date.now()-dueMs(newest),compact=innerWidth<640;
     pill.hidden=false;pill.classList.toggle("old",ms>=36e5);pill.classList.toggle("compact",compact);
@@ -9552,7 +9572,7 @@ const AS=(()=>{
 
 /* ================= v132: Raw footage — after a shoot is logged, Shibli or Hamza uploads the camera files to SharePoint; everyone can view and download them (one by one or as a zip) ================= */
 const RAW=(()=>{
-  const UPL=["shibili","hamza","libin"];
+  const UPL=["shibili","libin","aman"];
   const on=()=>!PRIME;
   const canUp=()=>on()&&UPL.includes(S.me||"");
   const canSkip=()=>on()&&["shibili","zain","libin"].includes(S.me||"");
@@ -9989,7 +10009,7 @@ document.addEventListener("change",e=>{const t=e.target;if(!t||!t.dataset||!t.da
 
 /* ================= v150: Trial — reposts of old viral videos, dubs in other languages and other trial reels. Aman uploads and runs the schedule; Zain watches, downloads and posts them ================= */
 const DUB=(()=>{
-  const DUBBERS=["aman"],WATCH=["zain","shibili","libin"],EDIT=["zain","shibili","aman","libin"];
+  const DUBBERS=["aman"],WATCH=["zain","shibili"],EDIT=["zain","shibili","aman","libin"];
   // two accounts, each with its own uploads, folder and posting schedule
   const ACCTS=[{k:"",name:"Trial reels",folder:"Trial Reels",cfg:"_config"},{k:"a2",name:"Fahad account 2",folder:"Fahad Account 2",cfg:"_config2"}];
   const AC=()=>ACCTS.find(a=>a.k===st.acct)||ACCTS[0];
@@ -10149,7 +10169,7 @@ const DUB=(()=>{
 
 /* ================= v146: Karak Collection — the team uploads car B-roll; Zain downloads it, and each downloaded clip moves to “Downloaded” so the main folder only shows new ones ================= */
 const KK=(()=>{
-  const UPL=["shibili","waleed","hamza","aman","libin"],TAKERS=["zain","shibili"];
+  const UPL=["shibili","aman","libin"],TAKERS=["zain","shibili"];
   const st={view:"new",err:"",busy:null,sel:new Set(),moving:{}};
   const on=()=>!PRIME;
   const canUp=()=>UPL.includes(S.me||"");
