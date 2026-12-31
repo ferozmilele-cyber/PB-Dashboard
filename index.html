@@ -1587,6 +1587,7 @@ body.is-dragging .sday .slot:not(.drop-target):not(.drag-src)>*:not(.tm){filter:
 .pl-ok{font-size:12.5px;font-weight:700;color:#2E7D0F}
 
 body.noset nav.tabs [data-tab="settings"],body.noset .mbar [data-mtab="settings"],body.noset #moreMenu [data-tab-go="settings"]{display:none!important}
+.tag.gdraw{text-decoration:none;background:rgba(66,133,244,.12);border-color:rgba(66,133,244,.35);color:#1a5fd0;margin-left:6px}.tag.gdraw.none{background:rgba(0,0,0,.05);color:var(--muted);border-color:transparent}.gdraw-up{margin-left:6px}
 /* summary */
 .sum-tw{overflow-x:auto;margin-bottom:18px}.sum-perf td:not(:first-child),.sum-perf th:not(:first-child){text-align:right;white-space:nowrap}.sum-perf tr.on td{background:rgba(170,255,0,.16)}.sum-perf tr.tot td{border-top:2px solid var(--line,rgba(0,0,0,.12));font-weight:700}.sum-perf .linkish{background:none;border:0;padding:0;font:inherit;font-weight:600;color:inherit;cursor:pointer;text-decoration:underline;text-decoration-color:rgba(0,0,0,.2);text-underline-offset:3px}
 .sumk{grid-template-columns:repeat(3,1fr)!important;margin-top:4px}
@@ -4140,7 +4141,7 @@ let token=null,since=0,pending=new Map(),inflight=new Map(),flushT=null,pollT=nu
 const FB_CONFIG={apiKey:"AIzaSyAb6oX0GBaUyMrOg4gktH3bOxrCYXupMrs",authDomain:"shoot-edit-board.firebaseapp.com",projectId:"shoot-edit-board",
   storageBucket:"shoot-edit-board.firebasestorage.app",messagingSenderId:"527953591815",appId:"1:527953591815:web:1bc8669fc95f109d7f34a2"};
 // sign-in email -> board username (keeps photos, reviewer, poster and all settings linked to the right person)
-const FB_TEAM={"muhammed.shibili@milele.com":"shibili","zain.ulabdin@milele.com":"zain","zain.nawaz@milele.com":"nawaz","waleed.farid@milele.com":"waleed","hamza.rajpoot@milele.com":"hamza","dorota.zeleszkiewicz@milele.com":"dorota","aman.danif@milele.com":"aman","libin.shan@milele.com":"libin"};
+const FB_TEAM={"muhammed.shibili@milele.com":"shibili","zain.ulabdin@milele.com":"zain","zain.nawaz@milele.com":"nawaz","waleed.farid@milele.com":"waleed","hamza.rajpoot@milele.com":"hamza","dorota.zeleszkiewicz@milele.com":"dorota","aman.danif@milele.com":"aman","libin.shan@milele.com":"libin","mhdadhiln@gmail.com":"adil"};
 const DL_ONLY=[];          // (Aman moved to the full editor view in v164)      // PB Downloader only: no board, no data, just the Downloader tab
 function dlOnly(u){return DL_ONLY.includes(u||S.me||"")}
 const VIEW_ONLY=["nawaz"];   // the manager: can see everything, can't change anything
@@ -4149,7 +4150,7 @@ const FULL=["libin","aman"];   // video editors with the same view as Shibili, e
 const PB_OFF=["hamza","waleed"];   // removed from the PB board (Waleed still has Milele Prime)
 function noSet(){return !PRIME&&FULL.includes(S.me||"")}
 function noVidDel(){return !PRIME&&FULL.includes(S.me||"")}
-const EDITORS=[];          // (Hamza removed in v164)     // editors: see everything, change video status on Edit order and Posting schedule, run the editing timer
+const EDITORS=["adil"];    // freelance editor (Adil): sees everything, edits the videos assigned to him, works through Google Drive     // editors: see everything, change video status on Edit order and Posting schedule, run the editing timer
 /* Milele Prime: a second board inside the same app, with its own videos, plans and settings.
    Waleed edits and approves (his own videos need no review); Dorota edits and sends hers to Waleed.
    Both can plan and change settings; Shibili, Zain and Zain Nawaz can open it to look. */
@@ -4304,7 +4305,8 @@ const SELF_OK=v=>!!v&&!["Posted","Scheduled","Ready","Approved","In review"].inc
 function editorsList(){return PRIME?[...PRIME_TEAM]:[ADMIN,...FULL,...EDITORS,...MEMBERS]}
 function asgOf(v){return String(v&&(v.assignee||(v.status==="Editing"&&v.editBy)||"")||"").toLowerCase()}   // "" = nobody yet; whoever started editing counts as on it   // "" = not assigned to anyone yet
 function nameOf(u){const n=dispName(u)||u;return n.charAt(0).toUpperCase()+n.slice(1)}
-function asgCtl(v){const a=asgOf(v);
+function asgCtl(v){return asgCtl0(v)+gdRawCtl(v)}
+function asgCtl0(v){const a=asgOf(v);
   if(canAssign())return `<select class="asg${a?" set":""}" data-asg="${v.id}" aria-label="Who edits this"><option value=""${a?"":" selected"}>Not assigned</option>${editorsList().map(u=>`<option value="${esc(u)}"${a===u?" selected":""}>→ ${u===S.me?"Me":esc(nameOf(u))}</option>`).join("")}</select>`;
   if(canSelfAsg()){
     if(a===S.me)return `<span class="tag asg-tag me">Assigned to you</span>${SELF_OK(v)&&v.status!=="Editing"?`<button class="btn small ghost asg-self" data-act="asgDrop" data-id="${v.id}" title="Give it back so someone else can edit it">Give back</button>`:""}`;
@@ -4315,7 +4317,8 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
   if(b.dataset.act==="asgSelf"){if(a&&a!==S.me){toast(`${nameOf(a)} already has this one`);return}if(!SELF_OK(v))return;
     putVideo({...v,assignee:S.me,assignedBy:S.me,assignedAt:Date.now()});toast(`“${v.title||"Untitled"}” is yours. It’s in Your edits`)}
   else{if(a!==S.me)return;putVideo({...v,assignee:"",assignedBy:S.me,assignedAt:Date.now()});toast("Given back. It’s not assigned to anyone now")}});
-function asgTag(v){const a=asgOf(v);return a?`<span class="tag asg-tag${a===S.me?" me":""}" title="Edited by ${esc(nameOf(a))}">${a===S.me?"You":esc(nameOf(a))}</span>`:""}
+function asgTag(v){return asgTag0(v)+gdRawCtl(v)}
+function asgTag0(v){const a=asgOf(v);return a?`<span class="tag asg-tag${a===S.me?" me":""}" title="Edited by ${esc(nameOf(a))}">${a===S.me?"You":esc(nameOf(a))}</span>`:""}
 function roleName(u){return u===ADMIN?"Admin":FULL.includes(u)?"Editor":reviewers().includes(u)?"Reviewer":isEdAcct(u)?"Editor":isMember(u)?"Member":VIEW_ONLY.includes(u)?"View only":DL_ONLY.includes(u)?"Trial":"Member"}
 // the name this member goes by in the Away plan team list
 function memberName(){const T=new Set();awayList().forEach(a=>tripTeam(a).forEach(n=>T.add(n)));const me=String(S.me||"").toLowerCase(),dn=String(dispName(S.me)||"").toLowerCase();
@@ -5783,7 +5786,7 @@ async function spPromoteDraft(id){
    Their draft uploads to a Google Drive folder; Zain reviews it there; Approve copies it into the SharePoint Final folder and files the Drive copy away ================= */
 const GD_CLIENT="992379152466-mb0bv0njurr52qoe4qaeo4ls08pbntrh.apps.googleusercontent.com";            // Google OAuth Client ID (…apps.googleusercontent.com)
 const GD_FOLDER="1S0j3atDrzMpUJ7UmD0ldb3UbzxiZJV7E";            // the Drive folder id for drafts
-const GD_USERS=[];
+const GD_USERS=["adil"];
 const GD={tok:"",exp:0,tc:null,loading:null};
 try{const o=JSON.parse(sessionStorage.getItem("pb-gd")||"null");if(o&&o.e>Date.now()+60000){GD.tok=o.t;GD.exp=o.e}}catch(_){}
 function gdOn(){return !!(GD_CLIENT&&GD_FOLDER)&&!PRIME}
@@ -5831,6 +5834,42 @@ async function gdUpload(id,file,job){
     job.state="Sent";job.msg=`Sent to ${reviewerName()}`;job.file=null;setTimeout(()=>{UP.list=UP.list.filter(j=>j!==job);upPaint()},7000);
   }catch(e){job.state="Failed";job.error=e.message||"Upload failed";toast(`Upload of “${job.title}” failed: ${job.error}`,"Retry",()=>gdUpload(id,file,job))}
   upPaint()}
+// v165: raw files and scripts for the Drive editor (Adil): uploaded per video into Drive › Raw for editors › <title>
+function gdRawCan(){return gdOn()&&!gdMine()&&(isAdm()||isReviewer())&&!viewOnly()}
+function gdRawFor(v){return !!v&&GD_USERS.includes(asgOf(v))}
+function gdRawCtl(v){if(!gdOn()||!v)return "";const has=v.gdRaw&&v.gdRaw.url,open=has?`<a class="tag gdraw" href="${esc(v.gdRaw.url)}" target="_blank" rel="noopener" title="Raw files and script in Google Drive">Raw files ↗</a>`:"";
+  if(gdMine())return asgOf(v)===S.me?(open||`<span class="tag gdraw none" title="Raw files aren’t on Google Drive yet">No raw files yet</span>`):"";
+  if(gdRawCan()&&gdRawFor(v))return open+`<button class="btn small ghost gdraw-up" data-act="gdRawUp" data-id="${v.id}" title="Upload raw footage and the script to Google Drive for ${esc(nameOf(asgOf(v)))}">⬆ ${has?"Add raw":"Raw to Drive"}</button>`;
+  return open}
+let GD_RAWROOT="";
+async function gdFolder(name,parent){const q=encodeURIComponent(`name='${name.replace(/'/g,"\\'")}' and '${parent}' in parents and mimeType='application/vnd.google-apps.folder' and trashed=false`);
+  const L=await gjs(`drive/v3/files?q=${q}&fields=files(id,webViewLink)&supportsAllDrives=true&includeItemsFromAllDrives=true`);if(L.files&&L.files.length)return L.files[0];
+  return gjs("drive/v3/files?supportsAllDrives=true&fields=id,webViewLink",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name,parents:[parent],mimeType:"application/vnd.google-apps.folder"})})}
+async function gdRawUpload(id,files){
+  const v0=S.videos[id];if(!v0||!files.length)return;
+  const jobs=files.map(f=>({id:"u"+Date.now()+Math.random().toString(36).slice(2,6),vid:id,kind:"raw",file:f,title:(v0.title||"Untitled")+" · "+f.name,sent:0,state:"Starting"}));
+  UP.list.push(...jobs);upPaint();
+  try{await gdToken();
+    if(!GD_RAWROOT)GD_RAWROOT=(await gdFolder("Raw for editors",GD_FOLDER)).id;
+    let fo=(S.videos[id]||v0).gdRaw;if(!fo||!fo.id){const f=await gdFolder(spName(v0.title),GD_RAWROOT);fo={id:f.id,url:f.webViewLink||`https://drive.google.com/drive/folders/${f.id}`,n:0}}
+    for(const job of jobs){const file=job.file;
+      try{const r=await gapi("upload/drive/v3/files?uploadType=resumable&supportsAllDrives=true&fields=id",{method:"POST",
+          headers:{"Content-Type":"application/json; charset=UTF-8","X-Upload-Content-Type":file.type||"application/octet-stream","X-Upload-Content-Length":String(file.size)},body:JSON.stringify({name:file.name,parents:[fo.id]})});
+        const url=r.headers.get("Location");if(!url)throw new Error("Google Drive didn’t start the upload");
+        job.state="Uploading";upPaint();
+        for(let a=0;a<file.size;a+=SP_CHUNK){const b=Math.min(file.size,a+SP_CHUNK);let tries=0;
+          for(;;){try{await gdPut(url,file,a,b,n=>{job.sent=n;upPaintSoon()});break}catch(err){if(++tries>3||(err.status&&err.status<500&&err.status!==429))throw err;await new Promise(r=>setTimeout(r,1500*tries))}}
+          job.sent=b;upPaintSoon()}
+        fo={...fo,n:(fo.n||0)+1};const cur=S.videos[id];if(cur)putVideo({...cur,gdRaw:{...fo,at:Date.now(),by:S.me||""}},true);
+        job.state="Sent";job.msg="On Google Drive for "+nameOf(asgOf(S.videos[id]||v0)||"the editor");job.file=null;setTimeout(()=>{UP.list=UP.list.filter(j=>j!==job);upPaint()},7000)}
+      catch(e){job.state="Failed";job.error=e.message||"Upload failed";job.retry=()=>{UP.list=UP.list.filter(j=>j!==job);gdRawUpload(id,[file])}}
+      upPaint()}
+    render();
+  }catch(e){jobs.forEach(j=>{if(j.state!=="Sent"){j.state="Failed";j.error=e.message||"Upload failed";const f=j.file;j.retry=()=>{UP.list=UP.list.filter(x=>x!==j);gdRawUpload(id,[f])}}});upPaint()}}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('[data-act="gdRawUp"]');if(!b||!gdRawCan())return;e.preventDefault();e.stopPropagation();
+  const id=b.dataset.id;
+  if(!gdHas()){gdToken().then(()=>toast("Signed in to Google Drive. Press “Raw to Drive” again to pick the files"),er=>toast(er.message));return}   // Google sign-in has to open straight from a click
+  const inp=document.createElement("input");inp.type="file";inp.multiple=true;inp.addEventListener("change",()=>{const L=[...inp.files];if(L.length){gdRawUpload(id,L);toast(`Uploading ${plural(L.length,"file")} to Google Drive. You can keep working`)}});inp.click()},true);
 // Approve: copy the Drive draft into SharePoint › Final, piece by piece through this browser
 async function gdPromote(id,job){
   const v0=S.videos[id];if(!v0||!v0.draft||!v0.draft.gd)return;
@@ -5878,7 +5917,7 @@ function gdPlayer(id,o){const v=S.videos[id];const d=$("#draftDlg"),vid=$("#drVi
   d.addEventListener("close",()=>{sp.textContent="Open in SharePoint";dl.removeAttribute("target");if(DRV.id===id)msg.innerHTML=""},{once:true})}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-gd]");if(!b)return;e.preventDefault();
   gdToken().then(()=>{toast("Signed in to Google");const d=$("#upDlg");if(d.open){$("#upMs").innerHTML=upMsHTML();$("#upDrop").classList.toggle("off",!gdHas())}},er=>toast(er.message))});
-document.addEventListener("pointerdown",()=>{try{if(gdOn()&&(gdMine()||isReviewer()))gdLoad().catch(()=>{})}catch(_){}},{once:true,capture:true});
+document.addEventListener("pointerdown",()=>{try{if(gdOn()&&(gdMine()||isReviewer()||gdRawCan()))gdLoad().catch(()=>{})}catch(_){}},{once:true,capture:true});
 let upT=null;function upPaintSoon(){if(!upT)upT=setTimeout(()=>{upT=null;upPaint()},200)}
 const fmtMB=n=>n>=1073741824?(n/1073741824).toFixed(1)+" GB":Math.max(0.1,n/1048576).toFixed(n<10485760?1:0)+" MB";
 function upPaint(){let el=document.getElementById("upPill");
