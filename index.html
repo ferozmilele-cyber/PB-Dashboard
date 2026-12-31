@@ -3988,7 +3988,7 @@ const SLM=(()=>{let pop=null,btn=null;
       h+=item("off","Take off this day","Back to unscheduled, the slot stays open");
       if(d)h+=item("offslot","Take off and remove this slot","No post at "+fmtT(tm)+" on "+niceW(d));
       if(d)h+=item("skip","No posts this day","Removes every slot on "+niceW(d),true);
-      if(!viewOnly())h+="<hr>"+item("del","Delete video","Removes it from the board",true)}
+      if(!viewOnly()&&!noVidDel())h+="<hr>"+item("del","Delete video","Removes it from the board",true)}
     else{h+=item("rm","Remove this slot",fmtT(tm)+" on "+niceW(d));h+=item("skip","No posts this day","Removes every slot on "+niceW(d),true)}
     p.innerHTML=h;p.dataset.id=b.dataset.id||"";p.dataset.slot=b.dataset.slot||"";
     popShow(p,b);const r=b.getBoundingClientRect();p.style.minWidth="250px";p.classList.remove("up");p.style.left=Math.max(10,Math.min(r.right-250,innerWidth-260))+"px";
@@ -4138,18 +4138,20 @@ let token=null,since=0,pending=new Map(),inflight=new Map(),flushT=null,pollT=nu
 const FB_CONFIG={apiKey:"AIzaSyAb6oX0GBaUyMrOg4gktH3bOxrCYXupMrs",authDomain:"shoot-edit-board.firebaseapp.com",projectId:"shoot-edit-board",
   storageBucket:"shoot-edit-board.firebasestorage.app",messagingSenderId:"527953591815",appId:"1:527953591815:web:1bc8669fc95f109d7f34a2"};
 // sign-in email -> board username (keeps photos, reviewer, poster and all settings linked to the right person)
-const FB_TEAM={"muhammed.shibili@milele.com":"shibili","zain.ulabdin@milele.com":"zain","zain.nawaz@milele.com":"nawaz","waleed.farid@milele.com":"waleed","hamza.rajpoot@milele.com":"hamza","dorota.zeleszkiewicz@milele.com":"dorota","aman.danif@milele.com":"aman"};
+const FB_TEAM={"muhammed.shibili@milele.com":"shibili","zain.ulabdin@milele.com":"zain","zain.nawaz@milele.com":"nawaz","waleed.farid@milele.com":"waleed","hamza.rajpoot@milele.com":"hamza","dorota.zeleszkiewicz@milele.com":"dorota","aman.danif@milele.com":"aman","libin.shan@milele.com":"libin"};
 const DL_ONLY=["aman"];      // PB Downloader only: no board, no data, just the Downloader tab
 function dlOnly(u){return DL_ONLY.includes(u||S.me||"")}
 const VIEW_ONLY=["nawaz"];   // the manager: can see everything, can't change anything
 const MEMBERS=["waleed"];    // editors helping out: see everything, change only the videos assigned to them in the Away plan
+const FULL=["libin"];      // video editor with the same view and controls as Shibili, except he can't delete videos
+function noVidDel(){return !PRIME&&FULL.includes(S.me||"")}
 const EDITORS=["hamza"];     // editors: see everything, change video status on Edit order and Posting schedule, run the editing timer
 /* Milele Prime: a second board inside the same app, with its own videos, plans and settings.
    Waleed edits and approves (his own videos need no review); Dorota edits and sends hers to Waleed.
    Both can plan and change settings; Shibili, Zain and Zain Nawaz can open it to look. */
 const PRIME_LEAD="waleed";
 const PRIME_TEAM=["waleed","dorota"];
-const PRIME_VIEW=["shibili","zain","nawaz"];
+const PRIME_VIEW=["shibili","zain","nawaz","libin"];
 const PRIME_ONLY=["dorota"];                       // these accounts only have the Prime board
 const WS=(()=>{try{return localStorage.getItem("pb-ws")==="prime"?"prime":"pb"}catch(_){return "pb"}})();
 const PRIME=WS==="prime";
@@ -4158,7 +4160,7 @@ const KS=k=>PRIME?k+"-prime":k;                                  // and its own 
 const canPrime=u=>PRIME_TEAM.includes(u)||PRIME_VIEW.includes(u);
 const canPB=u=>!!u&&!PRIME_ONLY.includes(u);
 const ADMIN=PRIME?"waleed":"shibili";
-function isAdm(){return PRIME?PRIME_TEAM.includes(S.me||""):S.me==="shibili"}
+function isAdm(){return PRIME?PRIME_TEAM.includes(S.me||""):(S.me==="shibili"||FULL.includes(S.me||""))}
 if(PRIME){document.body.classList.add("prime");document.title="Milele Prime";const h=document.getElementById("brandH"),sl=document.getElementById("subline");if(h)h.textContent="Milele Prime";if(sl)sl.textContent="Milele Prime, content production"}
 const COLS=["videos","shoots","scripts","profiles","ideas","meta"];
 const OLD_API=API;   // the Google Sheet link, kept only for the one-time import
@@ -4295,7 +4297,7 @@ function viewOnly(){if(dlOnly())return !(S.dlComm&&S.tab==="community");if(PRIME
 function canAssign(){return isAdm()||isReviewer()}
 function canSelfAsg(){return !PRIME&&isEdAcct()}   // Hamza picks his own edits
 const SELF_OK=v=>!!v&&!["Posted","Scheduled","Ready","Approved","In review"].includes(v.status);
-function editorsList(){return PRIME?[...PRIME_TEAM]:[ADMIN,...EDITORS,...MEMBERS]}
+function editorsList(){return PRIME?[...PRIME_TEAM]:[ADMIN,...FULL,...EDITORS,...MEMBERS]}
 function asgOf(v){return String(v&&(v.assignee||(v.status==="Editing"&&v.editBy)||"")||"").toLowerCase()}   // "" = nobody yet; whoever started editing counts as on it   // "" = not assigned to anyone yet
 function nameOf(u){const n=dispName(u)||u;return n.charAt(0).toUpperCase()+n.slice(1)}
 function asgCtl(v){const a=asgOf(v);
@@ -4310,7 +4312,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
     putVideo({...v,assignee:S.me,assignedBy:S.me,assignedAt:Date.now()});toast(`“${v.title||"Untitled"}” is yours. It’s in Your edits`)}
   else{if(a!==S.me)return;putVideo({...v,assignee:"",assignedBy:S.me,assignedAt:Date.now()});toast("Given back. It’s not assigned to anyone now")}});
 function asgTag(v){const a=asgOf(v);return a?`<span class="tag asg-tag${a===S.me?" me":""}" title="Edited by ${esc(nameOf(a))}">${a===S.me?"You":esc(nameOf(a))}</span>`:""}
-function roleName(u){return u===ADMIN?"Admin":reviewers().includes(u)?"Reviewer":isEdAcct(u)?"Editor":isMember(u)?"Member":VIEW_ONLY.includes(u)?"View only":DL_ONLY.includes(u)?"Trial":"Member"}
+function roleName(u){return u===ADMIN?"Admin":FULL.includes(u)?"Editor":reviewers().includes(u)?"Reviewer":isEdAcct(u)?"Editor":isMember(u)?"Member":VIEW_ONLY.includes(u)?"View only":DL_ONLY.includes(u)?"Trial":"Member"}
 // the name this member goes by in the Away plan team list
 function memberName(){const T=new Set();awayList().forEach(a=>tripTeam(a).forEach(n=>T.add(n)));const me=String(S.me||"").toLowerCase(),dn=String(dispName(S.me)||"").toLowerCase();
   return [...T].find(n=>{const l=n.toLowerCase();return l===dn||l===me||me.includes(l)||[...MEMBERS,...EDITORS].some(m=>me.includes(m)&&l.includes(m))})||""}
@@ -4370,7 +4372,7 @@ function putVideo(v,quiet){
     if(el){el.style.position="relative";const r=document.createElement("span");r.className="save-ring";el.appendChild(r);setTimeout(()=>r.remove(),950)}});}
   const body={...v};delete body.id;enqueue("set","videos",v.id,body);
 }
-function delVideos(ids){ids.forEach(id=>{delete S.videos[id];S.sel.delete(id);enqueue("delete","videos",id,null)});render()}
+function delVideos(ids){if(noVidDel()){toast("Only Shibili can delete videos");return}ids.forEach(id=>{delete S.videos[id];S.sel.delete(id);enqueue("delete","videos",id,null)});render()}
 function putSettings(){enqueue("set","meta","settings",JSON.parse(JSON.stringify(S.settings)))}
 function putQueue(){enqueue("set","meta","queue",{ids:[...S.queue.ids],at:S.queue.at,pins:{...(S.queue.pins||{})}})}
 const IDB={p:null,open(){return this.p||(this.p=new Promise((res,rej)=>{const r=indexedDB.open("seb-board",1);r.onupgradeneeded=()=>r.result.createObjectStore("kv");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}))},
@@ -4960,7 +4962,7 @@ function vVideos(){
   const bulk=n?`<div class="bulk"><b>${n} selected</b>
       <select id="bulkPillar" aria-label="Pillar for selected"><option value="">Set pillar to…</option>${pillars().map(p=>`<option>${esc(p)}</option>`).join("")}<option value="__none">No pillar</option></select>
       <select id="bulkStatus" aria-label="Status for selected"><option value="">Set status to…</option>${STATUSES.map(s=>`<option>${s.k}</option>`).join("")}</select>
-      <button class="btn danger" data-act="bulkDel">Delete ${n}</button>
+      ${noVidDel()?"":`<button class="btn danger" data-act="bulkDel">Delete ${n}</button>`}
       <button class="btn" data-act="clearSel">Clear selection</button></div>`:"";
   const cm=today().slice(0,7),cy=today().slice(0,4),expandAll=nFilters>0,G={},main=[];
   L.forEach(v=>{if(v.status!=="Posted"){main.push(v);return}const k=vidPeriod(v),key=k.slice(0,4)<cy?k.slice(0,4):k.slice(0,7);if(key===cm){main.push(v);return}(G[key]=G[key]||[]).push(v)});
@@ -4976,7 +4978,7 @@ function vVideos(){
     <td class="c-time" data-l="Time">${timeSelect(v)}</td>
     <td class="c-link" data-l="Final video">${linkChip(v)}</td>
     <td class="c-note" data-l="Notes"><input type="text" value="${esc(v.notes||"")}" data-f="notes" data-id="${v.id}" placeholder="Add note" aria-label="Notes" class="note-in"></td>
-    <td class="c-del"><button class="xbtn" data-act="del" data-id="${v.id}" title="Delete" aria-label="Delete">×</button></td></tr>`;
+    <td class="c-del">${noVidDel()?"":`<button class="xbtn" data-act="del" data-id="${v.id}" title="Delete" aria-label="Delete">×</button>`}</td></tr>`;
   const grpRow=(k,n)=>{const open=expandAll||(S.openGroups||{})[k];return `<tr class="grp${open?" open":""}" data-act="grpToggle" data-g="${k}"><td colspan="12"><span class="grp-ch">▸</span><b>Shot in ${esc(periodLabel(k))}</b><em>${n} posted</em></td></tr>`};
   // big lists draw in batches, so the tab opens straight away instead of freezing while hundreds of rows are built
   const parts=[...main.map(rowOf),...Object.keys(G).sort().reverse().flatMap(k=>[grpRow(k,G[k].length),...((expandAll||(S.openGroups||{})[k])?G[k].map(rowOf):[])])];
@@ -9550,10 +9552,10 @@ const AS=(()=>{
 
 /* ================= v132: Raw footage — after a shoot is logged, Shibli or Hamza uploads the camera files to SharePoint; everyone can view and download them (one by one or as a zip) ================= */
 const RAW=(()=>{
-  const UPL=["shibili","hamza"];
+  const UPL=["shibili","hamza","libin"];
   const on=()=>!PRIME;
   const canUp=()=>on()&&UPL.includes(S.me||"");
-  const canSkip=()=>on()&&["shibili","zain"].includes(S.me||"");
+  const canSkip=()=>on()&&["shibili","zain","libin"].includes(S.me||"");
   const root=()=>String(S.settings.spRaw||"").trim().replace(/^\/+|\/+$/g,"")||spRoot()+"/Raw footage";
   const st={day:null,busy:{},zip:null,err:"",seen:null,popFor:null};
   const SEEN_K="pb-raw-seen";
@@ -9987,7 +9989,7 @@ document.addEventListener("change",e=>{const t=e.target;if(!t||!t.dataset||!t.da
 
 /* ================= v150: Trial — reposts of old viral videos, dubs in other languages and other trial reels. Aman uploads and runs the schedule; Zain watches, downloads and posts them ================= */
 const DUB=(()=>{
-  const DUBBERS=["aman"],WATCH=["zain","shibili"],EDIT=["zain","shibili","aman"];
+  const DUBBERS=["aman"],WATCH=["zain","shibili","libin"],EDIT=["zain","shibili","aman","libin"];
   // two accounts, each with its own uploads, folder and posting schedule
   const ACCTS=[{k:"",name:"Trial reels",folder:"Trial Reels",cfg:"_config"},{k:"a2",name:"Fahad account 2",folder:"Fahad Account 2",cfg:"_config2"}];
   const AC=()=>ACCTS.find(a=>a.k===st.acct)||ACCTS[0];
@@ -10147,7 +10149,7 @@ const DUB=(()=>{
 
 /* ================= v146: Karak Collection — the team uploads car B-roll; Zain downloads it, and each downloaded clip moves to “Downloaded” so the main folder only shows new ones ================= */
 const KK=(()=>{
-  const UPL=["shibili","waleed","hamza","aman"],TAKERS=["zain","shibili"];
+  const UPL=["shibili","waleed","hamza","aman","libin"],TAKERS=["zain","shibili"];
   const st={view:"new",err:"",busy:null,sel:new Set(),moving:{}};
   const on=()=>!PRIME;
   const canUp=()=>UPL.includes(S.me||"");
