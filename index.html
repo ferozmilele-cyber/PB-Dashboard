@@ -1588,6 +1588,7 @@ body.is-dragging .sday .slot:not(.drop-target):not(.drag-src)>*:not(.tm){filter:
 
 body.noset nav.tabs [data-tab="settings"],body.noset .mbar [data-mtab="settings"],body.noset #moreMenu [data-tab-go="settings"]{display:none!important}
 .tag.gdraw{text-decoration:none;background:rgba(66,133,244,.12);border-color:rgba(66,133,244,.35);color:#1a5fd0;margin-left:6px}.tag.gdraw.none{background:rgba(0,0,0,.05);color:var(--muted);border-color:transparent}.gdraw-up{margin-left:6px}
+.gdb-body p{margin:0 0 6px;word-break:break-word}.gdb-body a{color:#1a5fd0}#gdSendDlg textarea{width:100%;box-sizing:border-box}button.tag.gdraw{cursor:pointer;font:inherit;font-size:12px}
 /* summary */
 .sum-tw{overflow-x:auto;margin-bottom:18px}.sum-perf td:not(:first-child),.sum-perf th:not(:first-child){text-align:right;white-space:nowrap}.sum-perf tr.on td{background:rgba(170,255,0,.16)}.sum-perf tr.tot td{border-top:2px solid var(--line,rgba(0,0,0,.12));font-weight:700}.sum-perf .linkish{background:none;border:0;padding:0;font:inherit;font-weight:600;color:inherit;cursor:pointer;text-decoration:underline;text-decoration-color:rgba(0,0,0,.2);text-underline-offset:3px}
 .sumk{grid-template-columns:repeat(3,1fr)!important;margin-top:4px}
@@ -3722,6 +3723,26 @@ dialog.ig-dlg{width:min(860px,96vw)}
     <div class="gr-pad"><button type="button" id="grDuck"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Duck</button><button type="button" id="grJump"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Jump</button></div>
   </div>
 </dialog>
+<dialog id="gdSendDlg" class="wide">
+  <form method="dialog">
+    <span class="al-pill">Google Drive</span>
+    <h2 style="margin-top:10px" id="gdsTitle">Send the files</h2>
+    <p class="sub" id="gdsFor"></p>
+    <div id="gdsMs"></div>
+    <label class="up-drop" id="gdsDrop"><input type="file" id="gdsRaw" multiple hidden>
+      <span class="up-ic"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V5M7 9.5l5-5 5 5M5 19h14"/></svg></span>
+      <b>Drop the raw files here</b><span>or click to choose. You can pick several</span></label>
+    <p class="up-where" id="gdsPicked"></p>
+    <div class="field" style="margin-top:14px"><label for="gdsBrief">Script and reference videos <small class="sub">(optional)</small></label>
+      <textarea id="gdsBrief" rows="5" placeholder="Paste the script, or links to reference videos (one per line)"></textarea></div>
+    <div class="field"><label for="gdsFile">Script file <small class="sub">(optional)</small></label><input type="file" id="gdsFile"></div>
+    <div class="foot"><button class="btn" value="cancel" id="gdsLater">Later</button><button class="btn primary" type="button" id="gdsGo">Send to Drive</button></div>
+  </form>
+</dialog>
+<dialog id="gdBriefDlg" class="wide reader">
+  <form method="dialog"><span class="al-pill">Script and references</span><h2 style="margin-top:10px" id="gdbTitle"></h2><div class="gdb-body" id="gdbBody"></div>
+    <div class="foot"><a class="btn" id="gdbRaw" target="_blank" rel="noopener" hidden>Open raw files ↗</a><button class="btn primary" value="ok">Close</button></div></form>
+</dialog>
 <dialog id="upDlg">
   <form method="dialog">
     <h2 id="upTitle">Upload the draft</h2>
@@ -5840,9 +5861,10 @@ async function gdUpload(id,file,job){
 function gdRawCan(){return gdOn()&&!gdMine()&&(isAdm()||isReviewer())&&!viewOnly()}
 function gdRawFor(v){return !!v&&GD_USERS.includes(asgOf(v))}
 function gdRawCtl(v){if(!gdOn()||!v)return "";const has=v.gdRaw&&v.gdRaw.url,open=has?`<a class="tag gdraw" href="${esc(v.gdRaw.url)}" target="_blank" rel="noopener" title="Raw files and script in Google Drive">Raw files ↗</a>`:"";
-  if(gdMine())return asgOf(v)===S.me?(open||`<span class="tag gdraw none" title="Raw files aren’t on Google Drive yet">No raw files yet</span>`):"";
-  if(gdRawCan()&&gdRawFor(v))return open+`<button class="btn small ghost gdraw-up" data-act="gdRawUp" data-id="${v.id}" title="Upload raw footage and the script to Google Drive for ${esc(nameOf(asgOf(v)))}">⬆ ${has?"Add raw":"Raw to Drive"}</button>`;
-  return open}
+  const br=v.brief?`<button type="button" class="tag gdraw" data-act="gdBrief" data-id="${v.id}" title="Script and reference videos">Script</button>`:"";
+  if(gdMine())return asgOf(v)===S.me?((open||`<span class="tag gdraw none" title="Raw files aren’t on Google Drive yet">No raw files yet</span>`)+br):"";
+  if(gdRawCan()&&gdRawFor(v))return open+br+`<button class="btn small ghost gdraw-up" data-act="gdRawUp" data-id="${v.id}" title="Upload raw footage and the script to Google Drive for ${esc(nameOf(asgOf(v)))}">⬆ ${has?"Add files":"Raw to Drive"}</button>`;
+  return open+br}
 const GD_RAWROOT={};
 async function gdFolder(name,parent){const q=encodeURIComponent(`name='${name.replace(/'/g,"\\'")}' and '${parent}' in parents and mimeType='application/vnd.google-apps.folder' and trashed=false`);
   const L=await gjs(`drive/v3/files?q=${q}&fields=files(id,webViewLink)&supportsAllDrives=true&includeItemsFromAllDrives=true`);if(L.files&&L.files.length)return L.files[0];
@@ -5868,10 +5890,26 @@ async function gdRawUpload(id,files){
       upPaint()}
     render();
   }catch(e){jobs.forEach(j=>{if(j.state!=="Sent"){j.state="Failed";j.error=e.message||"Upload failed";const f=j.file;j.retry=()=>{UP.list=UP.list.filter(x=>x!==j);gdRawUpload(id,[f])}}});upPaint()}}
-document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('[data-act="gdRawUp"]');if(!b||!gdRawCan())return;e.preventDefault();e.stopPropagation();
-  const id=b.dataset.id;
-  if(!gdHas()){gdToken().then(()=>toast("Signed in to Google Drive. Press “Raw to Drive” again to pick the files"),er=>toast(er.message));return}   // Google sign-in has to open straight from a click
-  const inp=document.createElement("input");inp.type="file";inp.multiple=true;inp.addEventListener("change",()=>{const L=[...inp.files];if(L.length){gdRawUpload(id,L);toast(`Uploading ${plural(L.length,"file")} to Google Drive. You can keep working`)}});inp.click()},true);
+const GDS={id:null,raw:[]};
+function gdSendOpen(id){const v=S.videos[id];if(!v||!gdRawCan())return;const d=$("#gdSendDlg");GDS.id=id;GDS.raw=[];
+  $("#gdsTitle").textContent=`Send the files to ${nameOf(asgOf(v)||"the editor")}`;$("#gdsFor").textContent=`“${v.title||"Untitled"}”. Everything goes into ${nameOf(asgOf(v))}’s Google Drive folder.`;
+  $("#gdsBrief").value=v.brief||"";$("#gdsFile").value="";$("#gdsRaw").value="";gdsPaint();openDlg(d);gdLoad().catch(()=>{})}
+function gdsPaint(){const n=GDS.raw.length;$("#gdsPicked").textContent=n?`${plural(n,"file")} picked: ${GDS.raw.slice(0,4).map(f=>f.name).join(", ")}${n>4?"…":""} (${fmtMB(GDS.raw.reduce((a,f)=>a+f.size,0))})`:"No raw files picked yet";
+  $("#gdsMs").innerHTML=gdHas()?`<div class="up-ms on"><span>Signed in to <b>Google Drive</b>.</span></div>`:`<div class="up-ms off"><span>You’ll be asked to sign in to Google when you send. Use the account that owns the editor’s folder.</span></div>`}
+$("#gdsRaw").addEventListener("change",e=>{GDS.raw=GDS.raw.concat([...e.target.files]);gdsPaint()});
+{const dz=$("#gdsDrop");dz.addEventListener("dragover",e=>{e.preventDefault();dz.classList.add("over")});dz.addEventListener("dragleave",()=>dz.classList.remove("over"));
+  dz.addEventListener("drop",e=>{e.preventDefault();dz.classList.remove("over");GDS.raw=GDS.raw.concat([...(e.dataTransfer.files||[])]);gdsPaint()})}
+$("#gdsGo").addEventListener("click",()=>{const id=GDS.id,v=S.videos[id];if(!v)return;const brief=$("#gdsBrief").value.trim(),sf=$("#gdsFile").files[0];
+  const files=[...GDS.raw];if(sf)files.push(sf);
+  if(brief!==(v.brief||""))putVideo({...v,brief,briefAt:Date.now(),briefBy:S.me||""},true);
+  if(brief&&brief!==(v.brief||""))files.push(new File([brief+"\n"],"Script and references.txt",{type:"text/plain"}));
+  $("#gdSendDlg").close("ok");render();
+  if(files.length){gdRawUpload(id,files);toast(`Sending ${plural(files.length,"file")} to Google Drive. You can keep working`)}else{render();toast(brief?"Script saved":"Nothing to send")}});
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('[data-act="gdRawUp"],[data-act="gdBrief"]');if(!b)return;e.preventDefault();e.stopPropagation();const v=S.videos[b.dataset.id];if(!v)return;
+  if(b.dataset.act==="gdRawUp"){if(gdRawCan())gdSendOpen(v.id);return}
+  const lk=t=>esc(t).replace(/(https?:\/\/[^\s<]+)/g,u=>`<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
+  $("#gdbTitle").textContent=v.title||"Untitled";$("#gdbBody").innerHTML=String(v.brief||"").split("\n").map(l=>`<p>${lk(l)||"&nbsp;"}</p>`).join("");
+  const r=$("#gdbRaw");r.hidden=!(v.gdRaw&&v.gdRaw.url);if(!r.hidden)r.href=v.gdRaw.url;openDlg($("#gdBriefDlg"))},true);
 // Approve: copy the Drive draft into SharePoint › Final, piece by piece through this browser
 async function gdPromote(id,job){
   const v0=S.videos[id];if(!v0||!v0.draft||!v0.draft.gd)return;
@@ -7249,7 +7287,8 @@ function tripDays(a){const ro=viewOnly(),P=a.perDays||{},out=[];
     out.push(`<label class="tp-dn${n?"":" zero"}${set?" set":""}${d===today()?" now":""}" title="${esc(niceW(d))}"><small>${WD[dt.getDay()]}</small><span>${dt.getDate()} ${MON[dt.getMonth()]}</span>${ro?`<b>${n}</b>`:`<input type="number" min="0" max="20" inputmode="numeric" value="${n}" data-tripday="${d}" data-trip="${a.id}" aria-label="${esc(editorName())} edits on ${esc(niceW(d))}">`}</label>`)}
   return `<div class="tp-days"><p class="tp-dl"><b>${esc(editorName())} edits each day</b><span>${ro?"Set by "+esc(editorName())+".":"Change any day. 0 means no editing that day; the team takes the rest."}</span></p><div class="tp-dgrid">${out.join("")}</div></div>`}
 document.addEventListener("change",e=>{const t=e.target;if(!t||!t.dataset||!t.dataset.asg||!canAssign())return;const v=S.videos[t.dataset.asg];if(!v)return;const a=t.value||"";if(asgOf(v)===a)return;
-  putVideo({...v,assignee:a,assignedBy:S.me||"",assignedAt:Date.now()});toast(!a?"Not assigned to anyone":a===S.me?"Assigned to you":`Assigned to ${nameOf(a)}. They get a notification`)},true);
+  putVideo({...v,assignee:a,assignedBy:S.me||"",assignedAt:Date.now()});toast(!a?"Not assigned to anyone":a===S.me?"Assigned to you":`Assigned to ${nameOf(a)}. They get a notification`);
+  if(GD_USERS.includes(a)&&gdRawCan())setTimeout(()=>gdSendOpen(v.id),250)},true);
 document.addEventListener("change",e=>{const t=e.target;if(!t||!t.dataset||!t.dataset.tripday||viewOnly())return;const id=t.dataset.trip,d=t.dataset.tripday,n=Math.max(0,Math.min(20,Math.round(+t.value||0)));
   S.settings.away=(S.settings.away||[]).map(x=>x.id===id?{...x,perDays:{...(x.perDays||{}),[d]:n}}:x);putSettings();render();toast(n?`${editorName()} edits ${n} on ${niceW(d)}`:`No editing by ${editorName()} on ${niceW(d)}`)},true);
 // today's and tomorrow's edits during the trip, on the Overview for everyone
