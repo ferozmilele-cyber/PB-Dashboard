@@ -5787,6 +5787,8 @@ async function spPromoteDraft(id){
 const GD_CLIENT="992379152466-mb0bv0njurr52qoe4qaeo4ls08pbntrh.apps.googleusercontent.com";            // Google OAuth Client ID (…apps.googleusercontent.com)
 const GD_FOLDER="1S0j3atDrzMpUJ7UmD0ldb3UbzxiZJV7E";            // the Drive folder id for drafts
 const GD_USERS=["adil"];
+const GD_FOLDERS={adil:"1xlUpSwSyYp9ag9UawvkxBl2qQ2RabwiX"};   // each Drive editor's own folder: drafts, Raw files, Moved to SharePoint
+const gdRoot=u=>GD_FOLDERS[String(u||"").toLowerCase()]||GD_FOLDER;
 const GD={tok:"",exp:0,tc:null,loading:null};
 try{const o=JSON.parse(sessionStorage.getItem("pb-gd")||"null");if(o&&o.e>Date.now()+60000){GD.tok=o.t;GD.exp=o.e}}catch(_){}
 function gdOn(){return !!(GD_CLIENT&&GD_FOLDER)&&!PRIME}
@@ -5820,7 +5822,7 @@ async function gdUpload(id,file,job){
   try{await gdToken();
     const round=nextRound(S.videos[id]||v0),ext=((file.name.match(/\.[a-z0-9]{2,5}$/i)||[".mp4"])[0]).toLowerCase(),name=spName(v0.title)+` - Draft ${round}`+ext;
     const r=await gapi("upload/drive/v3/files?uploadType=resumable&supportsAllDrives=true&fields=id,name,size,webViewLink",{method:"POST",
-      headers:{"Content-Type":"application/json; charset=UTF-8","X-Upload-Content-Type":file.type||"video/mp4","X-Upload-Content-Length":String(file.size)},body:JSON.stringify({name,parents:[GD_FOLDER]})});
+      headers:{"Content-Type":"application/json; charset=UTF-8","X-Upload-Content-Type":file.type||"video/mp4","X-Upload-Content-Length":String(file.size)},body:JSON.stringify({name,parents:[gdRoot(S.me)]})});
     const url=r.headers.get("Location");if(!url)throw new Error("Google Drive didn’t start the upload");
     job.state="Uploading";upPaint();let item=null;
     for(let a=0;a<file.size;a+=SP_CHUNK){const b=Math.min(file.size,a+SP_CHUNK);let tries=0;
@@ -5841,7 +5843,7 @@ function gdRawCtl(v){if(!gdOn()||!v)return "";const has=v.gdRaw&&v.gdRaw.url,ope
   if(gdMine())return asgOf(v)===S.me?(open||`<span class="tag gdraw none" title="Raw files aren’t on Google Drive yet">No raw files yet</span>`):"";
   if(gdRawCan()&&gdRawFor(v))return open+`<button class="btn small ghost gdraw-up" data-act="gdRawUp" data-id="${v.id}" title="Upload raw footage and the script to Google Drive for ${esc(nameOf(asgOf(v)))}">⬆ ${has?"Add raw":"Raw to Drive"}</button>`;
   return open}
-let GD_RAWROOT="";
+const GD_RAWROOT={};
 async function gdFolder(name,parent){const q=encodeURIComponent(`name='${name.replace(/'/g,"\\'")}' and '${parent}' in parents and mimeType='application/vnd.google-apps.folder' and trashed=false`);
   const L=await gjs(`drive/v3/files?q=${q}&fields=files(id,webViewLink)&supportsAllDrives=true&includeItemsFromAllDrives=true`);if(L.files&&L.files.length)return L.files[0];
   return gjs("drive/v3/files?supportsAllDrives=true&fields=id,webViewLink",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name,parents:[parent],mimeType:"application/vnd.google-apps.folder"})})}
@@ -5850,8 +5852,8 @@ async function gdRawUpload(id,files){
   const jobs=files.map(f=>({id:"u"+Date.now()+Math.random().toString(36).slice(2,6),vid:id,kind:"raw",file:f,title:(v0.title||"Untitled")+" · "+f.name,sent:0,state:"Starting"}));
   UP.list.push(...jobs);upPaint();
   try{await gdToken();
-    if(!GD_RAWROOT)GD_RAWROOT=(await gdFolder("Raw for editors",GD_FOLDER)).id;
-    let fo=(S.videos[id]||v0).gdRaw;if(!fo||!fo.id){const f=await gdFolder(spName(v0.title),GD_RAWROOT);fo={id:f.id,url:f.webViewLink||`https://drive.google.com/drive/folders/${f.id}`,n:0}}
+    const root=gdRoot(asgOf(S.videos[id]||v0));if(!GD_RAWROOT[root])GD_RAWROOT[root]=(await gdFolder("Raw files",root)).id;
+    let fo=(S.videos[id]||v0).gdRaw;if(!fo||!fo.id){const f=await gdFolder(spName(v0.title),GD_RAWROOT[root]);fo={id:f.id,url:f.webViewLink||`https://drive.google.com/drive/folders/${f.id}`,n:0}}
     for(const job of jobs){const file=job.file;
       try{const r=await gapi("upload/drive/v3/files?uploadType=resumable&supportsAllDrives=true&fields=id",{method:"POST",
           headers:{"Content-Type":"application/json; charset=UTF-8","X-Upload-Content-Type":file.type||"application/octet-stream","X-Upload-Content-Length":String(file.size)},body:JSON.stringify({name:file.name,parents:[fo.id]})});
@@ -5898,10 +5900,10 @@ async function gdPromote(id,job){
     job.state="Sent";job.msg=ok?"Moved to SharePoint · ready to post":"Moved to SharePoint";toast(`“${cur.title||"Untitled"}” is in the SharePoint Final folder and ready to post`);
     setTimeout(()=>{UP.list=UP.list.filter(j=>j!==job);upPaint()},7000);
     // file the Drive copy away so the drafts folder only shows what's still waiting
-    try{const q=encodeURIComponent(`'${GD_FOLDER}' in parents and name='Moved to SharePoint' and mimeType='application/vnd.google-apps.folder' and trashed=false`);
+    try{const GR=gdRoot(dr.by),q=encodeURIComponent(`'${GR}' in parents and name='Moved to SharePoint' and mimeType='application/vnd.google-apps.folder' and trashed=false`);
       let f=(await gjs(`drive/v3/files?q=${q}&fields=files(id)&supportsAllDrives=true&includeItemsFromAllDrives=true`)).files[0];
-      if(!f)f=await gjs("drive/v3/files?supportsAllDrives=true&fields=id",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:"Moved to SharePoint",mimeType:"application/vnd.google-apps.folder",parents:[GD_FOLDER]})});
-      await gapi(`drive/v3/files/${dr.gdId}?addParents=${f.id}&removeParents=${(meta.parents||[GD_FOLDER]).join(",")}&supportsAllDrives=true`,{method:"PATCH",headers:{"Content-Type":"application/json"},body:"{}"})}catch(e){console.warn("drive tidy",e)}
+      if(!f)f=await gjs("drive/v3/files?supportsAllDrives=true&fields=id",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:"Moved to SharePoint",parents:[GR],mimeType:"application/vnd.google-apps.folder"})});
+      await gapi(`drive/v3/files/${dr.gdId}?addParents=${f.id}&removeParents=${(meta.parents||[GR]).join(",")}&supportsAllDrives=true`,{method:"PATCH",headers:{"Content-Type":"application/json"},body:"{}"})}catch(e){console.warn("drive tidy",e)}
   }catch(e){job.state="Failed";job.error=e.message||"Couldn’t move it to SharePoint";job.signin=!!e.signin;
     const cur=S.videos[id];if(cur&&cur.finalPending)putVideo({...cur,finalPending:0});
     toast(`Couldn’t move “${job.title}” to SharePoint: ${job.error}`,e.signin?"Sign in":"Retry",e.signin?()=>msSignIn(()=>gdPromote(id,job)):()=>gdPromote(id,job))}
